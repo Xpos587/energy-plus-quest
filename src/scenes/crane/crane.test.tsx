@@ -14,6 +14,8 @@ const context: SceneContext = {
   profile: "student",
 };
 const cases = [
+  ["rush", "0023E31A", ["27629778"], "639F545D", [-4, -3, 3]],
+  ["petr", "0C6EC2FC", ["42344E38", "64BD7433"], "2B2A52A6", [-2, 4, -3]],
   [
     "remote",
     "5EDD1701",
@@ -21,9 +23,6 @@ const cases = [
     "47D92404",
     [4, 4, 5],
   ],
-  ["rush", "0023E31A", ["27629778"], "639F545D", [-4, -3, 3]],
-  ["petr", "0C6EC2FC", ["42344E38", "64BD7433"], "2B2A52A6", [-2, 4, -3]],
-
 ] as const;
 
 describe("craneScene source contract", () => {
@@ -95,9 +94,9 @@ describe("craneScene source contract", () => {
     // Owner 19.11: who is Ivan, who is Petr, where to tap — a pin inside each tap target.
     expect(html.match(/data-quay-pin=/g)).toHaveLength(3);
     // Call 21.11: numbers only on the map, as the warehouse; names wait for the card.
-    expect(html).toMatch(/data-hotspot="remote"[^>]*>.*?data-quay-pin="remote".*?>1</);
-    expect(html).toMatch(/data-hotspot="rush"[^>]*>.*?data-quay-pin="rush".*?>2</);
-    expect(html).toMatch(/data-hotspot="petr"[^>]*>.*?data-quay-pin="petr".*?>3</);
+    expect(html).toMatch(/data-hotspot="remote"[^>]*>.*?data-quay-pin="remote".*?>3</);
+    expect(html).toMatch(/data-hotspot="rush"[^>]*>.*?data-quay-pin="rush".*?>1</);
+    expect(html).toMatch(/data-hotspot="petr"[^>]*>.*?data-quay-pin="petr".*?>2</);
     for (const word of ["С пульта<", "Пешком<", "Пётр<"]) expect(html).not.toContain(word);
     expect(html).not.toContain("·");
     // Owner 20.11: the cut-out ladder read as macaroni; the plate's painted ladder stays alone.
@@ -105,7 +104,7 @@ describe("craneScene source contract", () => {
     for (const id of ["remote", "rush", "petr"])
       expect(html).toContain(`data-hotspot="${id}"`);
     expect(html).toMatch(/scene-art\/barge-v7\/desk\/plate\.webp/);
-    for (const caption of Object.values(craneCaptions)) expect(html).toContain(`aria-label="${caption}:`);
+    for (const [index, [id]] of cases.entries()) expect(html).toContain(`aria-label="${index + 1}. ${craneCaptions[id]}:`);
     expect(html).not.toContain("Баржа готова к отходу");
     expect(html).not.toContain(">Подарок<");
     expect(html.match(/data-barge-ripple=/g)).toHaveLength(3);
@@ -177,22 +176,34 @@ describe("craneScene source contract", () => {
       expect(Math.hypot(hook[0] - tip[0], hook[1] - tip[1]), `${id} @${ms}ms`).toBeLessThan(1e-9);
     }
   });
-  it("paints Petr out of the plate and draws his step cycle with one lane mask while he walks", () => {
+  it("mounts the selected walk sheets, masks and suspended gift before starting the clock", () => {
     const html = renderToStaticMarkup(<craneScene.Art context={context} showResult={false} playing="petr" />);
-    expect(html).toMatch(/data-layer="post".*data-layer="far"[^>]*data-walking.*walkPetrEast\.webp.*data-layer="walkOccluderPetr"/);
-    expect(html.match(/data-layer="(walkOccluder\w*|turnOccluder\w+|climbOccluder)"/g)).toHaveLength(1);
+    expect(html).not.toContain('data-playing=');
+    expect(html).toContain('data-layer="post"');
+    expect(html).toContain('data-layer="far"');
+    for (const name of ["walkPetrEast", "walkOccluderPetr", "climbPetr", "cabPetr", "box"])
+      expect(html).toContain(`/desk/${name}.webp`);
+    expect(html).not.toContain('/desk/walkIvanEast.webp');
   });
   it("camera always covers the stage, never exposing the background", () => {
     for (let width = 320; width <= 2560; width += 10)
       for (let height = 400; height <= 1600; height += 10) {
         const view = camera({ width, height });
-        expect(view.left, `${width}x${height}`).toBeLessThanOrEqual(1e-6);
-        expect(view.top, `${width}x${height}`).toBeLessThanOrEqual(1e-6);
-        expect(view.left + view.width, `${width}x${height}`).toBeGreaterThanOrEqual(width - 1e-6);
-        expect(view.top + view.height, `${width}x${height}`).toBeGreaterThanOrEqual(height - 1e-6);
+        const covers = view.left <= 1e-6 && view.top <= 1e-6
+          && view.left + view.width >= width - 1e-6 && view.top + view.height >= height - 1e-6;
+        if (!covers) throw new Error(`Camera does not cover ${width}x${height}: ${JSON.stringify(view)}`);
       }
   });
-  it("pin 2 (rush) marks the barge crane cab, not its ladder", () => {
+  it("pin 3 targets the office facade, not Ivan's porch", () => {
+    for (const art of Object.values(craneArtwork)) {
+      const t = art.targets.remote, [x, roof] = art.anchors.pru;
+      expect(t.x + t.w / 2).toBeCloseTo(x);
+      expect(t.y).toBe(roof);
+      const ivan = art.sprites.ivan;
+      expect(t.y + t.h < ivan.y || t.x + t.w < ivan.x).toBe(true);
+    }
+  });
+  it("pin 1 (rush) marks the barge crane cab, not its ladder", () => {
     for (const [name, art] of Object.entries(craneArtwork)) {
       const t = art.targets.rush;
       const [cx, cy] = art.anchors.nearCabin;

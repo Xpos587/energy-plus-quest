@@ -92,7 +92,7 @@ const sceneBriefs: Partial<Record<SceneId, SceneBrief>> = {
 const tapHintIdle: Partial<Record<SceneId, string>> = {
   compact: "Нажмите на место в кузове",
   inventory: "Нажмите на подсвеченное место на складе",
-  crane: "Нажмите на человека или кран",
+  crane: "Нажмите на номер на причале",
   lastmile: "Нажмите на транспорт",
 };
 const tapHintText = (id: SceneId, focused?: string) =>

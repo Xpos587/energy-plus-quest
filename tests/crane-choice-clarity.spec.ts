@@ -13,7 +13,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await page.waitForTimeout(600);
 
     // Call 21.11: only numbers on the map (as the warehouse); the pins are the only choice UI.
-    for (const [id, word] of [['remote', '1'], ['rush', '2'], ['petr', '3']])
+    for (const [id, word] of [['rush', '1'], ['petr', '2'], ['remote', '3']])
       await expect(page.locator(`[data-quay-pin="${id}"]`)).toHaveText(word);
     await expect(page.locator('[data-scene-choice]')).toHaveCount(0);
     await expect(page.locator('[data-layer="ladder"]')).toHaveCount(0);
@@ -64,3 +64,29 @@ test('reduced motion: the remote signal packets stand still', async ({ browser }
   expect(await packets.evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
   await context.close();
 });
+
+for (const [width, height] of [[320, 568], [390, 844], [1440, 900]]) {
+  test(`walking routes stay distinct behind the quay scenery at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/scenes.html?scene=crane&parcel=camera&recipient=alva');
+    for (const [id, fill, pattern] of [['rush', 'rgb(255, 255, 255)', '7px, 13px'], ['petr', 'rgb(80, 227, 220)', '1px, 12px']]) {
+      await page.locator(`[data-hotspot="${id}"]`).click();
+      const steps = page.locator(`[data-barge-route="${id}"]`);
+      await expect(steps).toHaveCSS('vector-effect', 'non-scaling-stroke');
+      await expect(steps).toHaveCSS('stroke', fill);
+      await expect(steps).toHaveCSS('stroke-width', '3.5px');
+      await expect(steps).toHaveCSS('stroke-dasharray', pattern);
+      const ink = steps.locator('..').locator('path').first();
+      await expect(ink).toHaveCSS('stroke', 'rgb(23, 60, 85)');
+      await expect(ink).toHaveCSS('vector-effect', 'non-scaling-stroke');
+      await expect(ink).toHaveCSS('stroke-width', '7px');
+      expect(await steps.evaluate(el => el.closest('svg')!.nextElementSibling?.getAttribute('data-layer'))).toBe('occluder');
+      await expect(steps.locator('..')).not.toHaveCSS('animation-name', 'none');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect(steps.locator('..')).toHaveCSS('animation-name', 'none');
+      await page.getByRole('button', { name: 'К причалу' }).click();
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+    }
+  });
+}

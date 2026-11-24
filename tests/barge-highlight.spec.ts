@@ -30,17 +30,22 @@ test('only the current way is lit across every change of choice', async ({ page 
   }
 });
 
-// R19 round 2: on a phone the four ways must stay four separate fingertips.
-for (const [width, height] of [[320, 568], [390, 844], [1440, 900]]) {
+// The three quay choices must remain separate finger targets.
+for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1440, 900], [1920, 1080]]) {
   test(`quay tap targets stay 44px with an 8px gap at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/scenes.html?scene=crane&parcel=camera&recipient=alva&carrier=near');
+    await expect(page.locator('[data-world-scene=crane][data-artwork-ready=true]')).toBeVisible();
     const rects = await page.locator('[data-world-scene=crane] [data-hotspot]').evaluateAll(
       nodes => nodes.map(node => {
         const rect = node.getBoundingClientRect();
         return { id: (node as HTMLElement).dataset.hotspot!, x: rect.x, y: rect.y, w: rect.width, h: rect.height };
       }));
     expect(rects).toHaveLength(3);
+    // The 44 px expansion must not turn Ivan on the steps into part of the ПРУ button.
+    const office = rects.find(rect => rect.id === 'remote')!;
+    const ivan = (await page.locator('[data-layer=ivan]').boundingBox())!;
+    expect(office.y + office.h, 'office tap target ends before Ivan').toBeLessThanOrEqual(ivan.y);
     for (const rect of rects) {
       expect(rect.w, `${rect.id} width`).toBeGreaterThanOrEqual(44);
       expect(rect.h, `${rect.id} height`).toBeGreaterThanOrEqual(44);

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ArtworkLoading } from "../../components/ArtworkLoading";
 import { ImageSources } from "../../components/ImageSources";
 import type { ArtworkStatus } from "../../components/useArtworkLoading";
@@ -101,6 +101,32 @@ function roundedRoute(route: readonly (readonly number[])[], project: (p: readon
   return `M${at(route[0])}${corners.join("")} L${at(route[route.length - 1])}`;
 }
 
+/** Decode the very nodes that will paint, including hidden atlas frames. The plane can stay visible
+ * while a selected branch prepares; the animation clock never runs against an incomplete layer. */
+function useDecodedLayers(stage: RefObject<HTMLElement | null>, key: string, motion: boolean) {
+  const [readiness, setReadiness] = useState<{ key: string; status: ArtworkStatus }>();
+  useLayoutEffect(() => {
+    let live = true;
+    setReadiness({ key, status: "loading" });
+    const settled = (image: HTMLImageElement): Promise<unknown> => {
+      const candidate = image.currentSrc;
+      return image.decode().catch((error) => {
+        // <picture> may switch candidate while decoding. Only a resolved decode counts as ready.
+        if (image.complete) return image.naturalWidth && image.currentSrc !== candidate ? settled(image) : Promise.reject(error);
+        return new Promise((resolve, reject) => {
+          image.addEventListener("load", () => resolve(settled(image)), { once: true });
+          image.addEventListener("error", reject, { once: true });
+        });
+      });
+    };
+    const status = (status: ArtworkStatus) => { if (live) setReadiness({ key, status }); };
+    const images = stage.current!.querySelectorAll<HTMLImageElement>(motion ? "img[data-motion]" : "img:not([data-motion])");
+    Promise.all([...images].map(settled)).then(() => status("ready"), () => status("error"));
+    return () => { live = false; };
+  }, [stage, key, motion]);
+  return readiness?.key === key ? readiness.status : "loading";
+}
+
 export function CraneArt({ context, selectedId, onSelect, showResult, playing, onPlayed, focusedId, onFocusChange }: SceneArtProps) {
   // The rail cards and the quay pins light the same actors.
   const [ownHover, setOwnHover] = useState<string>();
@@ -121,43 +147,28 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  const played = useConsequence(playing, onPlayed);
-  // The result screen keeps the quay where the animation ended: same drawing, same camera.
-  const beat = !playing && showResult && selectedId ? craneBeat(selectedId, Infinity) : played;
   const interactive = !showResult && !!onSelect && !playing;
   const view = camera(size);
   const art = craneArtwork[view.format];
   const [attempt, setAttempt] = useState(0);
-  const source = (path: string) => {
+  const [motionAttempt, setMotionAttempt] = useState(0);
+  const source = (path: string, motion = false) => {
     const src = imageAsset(path);
-    return attempt ? `${src}${src.includes("?") ? "&" : "?"}artwork-retry=${attempt}` : src;
+    const count = motion ? motionAttempt : attempt;
+    return count ? `${src}${src.includes("?") ? "&" : "?"}artwork-retry=${count}` : src;
   };
   const artworkKey = `${view.format}:${attempt}`;
-  const [readiness, setReadiness] = useState<{ key: string; status: ArtworkStatus }>({ key: artworkKey, status: "loading" });
-  const status = readiness.key === artworkKey ? readiness.status : "loading";
-  useLayoutEffect(() => {
-    if (status !== "loading") return;
-    let cancelled = false;
-    // The plate and transparent sprites must enter the first painted frame together.
-    // decode() also rejects when the browser swaps the request (a new srcset candidate as the phone's
-    // toolbar resizes the viewport, a re-rendered src); only a real load error counts as a failure.
-    const settled = (image: HTMLImageElement): Promise<unknown> => image.decode().catch(() =>
-      image.complete
-        ? (image.naturalWidth ? undefined : Promise.reject(new Error(image.currentSrc)))
-        : new Promise((resolve, reject) => {
-          image.addEventListener("load", () => resolve(settled(image)), { once: true });
-          image.addEventListener("error", reject, { once: true });
-        }));
-    const images = [...stage.current!.querySelectorAll("img")];
-    Promise.all(images.map(settled)).then(
-      () => { if (!cancelled) setReadiness({ key: artworkKey, status: "ready" }); },
-      // One silent retry first: a dropped request on a phone network is not worth a «Повторить» plate.
-      () => { if (!cancelled) { if (attempt) setReadiness({ key: artworkKey, status: "error" }); else setAttempt(1); } },
-    );
-    return () => { cancelled = true; };
-  // While initially loading, a rail choice can replace cast images. Track source changes,
-  // not every position/frame; once revealed, normal animation never blanks the scene.
-  }, [artworkKey, status, beat.lifted, beat.onDeck]);
+  const branch = playing ?? selectedId;
+  const baseStatus = useDecodedLayers(stage, artworkKey, false);
+  const motionStatus = useDecodedLayers(stage, `${view.format}:${branch ?? ""}:${motionAttempt}`, true);
+  const status = baseStatus !== "ready" ? baseStatus : (playing || showResult) ? motionStatus : "ready";
+  const retry = baseStatus === "error" ? setAttempt : setMotionAttempt;
+  const retryCount = baseStatus === "error" ? attempt : motionAttempt;
+  // Retry only the failed group; a dropped atlas must not discard a complete painted quay.
+  useEffect(() => { if (status === "error" && !retryCount) retry(1); }, [status, retryCount, retry]);
+  const running = status === "ready" ? playing : undefined;
+  const played = useConsequence(running, onPlayed);
+  const beat = !playing && showResult && selectedId && status === "ready" ? craneBeat(selectedId, Infinity) : played;
   const options = craneScene.options(context);
   const litId = playing ?? (interactive ? (hovered ?? selectedId) : undefined);
   // Pointing at an actor lights its outline (scene 5 pattern, nothing is dimmed); untried actors breathe.
@@ -186,6 +197,12 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
     return !size.width || (r.x + r.w > frame.x && r.x < frame.x + frame.w && r.y + r.h > frame.y && r.y < frame.y + frame.h);
   });
   const fitted = new Map(fitTapTargets(ids.map((id) => hotspot.get(id)!), size, { frame }).map((rect, i) => [ids[i], rect]));
+  const office = fitted.get("remote");
+  if (office) {
+    // On narrow phones the 44 px minimum reaches Ivan's head. Grow over the roof, not the porch.
+    const ivanTop = (art.sprites.ivan.y / art.height) * view.height;
+    office.y = Math.max(frame.y, Math.min(office.y, Math.floor(ivanTop - office.h)));
+  }
   const hotspotStyle = (id: string): CSSProperties => {
     const rect = fitted.get(id);
     if (!rect) return {};
@@ -251,17 +268,14 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
   const anchor = art.anchors;
   // Overlay marks are drawn in drawing px; keep them readable when a big drawing is shrunk to a phone.
   const k = view.width ? Math.max(1, (0.8 * art.width) / view.width) : 1;
-  // Choice marks sized to the people (Grisha: body-wide dashes looked sloppy): a footpath of 0.35 m round dots
-  // every 0.8 m. Zero-length dashes with round caps are always whole dots, even on the rounded corners.
   const metre = Math.hypot(art.affine[0][0], art.affine[1][0]);
-  const dot = { width: 0.35 * metre * k, step: 0.8 * metre * k };
-  const dotted = { strokeWidth: dot.width, strokeDasharray: `0 ${dot.step}`, ["--dash" as string]: `${-dot.step}` };
+  const signalWidth = 0.35 * metre * k;
   // Rush / Petr: the walker slides along his route (by length), then climbs the barge crane ladder.
   // With step-cycle sheets he walks frame by frame; without, his standing sprite bobs a little.
   const walker = beat.walker && s[beat.walker];
-  const who = beat.walker === "ivan" ? "Ivan" : "Petr";
+  const who = branch === "petr" ? "Petr" : "Ivan";
   // Seated in the cab only when there is a drawing of him there; otherwise he waits at the cab door, never an empty cab.
-  const cabSheet = beat.walker && s[`cab${who}`];
+  const cabSheet = s[`cab${who}`];
   const inCab = (beat.climb ?? 0) >= 1 && !!cabSheet;
   const walk = (() => {
     if (beat.walk === undefined || !walker) return undefined;
@@ -308,7 +322,7 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
     };
   })();
   const emoteAt = beat.emote && (beat.emote.at === "cab" && !inCab && walk ? walk.head : art.emote[beat.emote.at]);
-  // Only while choosing: a marching dotted way; after confirming, the crane loading tells the story.
+  // Only while choosing: after confirming, the crane loading tells the story.
   const routeId = !playing && (litId === "rush" || litId === "petr") ? litId : undefined;
   const routePath = routeId && roundedRoute(craneWorld.routes[routeId], art.project);
   // Remote: a radio signal arcs from the ПРУ roof over both cranes to the barge crane's cab.
@@ -317,18 +331,24 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
   const [ex, ey] = [anchor.nearCabin[0], anchor.nearCabin[1] - 2.4 * metre];
   const lift = 34 * Math.abs(art.affine[1][2]);
   const signalPath = `M${sx} ${sy} Q${(sx + ex) / 2} ${Math.min(sy, ey) - lift} ${ex} ${ey}`;
-  const sprite = (name: keyof typeof s, extra?: { style?: CSSProperties; lit?: boolean; className?: string; data?: string; key?: string }) => (
+  const quayWalk = branch === "rush" || branch === "petr";
+  const stepNames = branch === "remote" ? ["walkIvanInland"] as const : quayWalk
+    ? [...(who === "Ivan" ? ["walkIvanInland"] as const : []), `walk${who}East`, `walk${who}Seaward`, `climb${who}`] as const : [];
+  const masks = branch === "remote" ? ["turnOccluderIvan"] as const : quayWalk
+    ? [who === "Ivan" ? "walkOccluder" : "walkOccluderPetr", `turnOccluder${who}`, "climbOccluder"] as const : [];
+  const sprite = (name: keyof typeof s, extra?: { style?: CSSProperties; lit?: boolean; className?: string; visible?: boolean; motion?: boolean }) => (
     <img
-      key={extra?.key}
+      key={name}
+      data-motion={extra?.motion || undefined}
+      hidden={extra?.visible === false}
       className={[styles.layer, extra?.className].filter(Boolean).join(" ")}
-      src={source(s[name]!.src)}
+      src={source(s[name]!.src, extra?.motion)}
       alt=""
       draggable={false}
       decoding="sync"
-      data-layer={name}
+      data-layer={extra?.visible === false ? undefined : name}
       data-lit={extra?.lit || undefined}
       data-busy={(playing && beat.busy === name) || undefined}
-      data-walking={extra?.data}
       style={{ ...box(s[name]!), ...extra?.style }}
     />
   );
@@ -341,13 +361,13 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
       data-artwork-ready={status === "ready"}
       data-barge-art={view.format}
       data-selected={playing ?? selectedId}
-      data-playing={playing}
+      data-playing={running}
       data-crane-result={(showResult && !playing && selectedId) || undefined}
       data-cast={playing ? "" : undefined}
       data-zoomed={(interactive && !!selectedId) || undefined}
       aria-label={craneScene.title}
     >
-      <div className={styles.plane} style={{ width: view.width, height: view.height, left: view.left, top: view.top, visibility: status === "ready" ? "visible" : "hidden" }}>
+      <div className={styles.plane} style={{ width: view.width, height: view.height, left: view.left, top: view.top, visibility: baseStatus === "ready" ? "visible" : "hidden" }}>
         <picture>
           <ImageSources src={source(art.plate)} />
           <img
@@ -362,31 +382,31 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
         </picture>
         {routePath && (
           <svg className={styles.overlay} viewBox={`0 0 ${art.width} ${art.height}`} aria-hidden="true">
-            {/* Dark-cased dots, like the ПРУ signal: plain coloured dots sank into the warm quay tiles. */}
-            <path className={styles.route} d={routePath}
-              style={{ ...dotted, stroke: "#0b2340", strokeWidth: dot.width * 1.7 }} />
-            <path className={styles.route} data-barge-route={routeId} d={routePath}
-              style={{ stroke: routeId === "rush" ? "#FFB020" : "#4BE36E", ...dotted }} />
+            <g className={styles.route} data-walk={routeId}>
+              <path d={routePath} />
+              <path data-barge-route={routeId} d={routePath} />
+            </g>
           </svg>
         )}
         {/* Everything standing on the quay, over the routes: the walks pass behind cranes, crates and trees. */}
         <img className={styles.layer} src={source(art.occluder)} alt="" draggable={false} decoding="sync" data-layer="occluder" style={box({ x: 0, y: 0, w: art.width, h: art.height })} />
-        {!beat.lifted && !beat.onDeck && sprite("gift")}
-        {(beat.walker === "ivan" || beat.office === "empty") && sprite("porch")}
-        {/* Petr is painted at his old quay-edge spot: the patch is always up (call 21.11 moved him). */}
+        {branch && who === "Ivan" && sprite("porch", { motion: true, visible: beat.office === "empty" })}
         {s.post && sprite("post")}
-        {beat.walker !== "ivan" && beat.office !== "empty" && sprite("ivan", { lit: lit.has("ivan") })}
-        {/* No separate ladder layer (owner 20.11: the cut-out ladder read as macaroni); the plate has its painted ladder. */}
-        {beat.walker !== "far" && sprite("far", { lit: lit.has("far") })}
-        {beat.walker && (walk?.sheet ? (
-          <div className={styles.layer} style={{ ...box(walk.sheet), ...walk.style }} data-layer={beat.walker} data-walking="walking">
-            <img className={styles.sheet} src={source(walk.sheet.src)} alt="" draggable={false} decoding="sync" style={frameStyle(walk.sheet, walk.frame)} />
-          </div>
-        ) : sprite(beat.walker, { style: walk?.style, data: "walking" }))}
-        {/* Scenery nearer the camera than the walk (Petr's crane over Ivan's lane, the barge crane leg over the ladder), when drawn. */}
-        {walk && !inCab && s[walk.occluder] && sprite(walk.occluder)}
+        {sprite("ivan", { lit: lit.has("ivan"), visible: beat.office !== "empty" || (!!walk && beat.walker === "ivan" && !walk.sheet), style: beat.walker === "ivan" && !walk?.sheet ? walk?.style : undefined })}
+        {sprite("far", { lit: lit.has("far"), visible: beat.walker !== "far" || !walk?.sheet, style: beat.walker === "far" && !walk?.sheet ? walk?.style : undefined })}
+        {/* Keep each decoded sheet in its own slot; a network-delayed src swap must never paint into a new frame box. */}
+        {stepNames.map(name => {
+          const sheet = s[name];
+          if (!sheet) return null;
+          const active = walk?.sheet === sheet && !inCab;
+          return <div key={name} hidden={!active} className={styles.layer} style={{ ...box(sheet), ...(active ? walk.style : {}) }}
+            data-layer={active ? beat.walker : undefined} data-walking={active ? "walking" : undefined}>
+            <img className={styles.sheet} data-motion src={source(sheet.src, true)} alt="" draggable={false} decoding="sync" style={frameStyle(sheet, active ? walk.frame : 0)} />
+          </div>;
+        })}
+        {masks.map(name => s[name] && sprite(name, { motion: true, visible: walk?.occluder === name && !inCab }))}
         {sprite("barge")}
-        {beat.onDeck && sprite("gift", { style: move(s.gift, craneDeckDelta) })}
+        {sprite("gift", { visible: !beat.lifted, style: beat.onDeck ? move(s.gift, craneDeckDelta) : undefined })}
         <div className={styles.layer} style={box(art.top)} data-layer="top" data-lit={lit.has("near") || undefined}>
           <img
             className={styles.sheet}
@@ -397,9 +417,9 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
             style={sheetStyle}
           />
         </div>
-        {inCab && (
-          <div className={styles.layer} style={box(cabSheet)} data-layer={`cab${who}`}>
-            <img className={styles.sheet} src={source(cabSheet.src)} alt="" draggable={false} decoding="sync" style={frameStyle(cabSheet, beat.frame)} />
+        {quayWalk && cabSheet && (
+          <div hidden={!inCab} className={styles.layer} style={box(cabSheet)} data-layer={inCab ? `cab${who}` : undefined}>
+            <img className={styles.sheet} data-motion src={source(cabSheet.src, true)} alt="" draggable={false} decoding="sync" style={frameStyle(cabSheet, beat.frame)} />
           </div>
         )}
         {beat.hook && (
@@ -412,10 +432,10 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
             {showSignal && (
               // Call 21.11: a radio link, not a rope — broken dashes running from the ПРУ roof, Wi-Fi arcs at both ends.
               <g data-barge-signal>
-                <path className={styles.signalCasing} pathLength={100} style={{ strokeWidth: dot.width * 2.2 }} d={signalPath} />
-                <path className={styles.packets} pathLength={100} style={{ strokeWidth: dot.width }} d={signalPath} data-barge-packets />
+                <path className={styles.signalCasing} pathLength={100} style={{ strokeWidth: signalWidth * 2.2 }} d={signalPath} />
+                <path className={styles.packets} pathLength={100} style={{ strokeWidth: signalWidth }} d={signalPath} data-barge-packets />
                 {[[sx, sy], [ex, ey]].flatMap(([x, y], end) => [0, 1, 2].map((i) => (
-                  <path key={`${end}-${i}`} className={styles.wave} style={{ animationDelay: `${i * 0.5}s`, strokeWidth: dot.width }}
+                  <path key={`${end}-${i}`} className={styles.wave} style={{ animationDelay: `${i * 0.5}s`, strokeWidth: signalWidth }}
                     d={`M${x - 3.6 * metre} ${y - metre} Q${x} ${y - 4.8 * metre} ${x + 3.6 * metre} ${y - metre}`} />
                 )))}
               </g>
@@ -460,8 +480,8 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
             )}
           </svg>
         )}
-        {hookAt && !beat.lifted && sprite("hook", { style: move(s.hook, hookAt) })}
-        {hookAt && beat.lifted && sprite("box", { style: move(s.box, hookAt) })}
+        {sprite("hook", { visible: !!hookAt && !beat.lifted, style: hookAt ? move(s.hook, hookAt) : undefined })}
+        {branch && sprite("box", { motion: true, visible: !!hookAt && beat.lifted, style: hookAt ? move(s.box, hookAt) : undefined })}
         {interactive && (
           <svg className={styles.overlay} viewBox={`0 0 ${art.width} ${art.height}`} aria-hidden="true">
             {!pointed && !selectedId && options.filter(({ id }) => !seen.includes(id)).map(({ id }, i) => {
@@ -475,7 +495,7 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
             })}
           </svg>
         )}
-        {options.map((option) => (
+        {options.map((option, index) => (
           <button
             key={option.id}
             data-hotspot-lit={(hovered === option.id) || undefined}
@@ -484,7 +504,7 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
             data-hotspot={option.id}
             data-offstage={!ids.includes(option.id) || undefined}
             style={hotspotStyle(option.id)}
-            aria-label={`${craneCaptions[option.id as keyof typeof craneCaptions]}: ${choiceLabel(option.label)}`}
+            aria-label={`${index + 1}. ${craneCaptions[option.id as keyof typeof craneCaptions]}: ${choiceLabel(option.label)}`}
             aria-pressed={(playing ?? selectedId) === option.id}
             disabled={!interactive}
             onClick={() => onSelect?.(option.id)}
@@ -494,11 +514,11 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
             onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setHovered(option.id); }}
             onBlur={() => setHovered(undefined)}
           >
-            <QuayPin id={option.id} number={options.indexOf(option) + 1} below={pinBelow(option.id)} />
+            <QuayPin id={option.id} number={index + 1} below={pinBelow(option.id)} />
           </button>
         ))}
       </div>
-      <ArtworkLoading status={status} onRetry={() => setAttempt((count) => count + 1)} />
+      <ArtworkLoading status={status} onRetry={() => retry((count) => count + 1)} />
     </figure>
   );
 }

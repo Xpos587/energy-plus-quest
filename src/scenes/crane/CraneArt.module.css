@@ -15,6 +15,7 @@
 /* Live quay: Blender layers stacked on the plate, in the same px space. */
 .layer { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; -webkit-user-drag: none; transition: filter 200ms ease-out; }
 div.layer { overflow: hidden; }
+.layer[hidden] { display: none; }
 .sheet { position: absolute; left: 0; top: 0; max-width: none; }
 .cable { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .cable line { stroke: #2b2f36; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
@@ -27,7 +28,7 @@ div.layer { overflow: hidden; }
 .plane > picture, .image { display: block; width: 100%; height: 100%; }
 .image { user-select: none; -webkit-user-drag: none; }
 
-/* The actors are the buttons: invisible boxes over Ivan's window, the ladder and the two cabs. */
+/* The three buttons sit on the loading cab, Petr and the office. */
 .hotspot {
   position: absolute;
   z-index: 3;
@@ -70,9 +71,22 @@ div.layer { overflow: hidden; }
 @keyframes packets { from { stroke-dashoffset: 3; } to { stroke-dashoffset: 0; } }
 .wave { fill: none; stroke: #ffd84a; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: wave 1.5s ease-out infinite; animation-play-state: var(--ambient-motion, running); filter: drop-shadow(0 0 2px #0b2340); }
 @keyframes wave { 0% { opacity: .95; transform: scale(.35); } 100% { opacity: 0; transform: scale(1.25); } }
-/* Ground walks: a dotted footpath marching along, one step per 600 ms; the occluder layer sits above. */
-.route { fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .9; animation: march 600ms linear infinite; animation-play-state: var(--ambient-motion, running); }
-@keyframes march { to { stroke-dashoffset: var(--dash); } }
+/* Screen-space steps keep their ink and gaps when the phone scales down the quay. */
+.route {
+  --step: 7px;
+  --gap: 13px;
+  --step-color: #fff;
+  fill: none;
+  stroke: #173c55;
+  stroke-linecap: round;
+  stroke-dasharray: var(--step) var(--gap);
+  animation: march 600ms linear infinite;
+  animation-play-state: var(--ambient-motion, running);
+}
+.route[data-walk="petr"] { --step: 1px; --gap: 12px; --step-color: #50e3dc; }
+.route path { vector-effect: non-scaling-stroke; stroke-width: 7px; }
+.route [data-barge-route] { stroke: var(--step-color); stroke-width: 3.5px; }
+@keyframes march { to { stroke-dashoffset: calc(0px - var(--step) - var(--gap)); } }
 @media (prefers-reduced-motion: reduce) { .route { animation: none; } .packets, .signalCasing { animation: none; } .wave { animation: none; opacity: .8; } }
 .dial { fill: #fff; stroke: #173c55; stroke-width: 4; }
 .hand { stroke: #173c55; stroke-width: 4; stroke-linecap: round; }
@@ -118,6 +132,10 @@ div.layer { overflow: hidden; }
   transition: background-color 160ms ease;
 }
 .pin[data-below] .pinChip { top: 0; bottom: auto; }
+/* Pin 3 sits on the office windows, not above the building or on its operator. */
+.hotspot[data-hotspot="remote"] .pin { top: 50%; bottom: auto; }
+.hotspot[data-hotspot="remote"] .pinChip { top: 0; bottom: auto; transform: translateY(-50%); }
+.hotspot[data-hotspot="remote"] .pin::after { display: none; }
 /* The pointer stays over the actor even when the chip slides to keep on screen. */
 .pin::after {
   content: "";

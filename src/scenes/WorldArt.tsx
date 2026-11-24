@@ -10,7 +10,7 @@ import { warehouseCallouts, warehouseDrawing } from "./inventory/callouts";
 import { parcelNames } from "./names";
 import { lastmileChoiceArtwork } from "./lastmile/expandedArtwork";
 import { lastmileChoiceImage } from "./lastmile/artworkFamily";
-import { lastmileCamera } from "./lastmile/camera";
+import { lastmileCamera, lastmileTapOffsets } from "./lastmile/camera";
 import { LastmileMotion } from "./lastmile/LastmileMotion";
 import type { SceneArtProps, SceneId, SceneOption } from "./types";
 import styles from "./WorldArt.module.css";
@@ -176,6 +176,7 @@ export function WorldArt({
       : framingScale(size, view, hotspots);
   const interactiveMarkers = markers &&
     (scene !== "inventory" || (!showResult && !!onSelect));
+  const tapOffsets = composition ? lastmileTapOffsets(scale) : undefined;
   const planeWidth = view.width * scale;
   const planeHeight = planeWidth * view.height / view.width;
   const active = options.find((option) => option.id === selectedId);
@@ -291,7 +292,7 @@ export function WorldArt({
           </span>
         )}
         {interactiveMarkers &&
-          hotspots.map((point) => {
+          hotspots.map((point, i) => {
             const index = options.findIndex(
               (candidate) => candidate.id === point.id,
             );
@@ -309,7 +310,7 @@ export function WorldArt({
                 data-choice-id={point.id}
                 className={`${mapStyles.mapNumber} ${styles.marker}`}
                 title={scene === "lastmile" ? undefined : caption ?? choiceLabel(option.label)}
-                style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }}
+                style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%`, marginLeft: tapOffsets?.[i] }}
                 aria-label={[
                   `Вариант ${index + 1}`,
                   choiceLabel(option.label),

@@ -6,13 +6,6 @@ import { CraneArt } from "./CraneArt";
 export const craneIntroSourceIds = ["53B56B9E", "62451EC9", "6F7BE91B"] as const;
 const choices = [
   {
-    id: "remote",
-    label: "5EDD1701",
-    result: ["77362BA7", "5A05E1F5", "44E790DE"],
-    scoreId: "47D92404",
-    score: { energy: 4, empathy: 4, efficiency: 5 },
-  },
-  {
     id: "rush",
     label: "0023E31A",
     result: ["27629778"],
@@ -26,7 +19,13 @@ const choices = [
     scoreId: "2B2A52A6",
     score: { energy: -2, empathy: 4, efficiency: -3 },
   },
-
+  {
+    id: "remote",
+    label: "5EDD1701",
+    result: ["77362BA7", "5A05E1F5", "44E790DE"],
+    scoreId: "47D92404",
+    score: { energy: 4, empathy: 4, efficiency: 5 },
+  },
 ] as const;
 
 export function craneOptions(context: SceneContext) {

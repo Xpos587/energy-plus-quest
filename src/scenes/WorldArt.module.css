@@ -96,6 +96,7 @@
 .stage:is([data-world-scene="inventory"], [data-world-scene="lastmile"]) .marker::after { content: none; }
 
 
+.stage[data-world-scene="lastmile"] .marker { border-radius: 0; }
 .stage[data-world-scene="lastmile"] .marker[data-hotspot="robot"] { margin-top: 0; }
 
 

@@ -11,7 +11,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     await page.locator("[data-choice-confirm]").click();
     const flight = page.locator('[data-delivery-leg="flight"] img');
     await expect(flight).toBeVisible();
-    await expect(flight).toHaveAttribute('src', /revision-22\/flight-boat-tall\.webp$/);
+    await expect(flight).toHaveAttribute('src', /revision-33\/flight-boat-tall\.webp$/);
     await flight.evaluate((image: HTMLImageElement) => image.decode());
     await expect(flight).not.toHaveJSProperty('naturalWidth', 0);
     expect(await flight.evaluate(image => getComputedStyle(image).animationName)).toBe('none');

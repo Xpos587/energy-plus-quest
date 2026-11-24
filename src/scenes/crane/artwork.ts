@@ -88,10 +88,9 @@ function format(name: CraneFormat) {
     focus: around(story, tall ? 40 : 24, width, height),
     // Air around the story inside focus; the camera may crop into it to fill the screen.
     focusPad: tall ? 40 : 24,
-    // Tap targets are the actors themselves: Ivan on the ПРУ porch, the barge crane's cab, Petr by his crates.
-    // Owner 22.11: pin 2 on the ladder read as nothing; it marks the cab (about 5 × 7 m on screen around nearCabin).
+    // Remote is the office itself: centred on the windows below the ПРУ roof, not on Ivan on the steps.
     targets: {
-      remote: pad(sp.ivan, 14),
+      remote: { x: a.pru[0] - 4 * metre, y: a.pru[1], w: 8 * metre, h: 6 * Math.abs(layer.affine[1][2]) },
       rush: pad({ x: a.nearCabin[0] - 2.5 * metre, y: a.nearCabin[1] - 3.5 * metre, w: 5 * metre, h: 7 * metre }, 12),
       petr: pad(sp.far, 10),
     } as Record<string, { x: number; y: number; w: number; h: number }>,

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "Xpos587/energy-plus-quest",
-  "release": "media-2026-11-23-current-r31",
+  "release": "media-2026-11-24-current-r32",
   "archives": [
     {
       "name": "media-01-32eb00d20ba4.tar.gz",
@@ -4521,10 +4521,10 @@
       ]
     },
     {
-      "name": "runtime-95f3da06bf39.tar.gz",
-      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-11-23-current-r31/runtime-95f3da06bf39.tar.gz",
-      "sha256": "95f3da06bf391c662d37270e1f304398fd8d89b39bbd99de169e55780b63658b",
-      "bytes": 222004108,
+      "name": "runtime-fd99c04c02fb.tar.gz",
+      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-11-24-current-r32/runtime-fd99c04c02fb.tar.gz",
+      "sha256": "fd99c04c02fbcfa55709afdee36f3bd4f4eca0d2aa73b8cec53c7edff70d1cb8",
+      "bytes": 279986931,
       "files": [
         {
           "path": "design/scene-04/blender-v4/painted/face-inputs/desk/far.webp",
@@ -5668,13 +5668,13 @@
         },
         {
           "path": "public/scene-art/barge-v7/desk/occluder.webp",
-          "bytes": 2238216,
-          "sha256": "7e2d8dda8e173f1e5c162d9b2eb814d950045aea7e27ee22ab7d932f9152ba0e"
+          "bytes": 2247280,
+          "sha256": "906e7429eeb2a8c3aac0c7132fe26ec3257b5a3edeab0535d8e0b61cdfe66f25"
         },
         {
           "path": "public/scene-art/barge-v7/desk/plate.webp",
-          "bytes": 5558176,
-          "sha256": "b6c9e3b98ff5ede4e3e21b70de9b2549b854b17fa6333297ba55defdd7d32754"
+          "bytes": 5530030,
+          "sha256": "4b4667bd682e5e1229a7709af6c953322f2699093892df1bfd5e94458f81f32e"
         },
         {
           "path": "public/scene-art/barge-v7/desk/porch.webp",
@@ -5808,13 +5808,13 @@
         },
         {
           "path": "public/scene-art/barge-v7/mid/occluder.webp",
-          "bytes": 391996,
-          "sha256": "05306e8b23d0b4bf585994921d7f9f61bfa348cc71ba9bbc3816d46070b0e3b4"
+          "bytes": 2274338,
+          "sha256": "1b12b2a01e2b58c444ef2b7bb16857b3189daa5a0637c9e30f6f62e6731de2e4"
         },
         {
           "path": "public/scene-art/barge-v7/mid/plate.webp",
-          "bytes": 1158418,
-          "sha256": "f16cebac59043ad1f410d4bd22efaebaec96251b2312689db42c5dfa481af596"
+          "bytes": 5686250,
+          "sha256": "ce1a92ac12516ba8a1aab4e528682677d57a36da7c524379ec7f8a4f8e68da67"
         },
         {
           "path": "public/scene-art/barge-v7/mid/porch.webp",
@@ -5888,33 +5888,33 @@
         },
         {
           "path": "public/scene-art/barge-v7/outcome-petr-rail.webp",
-          "bytes": 600336,
-          "sha256": "8729c6140ed052a5a069275b48fe46c2d54c7840ddc2c44ba4d6aaacb19286c9"
+          "bytes": 2937118,
+          "sha256": "927746abd2f5c67ea878cae83dee175478aa86e4e4ce824d17b9ab1446603e66"
         },
         {
           "path": "public/scene-art/barge-v7/outcome-petr.webp",
-          "bytes": 1084246,
-          "sha256": "d02be52f6721d6f2640e2ea364011479d60ff06ca620d6279237e1dfddaaf67d"
+          "bytes": 5498986,
+          "sha256": "5742de68d674c21e2094b32c06e7ddabe1c6bc46098aa3c8cfb012d4ef3aaddc"
         },
         {
           "path": "public/scene-art/barge-v7/outcome-remote-rail.webp",
-          "bytes": 626612,
-          "sha256": "819354585fb470b92ef8535c60c62a10391e6357941e0f206de71deedba0760f"
+          "bytes": 3059128,
+          "sha256": "53167be05515a594e180edd4cfb03c5a47f78f3f1d8bead2ff9768476b651cd5"
         },
         {
           "path": "public/scene-art/barge-v7/outcome-remote.webp",
-          "bytes": 1083922,
-          "sha256": "25cb06512282f9274150cad7fa1e4849339d81fe376d3bc467e1c92004723de8"
+          "bytes": 5516820,
+          "sha256": "bd3654c9708e304cb827f3173b7d19f838685fbe9ba131894c91dd602d0f7518"
         },
         {
           "path": "public/scene-art/barge-v7/outcome-rush-rail.webp",
-          "bytes": 625680,
-          "sha256": "6301cfb8594438b9576cb4b7b558d969f6e63a1aadbff022e0ba6ab5da2630f1"
+          "bytes": 3054040,
+          "sha256": "2f117a16f8813058dbeb4bd225ab0201d83bb8ab1c71ca6e23347c9de6e444d1"
         },
         {
           "path": "public/scene-art/barge-v7/outcome-rush.webp",
-          "bytes": 1082994,
-          "sha256": "0511c7d6422202de6bc8df5cc9db62202b8f720aa15fe8158d4890d6b9606217"
+          "bytes": 5506216,
+          "sha256": "df0653f0972b5303dacb2da0b1348f9bbc9780fb5470aa7cf85ab61ee68f13b9"
         },
         {
           "path": "public/scene-art/barge-v7/tall/barge.webp",
@@ -5973,13 +5973,13 @@
         },
         {
           "path": "public/scene-art/barge-v7/tall/occluder.webp",
-          "bytes": 281340,
-          "sha256": "bca50b7483abe7b4c84fd5258e03e3f81710a3d9628e2db9ce0e6f8a38b98095"
+          "bytes": 1468876,
+          "sha256": "8c85b18b4ad94919c06b2703ae87c53ada9b51ee6f01248ffe7ffda152a9a512"
         },
         {
           "path": "public/scene-art/barge-v7/tall/plate.webp",
-          "bytes": 958402,
-          "sha256": "a579380be6a317d2aa94bc00c8e22c31d1f67d3335791f1d7f333c39a06e9f16"
+          "bytes": 4297224,
+          "sha256": "b594edc4ffbefe2df683ddd4b040209675ee755847078104155a6b9f5c218aac"
         },
         {
           "path": "public/scene-art/barge-v7/tall/porch.webp",
@@ -6113,13 +6113,13 @@
         },
         {
           "path": "public/scene-art/barge-v7/wide/occluder.webp",
-          "bytes": 407114,
-          "sha256": "5876395103195c16b402f39251fa2078da8924c16b31ac792a75eed8e0c7509a"
+          "bytes": 2402644,
+          "sha256": "3f582b03696ff1b9df9aef3ef491203cae4d5ab2d9ac9f6243f91ebb90b1ef61"
         },
         {
           "path": "public/scene-art/barge-v7/wide/plate.webp",
-          "bytes": 1177528,
-          "sha256": "789b1d15ac6f87acfd98cbf15ea6ab39c655e579ff5c406158404d5cf21240c3"
+          "bytes": 5570106,
+          "sha256": "c8d2f0a3686a895e6c22f5f9342cc580d18005f4bd49aca436a5f0bb31c6a58d"
         },
         {
           "path": "public/scene-art/barge-v7/wide/porch.webp",
@@ -6642,6 +6642,11 @@
           "sha256": "ff0afbc6f74c36c9e53bcd128faccf26edb7e8b2902323c7837fd9278b2675cf"
         },
         {
+          "path": "public/scene-art/lastmile-family-v1/revision-31/layout.json",
+          "bytes": 12327,
+          "sha256": "bdd1ef443736ba763d777774e55f9e819bff024152237baac017847dcff5fb54"
+        },
+        {
           "path": "public/scene-art/lastmile-family-v1/revision-31/tall-barge.webp",
           "bytes": 67132,
           "sha256": "4ff59c07a132a56198e0fb5401b080713ecd1fbfd5fb37318b614b5905c3685d"
@@ -6690,6 +6695,46 @@
           "path": "public/scene-art/lastmile-family-v1/revision-31/wide-rover.webp",
           "bytes": 22154,
           "sha256": "3b139e474a1baa7ee5b7035e288eddea9ee62a0159cbe345fcbdd75f286c889c"
+        },
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-32/flight-boat-arseniy-tall.webp",
+          "bytes": 2742984,
+          "sha256": "f02729503bd7551e67ab398282371097e6ffaae42a502c432590404afd3ea2cd"
+        },
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-32/flight-parcel-arseniy-tall.webp",
+          "bytes": 2958778,
+          "sha256": "56dd9a11c2a4f89cefb0ca9b96e95f6405143a0be6bb51b9c4011a0eeb61dac3"
+        },
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-33/choice-wide.webp",
+          "bytes": 1515984,
+          "sha256": "995fb9365f2aa2b8fe9df014948b939aa42228c4e6040e812115c61cbdd7b032"
+        },
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-33/flight-boat-arseniy-tall.webp",
+          "bytes": 2754712,
+          "sha256": "93b728cf3d0d1143de11d2ebb284fe03b4ec55065d605a2043c4bfbe74df4c0f"
+        },
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-33/flight-boat-tall.webp",
+          "bytes": 2753648,
+          "sha256": "714fc3e93a79f98f32b4ff68a4ddaba8181c4688f7bf69021a770e6b5ed82c29"
+        },
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-33/flight-parcel-arseniy-tall.webp",
+          "bytes": 2964868,
+          "sha256": "1bdba817764b511fb81c97a26637b2a469bf805c487bd2cb6640d187d360ec42"
+        },
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-33/flight-parcel-tall.webp",
+          "bytes": 2964326,
+          "sha256": "788c024072f51ebbe1b724e15e54f2cfaa27f2c34f071d2e103fb4089a935c4b"
+        },
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-34/choice-wide.webp",
+          "bytes": 1501308,
+          "sha256": "8e283fe9de2125418d89f7a91de0fade9ad22a39810a88c1fc85ab08093d96ee"
         },
         {
           "path": "public/scene-art/lastmile-r5/choice-tall.webp",

@@ -26,18 +26,14 @@ for (const parcel of ['camera', 'socks', 'boat']) {
       await choice.click();
       await confirm.click();
       await expect(page.locator('[data-result-reader]')).toBeVisible(); // page through only once the result is there
-      for (let n = 0; n < 30; n++) {
-        const more = page.getByRole('button', { name: 'Читать дальше', exact: true });
-        if (!await more.isVisible()) break;
-        await more.scrollIntoViewIfNeeded();
-        if (!await more.isVisible()) break; // scrolling can finish the text and turn it into the proceed button
-        await expect(more).toBeInViewport({ ratio: 1 });
-        await more.click();
+      // One footer button. Font/layout measurement can change its label from «Читать дальше»
+      // to «Дальше…» between two automation actions, without changing what the player clicks.
+      const next = page.getByRole('button', { name: /^(Читать дальше|Дальше: последняя миля)$/ });
+      for (let n = 0; n < 30 && await next.isVisible(); n++) {
+        await next.scrollIntoViewIfNeeded();
+        await expect(next).toBeInViewport({ ratio: 1 });
+        await next.click();
       }
-      const proceed = page.getByRole('button', { name: 'Дальше: последняя миля', exact: true });
-      await proceed.scrollIntoViewIfNeeded();
-      await expect(proceed).toBeInViewport({ ratio: 1 });
-      await proceed.click();
       await expect(page.locator('[data-scene="lastmile"]')).toBeVisible();
       await expect(page.locator('[data-scene-briefing][data-reading="true"]')).toBeVisible();
       await page.screenshot({ path: `${captures}/${info.project.name}-${parcel}-${id}-lastmile.png` });

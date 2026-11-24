@@ -28,6 +28,8 @@ it("keeps the whole quay hidden until the last sprite decodes, and retries faile
   const delayed = new Promise<void>((resolve) => {
     release = resolve;
   });
+  let releaseBox!: () => void;
+  const box = new Promise<void>((resolve) => { releaseBox = resolve; });
   let fail = false;
   let releaseOffice!: () => void;
   const office = new Promise<void>((resolve) => {
@@ -47,6 +49,7 @@ it("keeps the whole quay hidden until the last sprite decodes, and retries faile
         return Promise.reject(new Error("network"));
       }
       if (this.src.includes("/desk/occluder.webp")) return office;
+      if (this.src.includes("/desk/box.webp")) return box;
       return Promise.resolve();
     }),
   });
@@ -70,6 +73,10 @@ it("keeps the whole quay hidden until the last sprite decodes, and retries faile
     expect(plane().style.visibility).toBe("hidden");
     await act(async () => releaseOffice());
     expect(plane().style.visibility).toBe("visible");
+    expect(host.querySelector('[data-artwork-status="loading"]')).not.toBeNull();
+    expect(host.querySelector("[data-playing]")).toBeNull();
+    await act(async () => releaseBox());
+    expect(host.querySelector('[data-playing="remote"]')).not.toBeNull();
     expect(document.querySelector("[data-artwork-status]")).toBeNull();
     await act(async () => root.render(null));
     fail = true;

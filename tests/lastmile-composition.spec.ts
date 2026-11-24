@@ -20,7 +20,7 @@ for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 844], [
       return { width: s.width, height: s.height, left: p.left-s.left, top: p.top-s.top, planeWidth: p.width, planeHeight: p.height, hintBottom: hint.bottom-s.top };
     });
     // One wide drawing on every screen (owner 22.11).
-    await expect(stage.locator('img').first()).toHaveAttribute('src', /revision-31\/choice-wide\.webp$/);
+    await expect(stage.locator('img').first()).toHaveAttribute('src', /revision-34\/choice-wide\.webp$/);
     // The art always covers the whole stage: no bands at any layout.
     expect(view.left).toBeLessThanOrEqual(0.5);
     expect(view.top).toBeLessThanOrEqual(0.5);
@@ -37,6 +37,26 @@ for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 844], [
     for (let i = 0; i < annotations.length; i++) for (let j = i + 1; j < annotations.length; j++) {
       const a = annotations[i], b = annotations[j];
       expect(Math.hypot(a.cx - b.cx, a.cy - b.cy), `${a.id}/${b.id} breathing rings overlap`).toBeGreaterThan(a.radius + b.radius);
+    }
+    if (width === 320 || width === 390) {
+      const k = view.planeWidth / bounds.width, crane = bounds.landmarks.crane;
+      expect(view.left + crane.x*k).toBeGreaterThan(0);
+      expect(view.left + (crane.x+crane.w)*k).toBeLessThan(view.width);
+      const buttons = await stage.locator('button[data-hotspot]').evaluateAll(nodes => nodes.map(node => {
+        const box = node.getBoundingClientRect();
+        // Hit-test the actual corners, not just the bounding rect of a clipped or rounded target.
+        const corners = [box.left+.25, box.right-.25].every(x => [box.top+.25, box.bottom-.25].every(y => document.elementFromPoint(x,y)?.closest('button') === node));
+        return { id: node.getAttribute('data-hotspot'), left: box.left, right: box.right, width: box.width, height: box.height, corners };
+      }));
+      for (const [i, button] of buttons.entries()) {
+        expect(button.width).toBeGreaterThanOrEqual(44);
+        expect(button.height).toBeGreaterThanOrEqual(44);
+        expect(button.corners).toBe(true);
+        if (i) expect(button.left).toBeGreaterThan(buttons[i-1].right);
+        const silhouette = (await stage.locator(`[data-lastmile-zone="${button.id}"]`).boundingBox())!;
+        if (i) expect(silhouette.x).toBeGreaterThan(buttons[i-1].right);
+        if (i+1 < buttons.length) expect(silhouette.x + silhouette.width).toBeLessThan(buttons[i+1].left);
+      }
     }
     const drawing = bounds;
     const zones = await stage.evaluate(el => {
