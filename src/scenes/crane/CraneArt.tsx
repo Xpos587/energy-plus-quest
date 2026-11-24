@@ -432,8 +432,8 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
             {showSignal && (
               // Call 21.11: a radio link, not a rope — broken dashes running from the ПРУ roof, Wi-Fi arcs at both ends.
               <g data-barge-signal>
-                <path className={styles.signalCasing} pathLength={100} style={{ strokeWidth: signalWidth * 2.2 }} d={signalPath} />
-                <path className={styles.packets} pathLength={100} style={{ strokeWidth: signalWidth }} d={signalPath} data-barge-packets />
+                <path className={styles.signalCasing} d={signalPath} />
+                <path className={styles.packets} d={signalPath} data-barge-packets />
                 {[[sx, sy], [ex, ey]].flatMap(([x, y], end) => [0, 1, 2].map((i) => (
                   <path key={`${end}-${i}`} className={styles.wave} style={{ animationDelay: `${i * 0.5}s`, strokeWidth: signalWidth }}
                     d={`M${x - 3.6 * metre} ${y - metre} Q${x} ${y - 4.8 * metre} ${x + 3.6 * metre} ${y - metre}`} />

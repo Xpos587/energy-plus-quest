@@ -84,6 +84,14 @@
   .frame [aria-label="Условие задания"] [aria-label="Текст условия"] { max-height: 24dvh; }
   .frame [data-carrier-tap-hint] { top: 8px; }
 }
+@media (max-width: 440px) and (orientation: portrait) {
+  /* Reserve the sheet space that cover would otherwise spend cropping the quay.
+     The 1800px-tall plate needs 1292px from helicopter to crane, plus 6 CSS px at either edge. */
+  .app[data-scene="lastmile"] .frame :is([data-testid="scene-question"], [aria-label="Условие задания"], [data-choice-inspection]) {
+    min-height: calc(100dvh - var(--scene-header-height) - (100vw - 12px) * 1800 / 1292);
+  }
+  .app[data-scene="lastmile"] .frame :is([data-choice-navigation], [data-choice-inspection] > div:last-child, [aria-label="Условие задания"] > div:last-child) { margin-top: auto; }
+}
 @media (max-width: 360px) and (orientation: portrait) {
   /* The stacked actions and truck instruments need more than 56dvh here. */
   .app[data-scene="carrier"] .frame[data-camera-inspection="true"] [data-choice-inspection] {

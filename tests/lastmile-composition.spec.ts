@@ -4,14 +4,36 @@ import { lastmileChoiceArtwork as bounds } from '../src/scenes/lastmile/expanded
 // Published R5 geometry and rendered hit areas. Paint composition is reviewed visually,
 // not inferred from the obsolete R4 Blender object projections.
 
-for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 844], [412, 915], [600, 960], [1024, 1366], [667, 375], [844, 390], [1180, 820], [1024, 768], [1366, 768], [1440, 900], [1920, 1080], [2560, 1080]]) {
+for (const [width, height] of [[320, 568], [320, 960], [360, 640], [360, 800], [375, 667], [384, 854], [390, 844], [393, 873], [412, 915], [414, 896], [428, 926], [430, 932], [440, 956], [600, 960], [1024, 1366], [667, 375], [844, 390], [1180, 820], [1024, 768], [1366, 768], [1440, 900], [1920, 1080], [2560, 1080]]) {
   test(`lastmile artwork and hit areas fit ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/scenes.html?scene=lastmile&parcel=boat&recipient=khor');
-    const next = page.getByRole('button', { name: /^(Далее|К выбору)$/ });
-    for (let i = 0; i < 10 && await next.isVisible(); i++) await next.click();
+    const portraitPhone = width <= 440 && height > width;
     const stage = page.locator('[data-world-scene="lastmile"]');
     await expect(stage).toHaveAttribute('data-artwork-ready', 'true');
+    // Check both frames: the sheet can have a different height while reading.
+    const checkPhoneQuay = async () => {
+      const plane = (await stage.locator('[data-world-plane]').boundingBox())!;
+      const frame = (await stage.boundingBox())!;
+      const scale = plane.width / bounds.width;
+      for (const box of [bounds.landmarks.crane, bounds.motion.rotor]) {
+        expect(plane.x + box.x * scale - frame.x).toBeGreaterThan(5);
+        expect(frame.x + frame.width - plane.x - (box.x + box.w) * scale).toBeGreaterThan(5);
+        expect(plane.y + box.y * scale).toBeGreaterThanOrEqual(frame.y);
+        expect(plane.y + (box.y + box.h) * scale).toBeLessThanOrEqual(frame.y + frame.height);
+      }
+      for (const vehicle of await stage.locator('[data-lastmile-zone]').all()) {
+        const box = (await vehicle.boundingBox())!;
+        expect(box.x - frame.x).toBeGreaterThan(5);
+        expect(box.x + box.width).toBeLessThan(frame.x + frame.width - 5);
+        expect(box.y).toBeGreaterThanOrEqual(frame.y);
+        expect(box.y + box.height).toBeLessThanOrEqual(frame.y + frame.height);
+      }
+    };
+    if (portraitPhone) await checkPhoneQuay();
+    const next = page.getByRole('button', { name: /^(Далее|К выбору)$/ });
+    for (let i = 0; i < 10 && await next.isVisible(); i++) await next.click();
+    if (portraitPhone) await checkPhoneQuay();
     await stage.locator('img').evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
     const view = await stage.evaluate(el => {
       const s = el.getBoundingClientRect();
@@ -38,10 +60,7 @@ for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 844], [
       const a = annotations[i], b = annotations[j];
       expect(Math.hypot(a.cx - b.cx, a.cy - b.cy), `${a.id}/${b.id} breathing rings overlap`).toBeGreaterThan(a.radius + b.radius);
     }
-    if (width === 320 || width === 390) {
-      const k = view.planeWidth / bounds.width, crane = bounds.landmarks.crane;
-      expect(view.left + crane.x*k).toBeGreaterThan(0);
-      expect(view.left + (crane.x+crane.w)*k).toBeLessThan(view.width);
+    if (portraitPhone) {
       const buttons = await stage.locator('button[data-hotspot]').evaluateAll(nodes => nodes.map(node => {
         const box = node.getBoundingClientRect();
         // Hit-test the actual corners, not just the bounding rect of a clipped or rounded target.
@@ -71,7 +90,7 @@ for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 844], [
     // trims both row ends evenly; every vehicle then still keeps its centre, and its hotspot, on screen.
     const row = Math.max(...zones.map(b => b.right)) - Math.min(...zones.map(b => b.left));
     for (const box of zones) {
-      if (row <= view.width) {
+      if (portraitPhone || row <= view.width) {
         expect(box.left).toBeGreaterThanOrEqual(-1);
         expect(box.right).toBeLessThanOrEqual(view.width + 1);
       } else {

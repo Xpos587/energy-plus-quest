@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { contourBox, lastmileCamera, lastmileTopInset } from "./camera";
-import contours from "./segmentedContours.json";
+import { lastmileCamera, lastmileTopInset } from "./camera";
 import { lastmileChoiceArtwork as art } from "./expandedArtwork";
 
 it("camera always covers the stage, never exposing the background", () => {
@@ -14,26 +13,7 @@ it("camera always covers the stage, never exposing the background", () => {
     }
 });
 
-// The v1a crane no longer fits beside the entire vehicle row in the narrower
-// native crops. Preserve vehicle silhouettes first; never zoom out on a selection.
-it.each([[360, 436.84375, true], [390, 525.84375, true], [412, 596.84375, false], [360, 510.734375, false], [390, 574.734375, false], [412, 645.734375, false]] as const)(
-  "%ix%i preserves vehicles and destinations (whole stern crane fits: %s)",
-  (width, height, craneFits) => {
-    const view = lastmileCamera({ width, height });
-    const scale = view.width / art.width;
-    expect(scale).toBeCloseTo(Math.max(width / art.width, height / art.height), 12);
-    const { crane, ...destinations } = art.landmarks;
-    const craneRight = view.left + (crane.x + crane.w) * scale;
-    expect(craneRight < width - 5).toBe(craneFits);
-    const boxes = [...Object.values(destinations), art.motion.rotor, ...Object.values(contours.regions).map(({ path }) => contourBox(path))];
-    for (const { x, y, w, h } of boxes) {
-      expect(view.left + x * scale).toBeGreaterThan(craneFits ? 5 : 0);
-      expect(width - view.left - (x + w) * scale).toBeGreaterThan(craneFits ? 5 : 0);
-      expect(view.top + y * scale).toBeGreaterThan(lastmileTopInset(width));
-      expect(height - view.top - (y + h) * scale).toBeGreaterThan(5);
-    }
-  },
-);
+// Phone framing depends on the rendered sheet height; lastmile-composition.spec.ts checks both briefing and choice.
 
 // Measured map stages (390x844 → 390x526 above the sheet, desktop → stage beside the side panel).
 it.each([[390, 526], [412, 597], [768, 751], [704, 704], [896, 736], [1040, 836], [1520, 1016], [2160, 1016]])(

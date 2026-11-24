@@ -66,9 +66,11 @@ div.layer { overflow: hidden; }
 /* Story overlay for the hand-drawn cast: remote signal, the 3-hour clock, reactions. */
 .overlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 /* Remote (call 21.11): a broken radio line on a dark casing, dashes running from the ПРУ roof to the cab (pathLength 100). */
-.signalCasing { fill: none; stroke: #0b2340b3; stroke-linecap: round; stroke-dasharray: 1.6 1.4; animation: packets 900ms linear infinite; animation-play-state: var(--ambient-motion, running); }
-.packets { fill: none; stroke: #ffd84a; stroke-linecap: round; stroke-dasharray: 1.6 1.4; animation: packets 900ms linear infinite; animation-play-state: var(--ambient-motion, running); filter: drop-shadow(0 0 4px #ffd84a); }
-@keyframes packets { from { stroke-dashoffset: 3; } to { stroke-dashoffset: 0; } }
+/* Screen-space like .route: fixed px dashes and widths, so the radio line reads as broken dashes on every screen (a scaled pathLength dash merged into a solid bar on phones). */
+.signalCasing, .packets { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 12px 18px; animation: packets 900ms linear infinite; animation-play-state: var(--ambient-motion, running); }
+.signalCasing { stroke: #0b2340b3; stroke-width: 11px; }
+.packets { stroke: #ffd84a; stroke-width: 5px; filter: drop-shadow(0 0 4px #ffd84a); }
+@keyframes packets { from { stroke-dashoffset: 30px; } to { stroke-dashoffset: 0; } }
 .wave { fill: none; stroke: #ffd84a; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: wave 1.5s ease-out infinite; animation-play-state: var(--ambient-motion, running); filter: drop-shadow(0 0 2px #0b2340); }
 @keyframes wave { 0% { opacity: .95; transform: scale(.35); } 100% { opacity: 0; transform: scale(1.25); } }
 /* Screen-space steps keep their ink and gaps when the phone scales down the quay. */
