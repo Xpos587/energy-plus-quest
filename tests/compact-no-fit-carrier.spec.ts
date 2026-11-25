@@ -12,11 +12,15 @@ for (const carrier of ["old", "old4", "crew"] as const) {
       await page.locator("[data-choice-confirm]").click();
       const result = page.locator('[data-failure-art="boat-place-3"]');
       await expect(result).toBeVisible();
-      const image = result.locator("img");
+      const image = result.locator("img:visible");
       await expect(image).toHaveJSProperty("complete", true);
       const currentSrc = await image.evaluate((node: HTMLImageElement) => node.currentSrc);
-      expect(currentSrc).toContain(`boat-zone3-no-fit-${width > 900 ? "wide-" : ""}${carrier}-v50.webp`);
+      expect(currentSrc).toContain(`boat-zone3-no-fit-${carrier}-v50.webp`);
       expect(await image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0);
+      // Owner 25.11: no grey bands — the picture fills the stage.
+      const [box, art] = [await result.boundingBox(), await image.boundingBox()];
+      expect(Math.abs(box!.height - art!.height)).toBeLessThan(2);
+      expect(await image.evaluate((node) => getComputedStyle(node).objectFit)).toBe("cover");
       await mkdir(".tmp-work/compact-place3", { recursive: true });
       await page.screenshot({ path: `.tmp-work/compact-place3/boat-place-3-${carrier}-${width}.png` });
     });

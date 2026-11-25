@@ -14,7 +14,7 @@ const resultHeadings: Partial<Record<SceneId, Record<string, string>>> = {
     remote: "Кран из офиса, без подъёма",
     rush: "Подъём в кабину — много сил",
     wait: "Баржа ушла без подарка",
-    petr: "Пётр выручил, свой груз отложил",
+    petr: "Пётр выручил, расписание сбилось",
   },
   lastmile: lastmileHeadings,
 };

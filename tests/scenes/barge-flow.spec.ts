@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { scenarioParagraph } from "../helpers/scenario-copy";
 
-const source = ["53B56B9E", "62451EC9", "6F7BE91B"].map((id) =>
+const source = ["53B56B9E", "62451EC9", "6F7BE91B", "4C1A9E27"].map((id) =>
   scenarioParagraph(id),
 );
 
@@ -17,7 +17,7 @@ for (const viewport of [
     await page.goto("/scenes.html?scene=crane&parcel=camera&recipient=alva");
 
     expect(source.join(" ")).toMatch(
-      /беспилотном тягаче[\s\S]*кран[\s\S]*Иван/,
+      /привезли в порт[\s\S]*кран[\s\S]*Иван/,
     );
     await expect(page.getByTestId("scene-question")).toContainText(
       "Как погрузить подарок на баржу?",
@@ -25,8 +25,8 @@ for (const viewport of [
     // One screen (call 17.11): the story and the quay choice together, no «К выбору» step.
     await expect(page.getByRole("button", { name: /^(Далее|К выбору)$/ })).toHaveCount(0);
     await expect(page.locator('[data-scene-briefing][data-reading="true"]')).toHaveCount(0);
-    // The first paragraph names the parcel in place of «(название сюрприза)».
-    await expect(page.getByTestId("scene-question")).toContainText("Ваш фотоаппарат уже на причале");
+    // Owner copy 25.11: the intro says «подарок», no parcel name.
+    await expect(page.getByTestId("scene-question")).toContainText("Ваш подарок вместе с другими грузами привезли в порт.");
     for (const text of source.slice(1)) await expect(page.getByTestId("scene-question")).toContainText(text);
     // Owner 20.11: one choice UI — the pins on the quay, no option buttons under the picture.
     await expect(page.locator('[data-scene-choice]')).toHaveCount(0);

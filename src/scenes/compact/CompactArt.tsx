@@ -144,17 +144,17 @@ export function CompactArt({
         data-fixed-result
         data-failure-art="boat-place-3"
       >
-        <picture className={styles.failurePicture}>
-          <source
-            media="(min-width: 901px)"
-            srcSet={art.wide}
-          />
+        {/* Stage aspect picks the art (container query): no letterbox bands on desktop. */}
+        {([["wide", art.wide], ["portrait", art.portrait]] as const).map(([format, src]) => (
           <img
+            key={format}
             className={styles.failureImage}
-            src={art.portrait}
+            data-format={format}
+            src={src}
+            loading="lazy"
             alt="Лодка осталась на тележке снаружи фуры: рабочие оценивают слишком маленькое место над тремя коробками."
           />
-        </picture>
+        ))}
       </figure>
     );
   }

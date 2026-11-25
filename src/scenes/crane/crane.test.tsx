@@ -15,7 +15,7 @@ const context: SceneContext = {
 };
 const cases = [
   ["rush", "0023E31A", ["27629778"], "639F545D", [-4, -3, 3]],
-  ["petr", "0C6EC2FC", ["42344E38", "64BD7433"], "2B2A52A6", [-2, 4, -3]],
+  ["petr", "0C6EC2FC", ["42344E38"], "2B2A52A6", [-2, 4, -3]],
   [
     "remote",
     "5EDD1701",
@@ -26,12 +26,11 @@ const cases = [
 ] as const;
 
 describe("craneScene source contract", () => {
-  it("uses the three canonical intro paragraphs with Ivan awaiting player orders", () => {
+  it("uses the four canonical intro paragraphs (owner copy 25.11) with Ivan awaiting player orders", () => {
     expect(craneScene.intro(context)).toEqual(
-      ["53B56B9E", "62451EC9", "6F7BE91B"].map((id) =>
-        source(id).replace("(название сюрприза)", "фотоаппарат"),
-      ),
+      ["53B56B9E", "62451EC9", "6F7BE91B", "4C1A9E27"].map((id) => source(id)),
     );
+    expect(craneScene.intro(context).at(-1)).toContain("Иван ждет ваших распоряжений");
   });
   for (const parcel of Object.keys(
     parcelNames,
@@ -53,35 +52,10 @@ describe("craneScene source contract", () => {
             efficiency: score[2],
           });
           expect(option.result).toEqual(
-            paragraphs.map((p) =>
-              source(p)
-                .replace("(название сюрприза)", parcelNames[parcel].genitive)
-                .replace("(имя персонажа)", recipientNames[recipient].genitive)
-                .replaceAll("(подарок)", parcelNames[parcel].accusative)
-                .replace("(персонажу)", recipientNames[recipient].dative)
-                .replace(
-                  "Теперь он придет",
-                  `Теперь ${parcelNames[parcel].pronoun} ${parcel === "socks" ? "придут" : "придет"}`,
-                ),
-            ),
+            paragraphs.map((p) => source(p).replaceAll("(подарок)", parcelNames[parcel].accusative)),
           );
+          for (const text of option.result) expect(text).not.toMatch(/\(.+?\)/);
         });
-        expect(craneScene.intro({ ...context, parcel, recipient })[0]).toBe(
-          source("53B56B9E")
-            .replace("(название сюрприза)", parcelNames[parcel].nominative)
-            .replace(
-              /^Ваш /,
-              parcel === "boat"
-                ? "Ваша "
-                : parcel === "socks"
-                  ? "Ваши "
-                  : "Ваш ",
-            )
-            .replace(
-              "— его вместе",
-              `— ${parcel === "boat" ? "её" : parcel === "socks" ? "их" : "его"} вместе`,
-            ),
-        );
       });
     }
   }
@@ -224,18 +198,3 @@ describe("craneScene source contract", () => {
   });
 });
 
-it.each([
-  ["socks", "Ваши вязаные носки", "Теперь они придут", "— их вместе"],
-  ["boat", "Ваша лодка", "Теперь она придет", "— её вместе"],
-  ["camera", "Ваш фотоаппарат", "Теперь он придет", "— его вместе"],
-] as const)(
-  "agrees the parcel gender and number for %s",
-  (parcel, opening, arrival, transport) => {
-    const selection = { ...context, parcel };
-    expect(craneScene.intro(selection)[0]).toContain(opening);
-    expect(craneScene.intro(selection)[0]).toContain(transport);
-    expect(
-      craneScene.options(selection).find(({ id }) => id === "petr")?.result[0],
-    ).toContain(arrival);
-  },
-);

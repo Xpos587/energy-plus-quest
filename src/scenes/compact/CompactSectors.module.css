@@ -223,8 +223,18 @@
     left: clamp(calc(100cqw - 100cqw * 1040 / var(--detail-width)), calc(50% - 100cqw * var(--detail-desktop-x) / var(--detail-width)), 0px);
   }
 }
-.failurePicture, .failureImage { display: block; width: 100%; height: 100%; }
-.failureImage { object-fit: contain; background: #e4eef2; }
+.stage[data-failure-art] { container-type: size; }
+/* 1536x1024 art; workers stand at its edges, so cover only crops sky/floor or ≤236px of side margin. */
+.failureImage { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 38% 50%; background: #e4eef2; }
+.failureImage[data-format="wide"] { display: none; object-position: 50% 50%; }
+@container (min-aspect-ratio: 19/10) {
+  .failureImage[data-format="wide"] { display: block; }
+  .failureImage[data-format="portrait"] { display: none; }
+}
+/* ponytail: stages narrower than 5:4 (1024x768 desktops) keep both workers via contain + thin bands; an outpainted tall art would remove them. */
+@container (max-aspect-ratio: 5/4) {
+  .failureImage { object-fit: contain; }
+}
 @media (max-width: 900px) and (orientation: portrait) {
   :global([data-scene="compact"] [data-layout="result"]:has([data-failure-art="boat-place-3"])) {
     grid-template-rows: calc(100vw * 1024 / 1536) minmax(0, 1fr) !important;

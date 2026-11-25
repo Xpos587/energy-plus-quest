@@ -9,6 +9,6 @@ it("puts the whole scene story on the choice screen without spoiling results", (
   const html = renderToStaticMarkup(<CraneDecisionContext paragraphs={intro} />);
   expect(html).toContain("data-crane-decision-context");
   for (const text of intro) expect(html).toContain(text);
-  for (const resultId of ["27629778", "64BD7433", "77362BA7", "42344E38"])
+  for (const resultId of ["27629778", "77362BA7", "42344E38"])
     expect(html).not.toContain(scenarioParagraph(resultId));
 });
