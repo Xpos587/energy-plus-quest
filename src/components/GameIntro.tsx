@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ChartLine, Heart, Zap } from "lucide-react";
 import { type CSSProperties, useRef, useState } from "react";
 import { scenarioParagraph } from "../game/scenarioDocument";
 import { sceneChoiceImage } from "../scenes/artwork";
+import { imageAsset } from "../game/imageAssets";
 import { usePageTitle } from "./usePageTitle";
 import { BrandLockup } from "./BrandLockup";
 import styles from "./GameIntro.module.css";
@@ -58,6 +59,7 @@ const metrics = [
 ];
 
 const introWorld = sceneChoiceImage("lastmile");
+const introWorldTall = imageAsset("scene-art/lastmile-family-v1/revision-35/intro-tall.webp");
 
 
 export function GameIntro({
@@ -90,7 +92,11 @@ export function GameIntro({
       <main className={styles.main} id="quest-main">
         {page < 0 ? (
           <section className={styles.cover} aria-labelledby="intro-title">
-            <img className={styles.coverArt} src={introWorld} alt="" fetchPriority="high" />
+            {/* Owner 25.11: on landscape screens the cover art continues up into the sky instead of leaving it empty. */}
+            <picture className={styles.coverPicture}>
+              <source media="(min-width: 701px) and (orientation: landscape)" srcSet={introWorldTall} />
+              <img className={styles.coverArt} src={introWorld} alt="" fetchPriority="high" />
+            </picture>
             <div className={styles.copy}>
               <h1 id="intro-title">
                 Доставляем <br />

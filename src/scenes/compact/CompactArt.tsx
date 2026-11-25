@@ -14,11 +14,11 @@ import { layoutRegions } from "./layout";
 import { useCompactLayout } from "./editor/useCompactLayout";
 
 const failedLoadingArt = {
-  old: { portrait: imageAsset('compact-art/boat-zone3-no-fit-old-v50.webp'), wide: imageAsset('compact-art/boat-zone3-no-fit-wide-old-v50.webp') },
-  old4: { portrait: imageAsset('compact-art/boat-zone3-no-fit-old4-v50.webp'), wide: imageAsset('compact-art/boat-zone3-no-fit-wide-old4-v50.webp') },
-  near: { portrait: imageAsset('compact-art/boat-zone3-no-fit-v48.webp'), wide: imageAsset('compact-art/boat-zone3-no-fit-wide-v48.webp') },
-  crew: { portrait: imageAsset('compact-art/boat-zone3-no-fit-crew-v50.webp'), wide: imageAsset('compact-art/boat-zone3-no-fit-wide-crew-v50.webp') },
-  express: { portrait: imageAsset('compact-art/boat-zone3-no-fit-crew-v50.webp'), wide: imageAsset('compact-art/boat-zone3-no-fit-wide-crew-v50.webp') },
+  old: { portrait: imageAsset('compact-art/boat-zone3-no-fit-tall-old-v50.webp'), wide: imageAsset('compact-art/boat-zone3-no-fit-wide-old-v50.webp') },
+  old4: { portrait: imageAsset('compact-art/boat-zone3-no-fit-tall-old4-v50.webp'), wide: imageAsset('compact-art/boat-zone3-no-fit-wide-old4-v50.webp') },
+  near: { portrait: imageAsset('compact-art/boat-zone3-no-fit-tall-v48.webp'), wide: imageAsset('compact-art/boat-zone3-no-fit-wide-v48.webp') },
+  crew: { portrait: imageAsset('compact-art/boat-zone3-no-fit-tall-crew-v50.webp'), wide: imageAsset('compact-art/boat-zone3-no-fit-wide-crew-v50.webp') },
+  express: { portrait: imageAsset('compact-art/boat-zone3-no-fit-tall-crew-v50.webp'), wide: imageAsset('compact-art/boat-zone3-no-fit-wide-crew-v50.webp') },
 } as const;
 
 export function CompactArt({

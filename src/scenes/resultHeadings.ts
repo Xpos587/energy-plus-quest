@@ -12,7 +12,7 @@ const resultHeadings: Partial<Record<SceneId, Record<string, string>>> = {
   },
   crane: {
     remote: "Кран из офиса, без подъёма",
-    rush: "Подъём в кабину — много сил",
+    rush: "Еле успел — большая удача",
     wait: "Баржа ушла без подарка",
     petr: "Пётр выручил, расписание сбилось",
   },

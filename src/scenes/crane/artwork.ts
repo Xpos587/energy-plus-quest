@@ -121,23 +121,23 @@ export const craneWalkCycle = walkArt.walkCycleMetres;
 
 /** What each way is about: the card eyebrow. */
 export const craneCaptions = {
-  remote: "Иван управляет краном из офиса ПРУ",
-  rush: "Иван идёт на дальний кран",
-  petr: "Пётр рядом — поднимается на кран у баржи",
+  remote: "Иван управляет краном прямо из офиса",
+  rush: "Иван спешит на ближайший к барже кран",
+  petr: "Пётр поможет по старой дружбе",
 } as const;
 
 /** Short choice names for the option chips and the pins on the quay (phones fit three in one row). */
 export const craneChoiceNames = {
-  remote: "Иван — с пульта",
-  rush: "Иван — пешком на кран",
+  remote: "Иван — из офиса",
+  rush: "Иван — на кран",
   petr: "Попросить Петра",
 } as const;
 
 /** Card facts, as the truck card lists speed and year: who, from where, when. */
 export const craneFacts = {
-  remote: { who: "Иван", where: "Из офиса ПРУ, с пульта", when: "Сразу", note: "Краном управляют на расстоянии, на кран подниматься не нужно" },
-  rush: { who: "Иван", where: "Из кабины крана", when: "После подъёма", note: "Иван пройдёт весь причал до крана у баржи и поднимется по лестнице в кабину" },
-  petr: { who: "Пётр", where: "Из кабины крана у баржи", when: "Сразу", note: "У Петра скоро своя погрузка" },
+  remote: { who: "Иван", where: "Прямо из офиса", when: "Сразу", note: "Краном управляют на расстоянии, на кран подниматься не нужно" },
+  rush: { who: "Иван", where: "Из кабины крана", when: "После подъёма", note: "Быстрее начать погрузку: Иван пройдёт причал до крана у баржи и поднимется в кабину" },
+  petr: { who: "Пётр", where: "Из кабины крана у баржи", when: "Сразу", note: "Пётр выручит по старой дружбе, но у него своя погрузка по расписанию" },
 } as const;
 
 export const craneChoiceImage = craneArtwork.wide.plate;

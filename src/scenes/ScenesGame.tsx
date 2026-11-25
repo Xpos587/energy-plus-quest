@@ -70,7 +70,7 @@ const sceneBriefs: Partial<Record<SceneId, SceneBrief>> = {
   },
   crane: {
     eyebrow: "Погрузка на баржу",
-    route: () => "С причала на баржу до Нового Порта",
+    route: () => "С причала на баржу — по Оби на Север",
     goals: ["Беречь силы", "Позаботиться о людях", "Успеть к барже"],
     places: () => Object.fromEntries(
       Object.entries(craneFacts).map(([id, fact]) => [id, [optionTitles[id], fact.note]]),
@@ -115,9 +115,9 @@ const optionTitles: Record<string, string> = {
   keeper: "Кладовщик",
   alphabet: "По алфавиту",
   wms: "Автоподбор места",
-  rush: "Иван идёт на кран и поднимается в кабину",
-  petr: "Попросить Петра помочь",
-  remote: "Иван управляет краном удалённо из офиса ПРУ",
+  rush: "Отправить Ивана на ближайший к барже кран",
+  petr: "Попросить Петра помочь по старой дружбе",
+  remote: "Иван управляет краном прямо из офиса",
   helicopter: "Вертолёт",
   rover: "Снегоболотоход",
   robot: "Роботизированная тележка",
