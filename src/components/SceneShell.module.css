@@ -49,7 +49,9 @@
 
 /* A separate rail, not a card laid over the warehouse, quay or final route. */
 @media (min-width: 901px) and (min-height: 501px) {
-  .app:not([data-scene="carrier"]) .frame { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 400px); grid-template-rows: var(--scene-header-height) minmax(0, 1fr); }
+  /* Owner 25.11: on big screens the rail and everything in it scale up together instead of leaving small text in empty space. */
+  .app:not([data-scene="carrier"]) .frame { --rail-zoom: 1; display: grid; grid-template-columns: minmax(0, 1fr) calc(clamp(320px, 30vw, 400px) * var(--rail-zoom)); grid-template-rows: var(--scene-header-height) minmax(0, 1fr); }
+  .app:not([data-scene="carrier"]) .frame :is([data-testid="scene-question"], [aria-label="Условие задания"], [data-choice-inspection]) > * { zoom: var(--rail-zoom); }
   .app:not([data-scene="carrier"]) [data-scene-header] { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 1; }
   .app:not([data-scene="carrier"]) [data-scene-world] { position: relative; inset: auto; grid-column: 1; grid-row: 2; width: 100%; height: 100%; }
   .app:not([data-scene="carrier"]) .frame :is([data-testid="scene-question"], [aria-label="Условие задания"], [data-choice-inspection]) {
@@ -61,13 +63,30 @@
   .app:not([data-scene="carrier"]) .frame :is([data-choice-navigation], [data-choice-inspection] > div:last-child, [aria-label="Условие задания"] > div:last-child) { margin-top: auto; flex-shrink: 0; }
 }
 
+@media (min-width: 1600px) and (min-height: 950px) { .app:not([data-scene="carrier"]) .frame { --rail-zoom: 1.15; } }
+@media (min-width: 1850px) and (min-height: 1050px) { .app:not([data-scene="carrier"]) .frame { --rail-zoom: 1.3; } }
+@media (min-width: 2300px) and (min-height: 1250px) { .app:not([data-scene="carrier"]) .frame { --rail-zoom: 1.45; } }
+/* The quay brief is half as long as the warehouse/tundra ones: it can afford bigger type before it overflows. */
+@media (min-width: 1500px) and (min-height: 950px) { .app[data-scene="crane"] .frame { --rail-zoom: 1.3; } }
+@media (min-width: 1800px) and (min-height: 1100px) { .app[data-scene="crane"] .frame { --rail-zoom: 1.5; } }
+@media (min-width: 2300px) and (min-height: 1300px) { .app[data-scene="crane"] .frame { --rail-zoom: 1.7; } }
+/* Even scaled, the quay brief is shorter than the rail: keep the actions with the text, centred, not across a hole. */
+@media (min-width: 901px) and (min-height: 501px) {
+  .app[data-scene="crane"] .frame :is([data-testid="scene-question"], [data-choice-inspection]) { justify-content: center; }
+  .app[data-scene="crane"] .frame :is([data-choice-navigation], [data-choice-inspection] > div:last-child) { margin-top: calc(12px * var(--rail-zoom)); }
+}
+
 /* On phones, the art owns a real row: cards cannot cover the tap targets. */
 @media (max-width: 900px) and (orientation: portrait) {
   .app { --scene-header-height: calc(48px + env(safe-area-inset-top, 0px)); }
   .frame { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--scene-header-height) minmax(160px, 1fr) auto; overflow-y: auto; }
   .app[data-scene="lastmile"] .frame { grid-template-rows: var(--scene-header-height) minmax(260px, 1fr) max-content; }
-  /* Owner 23.11: the quay never zooms. Briefing, choice and inspection all show the whole 3:2 drawing at one height. */
-  .app[data-scene="crane"] .frame:not([data-layout="result"]) { grid-template-rows: var(--scene-header-height) 66.667vw minmax(0, 1fr); background: #fff; }
+  /* Owner 23.11: the quay never zooms; briefing, choice and inspection keep one stage height. Owner 25.11: that height takes
+     what the longest card leaves (the plate has generated grass/water bands, so a taller stage shows more, not bigger). */
+  .app[data-scene="crane"] .frame:not([data-layout="result"]) {
+    grid-template-rows: var(--scene-header-height) clamp(66.667vw, 100dvh - var(--scene-header-height) - max(400px, 720px - 50vw), 100vw) minmax(0, 1fr);
+    background: #fff;
+  }
   .app[data-scene="crane"] .frame:not([data-layout="result"]) :is([data-testid="scene-question"], [aria-label="Условие задания"], [data-choice-inspection]) { align-self: stretch; max-height: none; }
   .app[data-scene="crane"] .frame:not([data-layout="result"]) :is([data-choice-navigation], [data-choice-inspection] > div:last-child) { margin-top: auto; }
   .frame [data-scene-header] { position: relative; inset: auto; grid-row: 1; padding: env(safe-area-inset-top, 0px) 10px 0; gap: 8px; }

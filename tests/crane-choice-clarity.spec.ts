@@ -33,8 +33,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       const hotspot = await box(page, `[data-hotspot="${id}"]`);
       expect(Math.min(hotspot.width, hotspot.height)).toBeGreaterThanOrEqual(44);
     }
-    // Owner 23.11: no zoom on a phone either — the whole 3:2 quay, the same picture with or without an open card.
-    if (viewport.width < 900) expect(Math.abs(stage.height - viewport.width / 1.5)).toBeLessThan(2);
+    // Owner 23.11: no zoom on a phone — the stage is at least the whole 3:2 quay tall (owner 25.11: taller stages fill
+    // leftover height with painted grass/water, never a closer crop) and keeps its size with an open card (below).
+    if (viewport.width < 900) expect(stage.height).toBeGreaterThanOrEqual(viewport.width / 1.5 - 1);
 
     // Pin → card: picking a pin opens its card and presses the pin.
     await page.locator('[data-hotspot="petr"]').click();

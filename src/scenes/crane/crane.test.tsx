@@ -77,7 +77,7 @@ describe("craneScene source contract", () => {
     expect(html).not.toContain('data-layer="ladder"');
     for (const id of ["remote", "rush", "petr"])
       expect(html).toContain(`data-hotspot="${id}"`);
-    expect(html).toMatch(/scene-art\/barge-v7\/desk\/plate\.webp/);
+    expect(html).toMatch(/scene-art\/barge-v7\/desk\/plate-tall\.webp/);
     for (const [index, [id]] of cases.entries()) expect(html).toContain(`aria-label="${index + 1}. ${craneCaptions[id]}:`);
     expect(html).not.toContain("Баржа готова к отходу");
     expect(html).not.toContain(">Подарок<");
@@ -163,8 +163,10 @@ describe("craneScene source contract", () => {
     for (let width = 320; width <= 2560; width += 10)
       for (let height = 400; height <= 1600; height += 10) {
         const view = camera({ width, height });
-        const covers = view.left <= 1e-6 && view.top <= 1e-6
-          && view.left + view.width >= width - 1e-6 && view.top + view.height >= height - 1e-6;
+        // plate-tall.webp extends the plate by a quarter of its height above and below.
+        const band = view.height / 4;
+        const covers = view.left <= 1e-6 && view.top - band <= 1e-6
+          && view.left + view.width >= width - 1e-6 && view.top + view.height + band >= height - 1e-6;
         if (!covers) throw new Error(`Camera does not cover ${width}x${height}: ${JSON.stringify(view)}`);
       }
   });

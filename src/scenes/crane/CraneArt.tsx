@@ -14,12 +14,15 @@ import styles from "./CraneArt.module.css";
 /** Owner 22.11: one composition (the desktop drawing) on every screen, no per-shape redraws and no zoom-in;
  * the camera only scales it to cover the stage and keeps the quay story strip in frame. */
 const craneFormats: readonly CraneFormat[] = ["desk"];
+/** plate-tall.webp (design/outpaint-2511/quay.py) adds this share of the plate height above and below it. */
+const plateBand = 0.25;
 
 export function camera(stage: { width: number; height: number }) {
   const fit = (format: CraneFormat) => {
     const { width, height, focus, focusPad } = craneArtwork[format];
-    // Always cover: an empty band of sky colour reads as a broken picture.
-    const scale = Math.max(stage.width / width, stage.height / height);
+    // Always cover: an empty band of sky colour reads as a broken picture. Owner 25.11: the plate has generated grass
+    // above and water below (plateTall), so stages up to square show the whole quay width instead of cropping it.
+    const scale = Math.max(stage.width / width, stage.height / (height * (1 + 2 * plateBand)));
     // How much of the story itself (focus minus its air) falls outside the screen.
     const lost = Math.max(0, (focus.width - 2 * focusPad) * scale - stage.width) / stage.width
       + Math.max(0, (focus.height - 2 * focusPad) * scale - stage.height) / stage.height;
@@ -50,12 +53,14 @@ export function camera(stage: { width: number; height: number }) {
     if ((keepTo - keepFrom) * scale > stageSize) return cover(stageSize / 2 - ((keepFrom + keepTo) / 2) * scale);
     return cover(Math.max(-keepFrom * scale, Math.min(stageSize - keepTo * scale, offset)));
   };
+  const band = height * plateBand;
+  const [keepTop, keepBottom] = span((r) => r.y, (r) => r.h);
   return {
     format,
     width: width * scale,
     height: height * scale,
     left: place(stage.width, width, focus.x, focus.width, span((r) => r.x, (r) => r.w)),
-    top: place(stage.height, height, focus.y, focus.height, span((r) => r.y, (r) => r.h)),
+    top: place(stage.height, height + 2 * band, focus.y + band, focus.height, [keepTop + band, keepBottom + band]) + band * scale,
   };
 }
 
@@ -150,6 +155,7 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
   const interactive = !showResult && !!onSelect && !playing;
   const view = camera(size);
   const art = craneArtwork[view.format];
+  const plateTall = art.plate.replace(/plate\.webp$/, "plate-tall.webp");
   const [attempt, setAttempt] = useState(0);
   const [motionAttempt, setMotionAttempt] = useState(0);
   const source = (path: string, motion = false) => {
@@ -368,13 +374,13 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
       aria-label={craneScene.title}
     >
       <div className={styles.plane} style={{ width: view.width, height: view.height, left: view.left, top: view.top, visibility: baseStatus === "ready" ? "visible" : "hidden" }}>
-        <picture>
-          <ImageSources src={source(art.plate)} />
+        <picture style={{ position: "absolute", left: 0, top: `${-plateBand * 100}%`, height: `${(1 + 2 * plateBand) * 100}%` }}>
+          <ImageSources src={source(plateTall)} />
           <img
             className={styles.image}
-            src={source(art.plate)}
+            src={source(plateTall)}
             width={art.width}
-            height={art.height}
+            height={art.height * (1 + 2 * plateBand)}
             decoding="sync"
             draggable={false}
             alt="Причал на Оби: Иван у офиса ПРУ слева, ближний кран, подарок на тележке, а далеко справа у баржи с трубами — портальный кран с пустой кабиной и лестницей. Пётр стоит у своего крана, под стрелой — его ящики и маленькая баржа."

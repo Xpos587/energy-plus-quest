@@ -23,7 +23,9 @@ for (const [width, height] of [
         page.getByRole("button", { name: "Читать дальше", exact: true }),
       ).toHaveCount(0);
       const copy = page.getByTestId("result-copy");
-      await expect(copy.locator("span:not([hidden])")).toHaveCount(2);
+      // Docx 25.11 (block 42344E38): both consequences are one paragraph now.
+      await expect(copy.locator("span:not([hidden])")).toHaveCount(1);
+      await expect(copy).toContainText("сбилось");
       expect(
         await copy.evaluate((e) => e.scrollHeight <= e.clientHeight + 1),
       ).toBe(true);

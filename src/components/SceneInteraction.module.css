@@ -4159,3 +4159,26 @@
   [data-scene="crane"] .inspection[data-choice-inspection] .actions { flex-wrap: nowrap; }
   [data-scene="crane"] .inspection[data-choice-inspection] .actions > button { flex: 1 1 auto; padding-inline: 10px; }
 }
+
+/* Owner 25.11: the result rail scales with big screens like the choice rail, instead of small text over a hole. */
+@media (min-width: 1600px) and (min-height: 950px) { .app[data-scene] { --result-zoom: 1.15; } }
+@media (min-width: 1850px) and (min-height: 1050px) { .app[data-scene] { --result-zoom: 1.3; } }
+@media (min-width: 2300px) and (min-height: 1250px) { .app[data-scene] { --result-zoom: 1.45; } }
+@media (min-width: 1600px) and (min-height: 950px) {
+  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] {
+    grid-template-columns: minmax(0, 1fr) calc(clamp(340px, 25vw, 420px) * var(--result-zoom));
+  }
+  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame[data-layout="result"] .result > * { zoom: var(--result-zoom); }
+}
+/* The quay outcome is a short paragraph: bigger type, and the scores stay with the text instead of across a hole. */
+@media (min-width: 1500px) and (min-height: 950px) { .app[data-scene="crane"] { --result-zoom: 1.3; } }
+@media (min-width: 1800px) and (min-height: 1100px) { .app[data-scene="crane"] { --result-zoom: 1.5; } }
+@media (min-width: 2300px) and (min-height: 1300px) { .app[data-scene="crane"] { --result-zoom: 1.7; } }
+@media (min-width: 1500px) and (min-height: 950px) {
+  .app[data-scene="crane"] .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] {
+    grid-template-columns: minmax(0, 1fr) calc(clamp(340px, 25vw, 420px) * var(--result-zoom));
+  }
+  .app[data-scene="crane"] .frame[data-layout="result"] .result > * { zoom: var(--result-zoom); }
+  .app[data-scene="crane"] .frame[data-layout="result"] .result { justify-content: center; }
+  .app[data-scene="crane"] .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] :is(.resultStory, [data-result-reader], [data-result-reading]) { flex: none; height: auto; }
+}
