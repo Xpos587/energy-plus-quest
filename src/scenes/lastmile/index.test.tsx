@@ -1,6 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import { scenarioParagraph } from "../../game/scenarioDocument";
 import { lastmileScene, pipeCarrierResult } from "./index";
 import { LastmileZones } from "./LastmileZones";
 it("breathing rings remain separate at their maximum animated scale", () => {
@@ -21,7 +20,12 @@ for (const recipient of ["alva","khor","arseniy"] as const) for (const parcel of
  it(`${recipient}/${parcel}: canonical options, remote delivery and rescue`,()=>{
   const context={profile:"student" as const,recipient,parcel};
   const options=lastmileScene.options(context);
-  expect(options.map(o=>o.label)).toEqual(["2D9B5DEE","42123CE2","3B981493","4172314D"].map(id=>scenarioParagraph(id)));
+  expect(options.map(o=>o.label)).toEqual([
+    "Подняться в воздух и быстро пролететь над болотами и реками.",
+    "Выбрать машину, для которой болота и бездорожье — привычная среда.",
+    "Этот компактный ровер отлично доставляет багаж пассажиров в аэропортах — поможет и здесь. Дадим водителям отдохнуть!",
+    "Выглядит надежно! Пусть захватит наш груз вместе с трубами.",
+  ]);
   expect(options[0].result).toHaveLength(recipient==="arseniy"?1:2);
   expect(options[0].score.empathy).toBe(recipient==="arseniy"?0:-2);
   expect(options[3].result).toEqual([pipeCarrierResult]);

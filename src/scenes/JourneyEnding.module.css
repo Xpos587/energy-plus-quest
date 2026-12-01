@@ -25,7 +25,7 @@
 .art img { height: auto; aspect-ratio: 1; object-fit: contain; }
 .copy h1 { margin: 0 0 22px; color: #07629c; font-size: clamp(32px, 3.2vw, 62px); line-height: 1.08; }
 .copy h1:focus { outline: none; }
-.copy p { margin: 0 0 28px; max-width: 34ch; font-size: clamp(21px, 1.45vw, 28px); line-height: 1.4; }
+.copy p { margin: 0 0 28px; max-width: 53ch; text-wrap: pretty; /* Notion: keep the complete text, wrap rather than clip. */ font-size: clamp(21px, 1.45vw, 28px); line-height: 1.4; }
 .copy button {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   min-height: 52px; padding: 14px 22px; border: 0; border-radius: 10px;

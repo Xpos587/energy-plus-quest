@@ -58,15 +58,9 @@ describe("compactScene source contract", () => {
   });
   for (const parcel of Object.keys(cases) as ParcelId[]) {
     it(`${parcel}: inflects the placeholders and keeps one ask in the question`, () => {
-      const name = parcelNames[parcel];
-      expect(compactScene.intro(context(parcel))).toEqual([
-        scenarioParagraph("543B4FB4"),
-        scenarioParagraph("4027C712")
-          .replace("(название подарка)", name.accusative)
-          .replace("он(а)", name.pronoun)
-          .replace("доехал(а)", name.arrived)
-          .replace(" в целости и сохранности, а погрузка прошла быстро и легко", " в целости"),
-      ]);
+      const [story, question] = compactScene.intro(context(parcel));
+      expect(story).toContain(`разместить ${parcel === "socks" ? "носки" : parcelNames[parcel].accusative} в кузове`);
+      expect(question).toBe("Выберите лучшее из оставшихся мест.");
     });
     cases[parcel].forEach(([paragraphs, scores, values], index) => {
       it(`${parcel} / ${ids[index]}: exact paragraphs, score and provenance`, () => {
@@ -74,7 +68,7 @@ describe("compactScene source contract", () => {
         expect(option.id).toBe(ids[index]);
         expect(option.label).toBe(copy(labels[index], "structure"));
         expect(option.result).toEqual(
-          paragraphs.map((p) => copy(p).replace("(персонаж)", "Майма")),
+          paragraphs.flatMap((p) => copy(p).replace("(персонаж)", "Майма").split("\n\n")),
         );
         expect(option.score).toEqual({
           energy: values[0],
@@ -198,7 +192,6 @@ it("shows full Compact result text without decorative consequence thumbnails", a
         const proceed = [...host.querySelectorAll("button")].find((b) => b.textContent === "К выбору");
         if (proceed) await act(async () => proceed.click());
         await click(`[data-hotspot="${id}"]`);
-        await click("[data-choice-confirm]");
         expect(host.querySelector("[data-compact-consequence]")).toBeNull();
         expect(host.querySelector("[data-choice-inspection]")).toBeNull();
         const option = compactScene.options(context(parcel))[index];

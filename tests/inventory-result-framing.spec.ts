@@ -40,7 +40,7 @@ for (const [width, height] of [[320, 568], [390, 844], [430, 932], [820, 1180], 
         await more.click();
         await checkSubject();
       }
-      await expect(page.getByRole('button', { name: 'Дальше: баржа', exact: true })).toBeInViewport({ ratio: 1 });
+      await expect(page.getByRole('button', { name: 'Погрузка на баржу', exact: true })).toBeInViewport({ ratio: 1 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight)).toBe(true);
     }
   });

@@ -41,7 +41,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
       await activate(page, page.locator(`[data-choice="${choice}"]`));
     await activate(page, page.locator('[data-carrier-choice="near"]'));
     await activate(page, page.locator("[data-choice-confirm]"));
-    await finishResult(page, "Дальше: погрузка");
+    await finishResult(page, "Перейти к погрузке");
 
     for (const [scene, choice] of [["compact", "place-4"], ["inventory", "keeper"], ["crane", "petr"], ["lastmile", "robot"]]) {
       await expect(page.locator(`[data-scene="${scene}"]`)).toBeVisible();
@@ -55,7 +55,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
         Promise.all(images.map(image => (image as HTMLImageElement).decode())),
       );
       await page.screenshot({ path: info.outputPath(`${scene}.png`) });
-      await finishResult(page, scene === "lastmile" ? "К вручению подарка" : scene === "compact" ? "Дальше: склад" : scene === "inventory" ? "Дальше: баржа" : "Дальше: последняя миля");
+      await finishResult(page, scene === "lastmile" ? "К вручению подарка" : scene === "compact" ? "Поехали в Лабытнанги!" : scene === "inventory" ? "Погрузка на баржу" : "Дальше: последняя миля");
     }
     await activate(page, page.getByRole("button", { name: "Узнать, какой вы логист" }));
     await expect(page.locator("[data-logist-certificate]")).toBeVisible();

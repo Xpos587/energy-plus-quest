@@ -32,7 +32,8 @@ for (const [width, height] of [[1440, 900], [1280, 720]]) {
       }
       if (scene !== 'lastmile') {
         const goals = card.locator('[data-compact-goals]');
-        expect(await goals.evaluate(n => parseFloat(getComputedStyle(n).borderTopWidth))).toBeGreaterThanOrEqual(1);
+        // All three task rails use the same bordered goal card.
+        await expect(goals).toHaveCSS('border-top-style', 'solid');
         const rows = await goals.locator('li').evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().toJSON()));
         expect(rows.every(r => Math.abs(r.x - rows[0].x) < 1)).toBe(true);
         expect(rows[1].y).toBeGreaterThanOrEqual(rows[0].y + rows[0].height);
@@ -41,15 +42,15 @@ for (const [width, height] of [[1440, 900], [1280, 720]]) {
         await expect(page.locator('[data-warehouse-label]')).toHaveCount(0);
         await expect(page.locator('[data-hotspot]')).toHaveCount(4);
       }
+      if (scene === 'compact') continue; // Loading goes directly to its result.
       const pin = page.locator(scene === 'crane' ? '[data-hotspot=rush]' : '[data-hotspot]').first();
       await pin.click();
       const inspection = page.locator('[data-choice-inspection]');
       expect(world.x + world.width).toBeLessThanOrEqual((await inspection.boundingBox())!.x + 1);
       await expect(page.locator('[data-choice-confirm]')).toBeInViewport({ ratio: .99 });
       if (scene === 'crane') {
-        const rows = await page.locator('[data-crane-facts] dl > div').evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().toJSON()));
-        expect(rows[1].y).toBeGreaterThanOrEqual(rows[0].y + rows[0].height);
-        expect(await page.locator('[data-crane-facts] dd').first().evaluate(n => parseFloat(getComputedStyle(n).fontSize))).toBeLessThanOrEqual(18);
+        await expect(inspection).toHaveCSS('justify-content', 'flex-start');
+        await expect(page.locator('[data-crane-facts] dl')).toHaveCount(0); // owner 26.11: no readout plate
         await expect(page.locator('[data-crane-facts] > p')).toHaveCSS('border-left-width', '0px');
       }
     }

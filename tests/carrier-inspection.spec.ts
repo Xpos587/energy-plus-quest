@@ -65,7 +65,7 @@ test("short carrier outcome fills the available reading area at 620x768", async 
   await page.locator('[data-choice-confirm]').click();
   const reading = page.locator('[data-result-reading]');
   await expect(reading).toContainText('водитель оказался очень неторопливым');
-  await expect(page.getByRole('button', { name: 'Дальше: погрузка', exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Перейти к погрузке', exact: true })).toBeInViewport({ ratio: 1 });
   expect(await reading.evaluate(el => el.firstElementChild!.getBoundingClientRect().height - el.clientHeight)).toBeLessThanOrEqual(1);
 });
 

@@ -133,10 +133,10 @@ test("all five stages retain bounded artwork and panels through delivery", async
   await expect(page.locator('[data-layout="result"]')).toBeVisible();
   await readResult(page);
   await checkLayout(page, "result");
-  await page.getByRole("button", { name: "Дальше: погрузка", exact: true }).click();
+  await page.getByRole("button", { name: "Перейти к погрузке", exact: true }).click();
   for (const [scene, choice, label] of [
-    ["compact", "auto", "Дальше: склад"],
-    ["inventory", "wms", "Дальше: баржа"],
+    ["compact", "auto", "Поехали в Лабытнанги!"],
+    ["inventory", "wms", "Погрузка на баржу"],
     ["crane", "remote", "Дальше: последняя миля"],
     ["lastmile", "rover", "К вручению подарка"],
   ]) {

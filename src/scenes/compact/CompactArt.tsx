@@ -34,10 +34,7 @@ export function CompactArt({
   const [ownFocus, setOwnFocus] = useState<string>();
   const focused = onFocusChange ? focusedId : ownFocus;
   const setFocused = onFocusChange ?? setOwnFocus;
-  // Inspection uses the same artwork and coordinate plane as the overview.
-  // Only the camera transform changes; replacing the canvas loses the truck context.
-  // The result artwork is fetched while the card is read. Confirming keeps the
-  // current truck on screen until that image decodes, so no loader flashes.
+  // Keep the overview visible until the chosen outcome artwork decodes.
   const key = `${context.parcel}:${selectedId}`;
   const wantedOutcome = selectedId ? compactResultArtwork[key] : undefined;
   const [decodedOutcome, setDecodedOutcome] = useState(showResult ? wantedOutcome : undefined);
@@ -208,6 +205,7 @@ export function CompactArt({
           carrier={context.carrier}
           regions={markersVisible && !showResult ? regions : []}
           terminal={terminal}
+          parcel={context.parcel}
           autoActive={selectedId === "auto"}
           offsetY={offsetY}
         />
@@ -252,7 +250,7 @@ export function CompactArt({
               fontSize: badge.size * 15 / 24,
             }}>{space.number}</span>
             {space.id === "auto" && (
-              // Plain words: the player meets the Compact brand only in the card and result.
+              // Plain words: the player meets the Compact brand only in the result.
               <span className={styles.terminalCaption}>
                 <b>Подобрать автоматически</b>
               </span>

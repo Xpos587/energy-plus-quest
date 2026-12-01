@@ -49,7 +49,6 @@ it("preserves the compact plane while switching between choice and result artwor
     const overviewPlane = plane();
     expect(overviewPlane).not.toBeNull();
     await click(container.querySelector<HTMLButtonElement>('[data-hotspot="place-4"]'));
-    await click(container.querySelector<HTMLButtonElement>("[data-choice-confirm]"));
     const resultPlane = plane();
     expect(resultPlane).not.toBeNull();
     expect(resultPlane).toBe(overviewPlane);
@@ -131,10 +130,10 @@ it.each([
       );
       expect(container.querySelector("dl")).toBeNull();
       for (const [id, values] of [
-        ["auto", ["-4", "+3", "+5"]],
-        ["wms", ["+4", "+4", "+5"]],
-        ["remote", ["+4", "+4", "+5"]],
-        ["pipe-carrier", ["-5", "0", "-3"]],
+        ["auto", ["+1", "+8", "+10"]],
+        ["wms", ["+9", "+9", "+10"]],
+        ["remote", ["+9", "+9", "+10"]],
+        ["pipe-carrier", ["0", "+5", "+2"]],
       ] as const) {
         for (let beat = 0; beat < 30; beat++) {
           const condition = container.querySelector(
@@ -147,17 +146,11 @@ it.each([
             ),
           );
         }
-        if (id.startsWith("place-") || ["remote", "auto", "wms", "pipe-carrier"].includes(id)) {
-          // Truck, warehouse and barge: the place opens a card; only the card commits the choice.
-          await click(container.querySelector<HTMLButtonElement>(`[data-hotspot="${id}"]`));
+        await click(container.querySelector<HTMLButtonElement>(`[data-hotspot="${id}"]`));
+        if (id !== "auto") {
           expect(container.querySelector("[data-result]")).toBeNull();
           await click(container.querySelector<HTMLButtonElement>("[data-choice-confirm]"));
-        } else
-          await click(
-            container.querySelector<HTMLButtonElement>(
-              `[data-scene-choice="${id}"]`,
-            ),
-          );
+        }
         expect(container.querySelector("dl")).toBeNull();
         expect(container.querySelector("[data-choice-inspection]")).toBeNull();
         expect(
@@ -260,7 +253,7 @@ it("compact shows its condition and choice on one screen and keeps the selected 
     expect(container.querySelector("[data-choice-description]")).toBeNull();
     expect(
       container.querySelector('[data-testid="scene-question"]')?.textContent,
-    ).not.toContain(
+    ).toContain(
       compactScene.intro({
         parcel: "camera",
         recipient: "alva",

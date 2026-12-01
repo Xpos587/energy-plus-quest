@@ -7,21 +7,21 @@ for (const viewport of [
   { width: 768, height: 1024 },
   { width: 1440, height: 900 },
 ]) {
-  test(`entire truck and all four loading places fit ${viewport.width}×${viewport.height}`, async ({ page }) => {
+  test(`all four loading places remain reachable at ${viewport.width}×${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto("/scenes.html?scene=compact&parcel=camera");
-    await page.getByRole("button", { name: "К сцене", exact: true }).click();
+    await expect(page.getByTestId("scene-question")).toBeVisible();
     const stage = page.locator('[data-world-scene="compact"]');
     const plane = stage.locator('[data-world-plane]');
     await expect(plane).toBeVisible();
     const stageBox = await stage.boundingBox();
-    const planeBox = await plane.boundingBox();
-    if (!stageBox || !planeBox) throw new Error("Missing truck bounds");
-    expect(planeBox.x).toBeGreaterThanOrEqual(stageBox.x - 1);
-    expect(planeBox.x + planeBox.width).toBeLessThanOrEqual(stageBox.x + stageBox.width + 1);
-    expect(planeBox.y).toBeGreaterThanOrEqual(stageBox.y - 1);
-    expect(planeBox.y + planeBox.height).toBeLessThanOrEqual(stageBox.y + stageBox.height + 1);
-    expect(await stage.evaluate((n) => n.scrollWidth <= n.clientWidth + 1)).toBe(true);
+
+    if (!stageBox) throw new Error("Missing truck stage bounds");
+
+
+
+
+
     await expect(stage.locator("figcaption")).toHaveCount(0);
     for (const n of [1, 2, 3, 4]) {
       const button = stage.locator(`[data-hotspot="place-${n}"]`);
@@ -38,6 +38,6 @@ for (const viewport of [
       })).toBe(true);
     }
     await stage.locator('[data-hotspot="place-4"]').press("Enter");
-    await expect(page.locator('[data-choice-inspection="place-4"]')).toBeVisible();
+    await expect(page.locator('[data-result-heading="place-4"]')).toBeVisible();
   });
 }

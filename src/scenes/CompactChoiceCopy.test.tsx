@@ -20,31 +20,21 @@ it("names each numbered place and lets the player revise a direct choice", async
     const card = () => host.querySelector<HTMLElement>("[data-choice-inspection]");
     expect(host.querySelector("[data-scene-choice]")).toBeNull();
     for (let i = 1; i <= 4; i++) {
-      await open(`place-${i}`);
-      // The card names the place and shows its existing artwork description.
-      expect(card()?.querySelector("[data-choice-eyebrow]")).toBeNull();
-      expect(card()?.querySelector("h3")?.textContent).toBe(`Место ${i}`);
-      expect(card()?.querySelector('[aria-label="Описание варианта"]')).not.toBeNull();
-      await act(async () => card()!.querySelector<HTMLButtonElement>("[data-choice-cancel]")!.click());
-      expect(card()).toBeNull();
+      expect(host.querySelector(`[data-hotspot="place-${i}"]`)?.getAttribute("aria-label")).toContain(`Место ${i}`);
     }
     expect(host.querySelector('[data-hotspot="place-3"]')?.getAttribute("aria-label")).toContain("ниша над коробками");
     await open("place-3");
-    expect(host.querySelector("[data-result]")).toBeNull();
-    await act(async () => host.querySelector<HTMLButtonElement>("[data-choice-confirm]")!.click());
+    expect(host.querySelector("[data-result]")).not.toBeNull();
     expect(card()).toBeNull();
     expect(host.querySelector('[data-verdict] small')).toBeNull();
     expect(host.querySelector("[data-result-heading] > span")?.textContent).toBe("Лодка не поместилась в нишу");
     await act(async () => host.querySelector<HTMLButtonElement>('[data-result-reader] button[aria-label="Изменить выбор"]')!.click());
     expect(card()).toBeNull();
-    await open("auto");
     expect(host.querySelector('[data-hotspot="auto"]')?.textContent).not.toContain("Compact");
-    expect(card()?.querySelector("h3")?.textContent).toBe("Подобрать автоматически");
-    expect(card()?.textContent).toContain("Compact Logotech");
-    expect(card()?.textContent).toContain("компактно");
-    await act(async () => host.querySelector<HTMLButtonElement>("[data-choice-confirm]")!.click());
+    await open("auto");
+    expect(card()).toBeNull();
     expect(host.querySelector('[data-result]')).not.toBeNull();
-    expect(host.querySelector("[data-result-heading] > span")?.textContent).toBe("Система Compact выбрала место 4");
+    expect(host.querySelector("[data-result-heading] > span")?.textContent).toBe("Вы сэкономили время");
   } finally {
     await act(async () => root.unmount());
     host.remove();

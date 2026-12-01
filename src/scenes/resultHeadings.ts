@@ -5,10 +5,10 @@ import { lastmileHeadings } from "./lastmile/LastmileFacts";
 /** Result headings (R18 draft for Teo): what happened, taken from the result text; no score verdict. */
 const resultHeadings: Partial<Record<SceneId, Record<string, string>>> = {
   inventory: {
-    entrance: "Лишний крюк до отгрузки",
-    alphabet: "Подарок в середине алфавита, груз — в начале",
+    entrance: "Слишком далеко",
+    alphabet: "Сложно скомплектовать!",
     keeper: "Место знал один кладовщик",
-    wms: "Система выбрала место у отгрузки",
+    wms: "Прямо у зоны отгрузки!",
   },
   crane: {
     remote: "Кран из офиса, без подъёма",
@@ -20,34 +20,34 @@ const resultHeadings: Partial<Record<SceneId, Record<string, string>>> = {
 };
 /** Scene 1 result headings (R19, call 05.11): what happened to the parcel, no verdict. */
 export const carrierHeadings: Record<string, string> = {
-  old: "Сервис — подарок на неделю позже",
-  old4: "Сервис — подарок на неделю позже",
-  near: "Рядом, но на три дня позже",
-  crew: "За рулём двое — на три дня раньше",
+  old: "Внимание, поломка!",
+  old4: "Внимание, поломка!",
+  near: "Близко — не значит быстро",
+  crew: "Два водителя лучше одного!",
   express: "Платформа выбрала — на неделю раньше",
 };
 // The truck outcome depends on the parcel.
 const compactHeadings: Record<ParcelId, Record<string, string>> = {
   socks: {
-    "place-1": "Коробка развалилась, носки разлетелись",
-    "place-2": "Носки под крышей — больше ничего не влезет",
-    "place-3": "Носки в нише, место осталось",
-    "place-4": "Носки заняли место трёх ящиков",
-    auto: "Система Compact выбрала место 3",
+    "place-1": "Веселый полет",
+    "place-2": "Носки заняли слишком много места",
+    "place-3": "Оптимальная загрузка",
+    "place-4": "Недогруз!",
+    auto: "Быстро и компактно!",
   },
   camera: {
-    "place-1": "Фотоаппарат разбил посуду",
+    "place-1": "Дзынь!",
     "place-2": "Место над фотоаппаратом пустует",
-    "place-3": "Фотоаппарат в нише — до него тянуться",
-    "place-4": "К фотоаппарату долго пробирались",
-    auto: "Система Compact выбрала место 3",
+    "place-3": "Компактно, но труднодоступно",
+    "place-4": "А могли отвезти больше",
+    auto: "Вы сэкономили место",
   },
   boat: {
-    "place-1": "Перегруз сломал фуру",
+    "place-1": "Не рассчитали нагрузку",
     "place-2": "Лодка разбила посуду",
     "place-3": "Лодка не поместилась в нишу",
     "place-4": "Лодку закрепили стоя",
-    auto: "Система Compact выбрала место 4",
+    auto: "Вы сэкономили время",
   },
 };
 export const resultHeading = (scene: SceneId, id: string, parcel: ParcelId = "socks") =>

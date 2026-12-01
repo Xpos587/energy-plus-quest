@@ -27,7 +27,7 @@ test("revised decisions survive reload without adding discarded scores", async (
   await openCarrier(page, "professional", "alva", "camera");
   await pickCarrier(page, "crew");
   await page.locator("[data-choice-confirm]").click();
-  await proceed(page, "Дальше: погрузка");
+  await proceed(page, "Перейти к погрузке");
   const answers: Record<string, string> = {};
 
   for (const [scene, original, revised] of [
@@ -61,7 +61,7 @@ test("revised decisions survive reload without adding discarded scores", async (
     await page.reload();
     await expect(page.locator(`[data-scene="${scene}"] [data-result-reader]`)).toBeVisible();
     await expect.poll(() => savedAnswers(page)).toEqual(answers);
-    await proceed(page, scene === "lastmile" ? "К вручению подарка" : scene === "compact" ? "Дальше: склад" : scene === "inventory" ? "Дальше: баржа" : "Дальше: последняя миля");
+    await proceed(page, scene === "lastmile" ? "К вручению подарка" : scene === "compact" ? "Поехали в Лабытнанги!" : scene === "inventory" ? "Погрузка на баржу" : "Дальше: последняя миля");
   }
   await page.getByRole("button", { name: "Узнать, какой вы логист" }).click();
   // Crew + camera/auto + WMS + remote crane + rover = raw 10/15/23, final 7/8/10.

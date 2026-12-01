@@ -123,11 +123,11 @@ for (const [width, height] of [
       const next = page.getByRole("button", {
         name:
           scene === "carrier"
-            ? "Дальше: погрузка"
+            ? "Перейти к погрузке"
             : scene === "compact"
-              ? "Дальше: склад"
+              ? "Поехали в Лабытнанги!"
               : scene === "inventory"
-                ? "Дальше: баржа"
+                ? "Погрузка на баржу"
                 : scene === "crane"
                   ? "Дальше: последняя миля"
                   : "К вручению подарка",

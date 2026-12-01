@@ -71,8 +71,8 @@ async function expectResultHeader(page: Page) {
 }
 
 const stages = [
-  ["compact", "auto", "Дальше: склад"],
-  ["inventory", "wms", "Дальше: баржа"],
+  ["compact", "auto", "Поехали в Лабытнанги!"],
+  ["inventory", "wms", "Погрузка на баржу"],
   ["crane", "remote", "Дальше: последняя миля"],
   ["lastmile", "pipe-carrier", "К вручению подарка"],
 ] as const;
@@ -83,7 +83,7 @@ test("remaining stages preserve current copy, geometry, scores and accessible ch
   await openCarrier(page, "professional", "alva", "boat");
   await pickCarrier(page, "express");
   await page.locator("[data-choice-confirm]").click();
-  await finishResult(page, "Дальше: погрузка");
+  await finishResult(page, "Перейти к погрузке");
   for (const [index, [scene, option, label]] of stages.entries()) {
     await expect(page.locator(`[data-scene="${scene}"]`)).toBeVisible();
     await readBriefing(page);
@@ -122,7 +122,7 @@ test("back restores compact result, choice copy and usable layout at four viewpo
   await openCarrier(page, "student", "khor", "camera");
   await pickCarrier(page, "near");
   await page.locator("[data-choice-confirm]").click();
-  await finishResult(page, "Дальше: погрузка");
+  await finishResult(page, "Перейти к погрузке");
   const prompt = page.locator('[data-scene="compact"] [data-testid="scene-question"]');
   await expect(prompt).toBeVisible();
   const choiceCopy = (await prompt.locator("[data-choice-prompt]").innerText()).trim();
@@ -130,7 +130,7 @@ test("back restores compact result, choice copy and usable layout at four viewpo
   const marker = page.locator('[data-hotspot="place-1"]');
   await marker.click();
   await page.locator("[data-choice-confirm]").click();
-  await finishResult(page, "Дальше: склад");
+  await finishResult(page, "Поехали в Лабытнанги!");
   await expect(page.locator('[data-scene="inventory"]')).toBeVisible();
   await page.getByRole("button", { name: /^К этапу «/ }).click();
   await expect(page.locator('[data-scene="compact"] [data-result-reader]')).toBeVisible();

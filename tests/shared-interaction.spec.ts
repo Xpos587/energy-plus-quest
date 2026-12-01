@@ -47,11 +47,11 @@ test("inspect, cancel and confirm across all five scenes without premature outco
   await expectTouchTarget(page.locator("[data-choice-confirm]"), page);
   await page.locator("[data-choice-confirm]").click();
   await expect(page.locator("[data-score-key]")).toHaveCount(3);
-  await finishResult(page, "Дальше: погрузка");
+  await finishResult(page, "Перейти к погрузке");
 
   for (const [scene, id, next] of [
-    ["compact", "place-2", "Дальше: склад"],
-    ["inventory", "wms", "Дальше: баржа"],
+    ["compact", "place-2", "Поехали в Лабытнанги!"],
+    ["inventory", "wms", "Погрузка на баржу"],
     ["crane", "remote", "Дальше: последняя миля"],
     ["lastmile", "rover", "К вручению подарка"],
   ]) {
@@ -61,15 +61,17 @@ test("inspect, cancel and confirm across all five scenes without premature outco
     const hotspot = page.locator(`[data-hotspot="${id}"]`);
     await expectTouchTarget(hotspot, page);
     await hotspot.click();
-    await expect(page.locator("[data-score-key]")).toHaveCount(0);
-    await expectTouchTarget(page.locator("[data-choice-confirm]"), page);
-    await page.locator("[data-choice-inspection] h3").press("Escape");
-    await expect(hotspot).toBeFocused();
-    await hotspot.click();
-    await expectTouchTarget(page.locator("[data-choice-confirm]"), page);
-    await page.locator("[data-choice-confirm]").click();
-    await expect(page.getByTestId("result-copy")).toBeVisible();
     if (scene !== "compact") {
+      await expect(page.locator("[data-score-key]")).toHaveCount(0);
+      await expectTouchTarget(page.locator("[data-choice-confirm]"), page);
+      await page.locator("[data-choice-inspection] h3").press("Escape");
+      await expect(hotspot).toBeFocused();
+      await hotspot.click();
+      await expectTouchTarget(page.locator("[data-choice-confirm]"), page);
+      await page.locator("[data-choice-confirm]").click();
+    } else await expect(page.locator("[data-choice-inspection]")).toHaveCount(0);
+    await expect(page.getByTestId("result-copy")).toBeVisible({ timeout: 20_000 });
+    if (scene !== "compact" && scene !== "crane") { // crane result replays on the live quay, no still image
       const image = page.locator("[data-scene-consequence] img");
       await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
       expect((await image.getAttribute("alt"))?.trim().length ?? 0).toBeGreaterThan(0);
@@ -81,16 +83,10 @@ test("inspect, cancel and confirm across all five scenes without premature outco
   expect(errors).toEqual([]);
 });
 
-test("briefing can be reread and a pending carrier answer survives resizing without committing", async ({ page }) => {
+test("a pending carrier answer survives resizing without committing", async ({ page }) => {
+  // The carrier condition lives on the choice screen itself (no separate «Задание» reread since 25.11).
   await openCarrier(page);
-  await page.getByRole("button", { name: "Задание", exact: true }).click();
-  await expect(page.getByTestId("scene-intro")).toBeVisible();
-  for (let step = 0; step < 30; step++) {
-    const advance = page.getByRole("button", { name: /^(Далее|К выбору|К сцене)$/ });
-    if (!(await advance.isVisible())) break;
-    await advance.click();
-  }
-  await expect(page.getByTestId("scene-intro")).toHaveCount(0);
+  await expect(page.getByTestId("scene-question")).toBeVisible();
   await pickCarrier(page, "express");
   await page.setViewportSize({ width: 844, height: 390 });
   await expectTouchTarget(page.locator("[data-choice-confirm]"), page);

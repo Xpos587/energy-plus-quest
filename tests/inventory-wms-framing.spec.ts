@@ -45,7 +45,7 @@ for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1440, 900]])
         await more.click();
         await expect(page.getByTestId('result-copy')).not.toHaveText(text);
       }
-      await expect(page.getByRole('button', { name: 'Дальше: баржа', exact: true })).toBeInViewport({ ratio: 1 });
+      await expect(page.getByRole('button', { name: 'Погрузка на баржу', exact: true })).toBeInViewport({ ratio: 1 });
       expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
   });

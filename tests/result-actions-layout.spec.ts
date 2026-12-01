@@ -114,7 +114,7 @@ test("boat outside the truck keeps both workers and the whole trolley in frame",
     await page.screenshot({ path: info.outputPath(`boat-${width}.jpg`), type: "jpeg", quality: 65 });
     const more = page.getByRole("button", { name: "Читать дальше", exact: true });
     for (let n = 0; n < 30 && await more.isVisible(); n++) await more.click();
-    for (const name of ["Изменить выбор", "Дальше: склад"])
+    for (const name of ["Изменить выбор", "Поехали в Лабытнанги!"])
       await expect(page.getByRole("button", { name, exact: true })).toBeInViewport({ ratio: 1 });
   }
 });

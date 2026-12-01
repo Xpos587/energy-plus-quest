@@ -26,7 +26,7 @@ it("lets the player pick a place on the warehouse art, check its card and confir
     startAt="inventory"
   />));
 
-  expect(host.querySelector("[data-scene-briefing]")?.getAttribute("data-reading")).toBe("true");
+  expect(host.querySelector("[data-scene-briefing]")?.getAttribute("data-reading")).not.toBe("true"); // Egor 25.11: intro on the choice screen
   for (let page = 0; page < 30 && host.querySelector('[aria-label="Условие задания"]'); page++) {
     const next = [...host.querySelectorAll<HTMLButtonElement>('[aria-label="Условие задания"] button')]
       .find(button => /^(Далее|К выбору)$/.test(button.textContent ?? ""));
@@ -42,7 +42,7 @@ it("lets the player pick a place on the warehouse art, check its card and confir
 
   await act(async () => place?.click());
   const card = host.querySelector("[data-choice-inspection]");
-  expect(card?.textContent).toContain("Автоподбор места");
+  expect(card?.textContent).toContain("Подобрать автоматически");
   expect(card?.textContent).toContain("К складу");
   expect(host.querySelector('[data-testid="result-copy"]')).toBeNull();
   await act(async () => host.querySelector<HTMLButtonElement>("[data-choice-confirm]")?.click());

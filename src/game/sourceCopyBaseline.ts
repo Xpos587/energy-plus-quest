@@ -9,18 +9,17 @@ const paragraph = (id: string) => scenarioParagraph(id).trim()
   .replaceAll("№герой%", "{recipientDative}");
 const intro = paragraph("2A80D000");
 const prompt = intro.slice(intro.lastIndexOf(". ") + 2);
-const near = paragraph("512D2AEE");
-const nearHeading = near.slice(0, near.indexOf("!") + 1);
 export const sourceCopy = {
-  profileHeading: "Кто отправится в путь?", profiles: ["Студент", "Профессионал"],
+  profileHeading: "Кто отправится в путь?", profiles: ["Студент", "Профессиональный логист"],
   recipientHeading: "Выберите получателя", recipients: ["Майма", "Хабт", "Арсений"],
   parcelHeading: "Что будет в посылке?", parcels: ["Фотоаппарат", "Вязаные носки", "Лодка"],
   carrierPrompt: prompt, carrierBriefing: intro.slice(0, -prompt.length).trim(),
   carrierAutoSelect: scenarioParagraph("3B38D1EB", "mixed").replace(/^Кнопка «|»$/g, ""),
   outcomes: {
-    old: { heading: "", body: paragraph("6656C720") },
-    near: { heading: nearHeading, body: near.slice(nearHeading.length).trim() },
-    crew: { heading: paragraph("4264BB8C"), body: paragraph("67C929B0") },
+    // Notion «Копирайтинг», редакция 01.12.
+    old: { heading: "", body: "Фура, которую вы выбрали, повидала виды. Она сломалась в пути и задержалась на сервисе. В итоге {recipient} получит {parcel} на неделю позже." },
+    near: { heading: "", body: paragraph("512D2AEE").replace(/^Близко — не значит быстро! /u, "").replace("на 3 дня", "на три дня") },
+    crew: { heading: paragraph("4264BB8C"), body: "В фуре было два водителя. Они работали посменно, поэтому машина почти не останавливалась и добралась до Лабытнанги на три дня раньше срока. Правда, такая перевозка обошлась дороже обычной, так что на следующих этапах вам лучше сэкономить." },
     express: { heading: "", body: [paragraph("7E9315CC"), paragraph("46FE90C1")].join("\n\n") },
   },
 } as const;

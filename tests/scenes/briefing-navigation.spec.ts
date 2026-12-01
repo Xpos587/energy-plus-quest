@@ -24,9 +24,9 @@ async function confirmChoice(page: Page, id: string, label: string) {
   const hotspot = page.locator(`[data-hotspot="${id}"]`);
   await expect(hotspot).toBeVisible();
   await hotspot.click();
-  await expect(page.locator("[data-choice-inspection]")).toBeVisible();
-  await expect(page.locator("[data-result-reader]")).toHaveCount(0);
-  await page.locator("[data-choice-confirm]").click();
+  await expect(page.locator("[data-choice-inspection]")).toHaveCount(0);
+
+
   await expect(page.locator("[data-result-reader]")).toBeVisible();
   const resultText = await page.locator("[data-result-reading]").innerText();
   const scores = await page.locator("[data-score-key]").allTextContents();
@@ -44,26 +44,36 @@ test("current briefing, persistence and back navigation preserve previous result
   await pickCarrier(page, "near");
   await page.locator("[data-choice-confirm]").click();
   const carrierScores = await page.locator("[data-score-key]").allTextContents();
-  await finishResult(page, "Дальше: погрузка");
+  await finishResult(page, "Перейти к погрузке");
 
   const compactQuestion = page.locator('[data-scene="compact"] [data-testid="scene-question"]');
   await expect(compactQuestion).toBeVisible();
-  await expect(page.locator('[data-scene="compact"] [data-testid="scene-intro"]')).toHaveCount(0);
+  await expect(compactQuestion).toContainText("Время разместить фотоаппарат в кузове");
   const compactPrompt = await compactQuestion.innerText();
   expect(compactPrompt.length).toBeGreaterThan(30);
-  const { resultText: compactResultText, scores: compactScores } = await confirmChoice(page, "place-3", "Дальше: склад");
+  const { resultText: compactResultText, scores: compactScores } = await confirmChoice(page, "place-3", "Поехали в Лабытнанги!");
 
   const inventoryBriefing = page.locator('[data-scene="inventory"] [data-scene-briefing]');
-  await expect(inventoryBriefing).toHaveAttribute("data-reading", "true");
-  const inventoryCopy = await page.getByTestId("scene-intro").textContent();
-  await finishBriefing(page);
+  // Inventory shows its condition on the choice screen; it stays there after reload.
+  await expect(inventoryBriefing).toHaveAttribute("data-reading", "false");
+  await expect(page.locator('[data-scene="inventory"] [data-testid="scene-question"]')).toBeVisible();
   await page.reload();
   await expect(page.locator('[data-scene="inventory"] [data-scene-briefing]')).toHaveAttribute("data-reading", "false");
-  await expect(page.locator('[data-scene="inventory"] [data-testid="scene-intro"]')).toHaveCount(0);
-  await page.getByRole("button", { name: "Задание", exact: true }).click();
-  await expect(page.locator('[data-scene="inventory"] [data-scene-briefing]')).toHaveAttribute("data-reading", "true");
-  await expect(page.getByTestId("scene-intro")).toHaveText(inventoryCopy!);
-  await finishBriefing(page);
+  await expect(page.locator('[data-scene="inventory"] [data-testid="scene-question"]')).toBeVisible();
+  await expect(page.getByRole("button", { name: "Задание", exact: true })).toHaveCount(0);
+
+  await page.locator('[data-hotspot="wms"]').click();
+  await page.locator('[data-choice-confirm]').click();
+  const warehouseReader = page.locator('[data-scene="inventory"] [data-result-reader]');
+  await expect(warehouseReader).toBeVisible();
+  const warehouseScores = await warehouseReader.locator('[data-score-key]').allTextContents();
+  await finishResult(page, 'Погрузка на баржу');
+  const backToWarehouse = page.locator('[data-scene="crane"] [data-choice-navigation]').getByRole('button', { name: /Склад/ });
+  await expect(backToWarehouse).toBeInViewport({ ratio: .99 });
+  await backToWarehouse.click();
+  await expect(warehouseReader.locator('[data-result-heading="wms"]')).toBeVisible();
+  expect(await warehouseReader.locator('[data-score-key]').allTextContents()).toEqual(warehouseScores);
+  await warehouseReader.getByRole('button', { name: 'Изменить выбор', exact: true }).click();
 
   await page.getByRole("button", { name: /^К этапу «/ }).click();
   await expect(page.locator('[data-scene="compact"] [data-result-reader]')).toBeVisible();

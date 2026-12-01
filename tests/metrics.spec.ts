@@ -44,7 +44,7 @@ test("all outcomes use exactly one canonical metrics panel, not cumulative total
     .locator("svg")
     .evaluateAll((nodes) => nodes.map((node) => node.outerHTML));
   await panel.screenshot({ path: info.outputPath("carrier-metrics.png") });
-  await page.getByRole("button", { name: "Дальше: погрузка" }).click();
+  await page.getByRole("button", { name: "Перейти к погрузке" }).click();
   for (const [scene, id, values] of [
     ["compact", "auto", ["-4", "+3", "+5"]],
     ["inventory", "wms", ["+4", "+4", "+5"]],
@@ -83,7 +83,7 @@ test("all outcomes use exactly one canonical metrics panel, not cumulative total
     await page.screenshot({ path: info.outputPath(`${scene}-result.png`) });
     await page
       .getByRole("button", {
-        name: scene === "compact" ? "Дальше: склад" : scene === "inventory" ? "Дальше: баржа" : scene === "crane" ? "Дальше: последняя миля" : "К вручению подарка",
+        name: scene === "compact" ? "Поехали в Лабытнанги!" : scene === "inventory" ? "Погрузка на баржу" : scene === "crane" ? "Дальше: последняя миля" : "К вручению подарка",
         exact: true,
       })
       .click();

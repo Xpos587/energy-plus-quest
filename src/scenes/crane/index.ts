@@ -33,7 +33,9 @@ export function craneOptions(context: SceneContext) {
   return choices.map((choice) => ({
     id: choice.id,
     label: source(choice.label),
-    result: choice.result.map((id) => source(id).replaceAll("(подарок)", gift.accusative)),
+    result: choice.result.map((id) => (id === "77362BA7"
+      ? "Оказывается, так тоже можно — Ивану не пришлось подниматься на кран."
+      : source(id)).replaceAll("(подарок)", gift.accusative)),
     score: { ...choice.score },
     sourceIds: [choice.label, ...choice.result, choice.scoreId],
   }));
@@ -44,7 +46,9 @@ export const craneScene: SceneDefinition = {
   number: 4,
   title: source("726CB289", "structure").replace("Сцена 4. ", ""),
   product: source("4F0A1B91", "structure").replace("Целевой продукт: ", ""),
-  intro: () => craneIntroSourceIds.map((id) => source(id)),
+  intro: () => craneIntroSourceIds.map((id, index) => index === 0
+    ? "Ваш подарок уже на причале — его вместе с другими грузами привезли со склада в порт на беспилотном тягаче."
+    : source(id)),
   options: craneOptions,
   Art: CraneArt,
 };

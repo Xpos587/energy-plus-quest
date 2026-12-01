@@ -67,7 +67,7 @@ it("records a choice, then lets the player revise it without stale scores", asyn
     [...container.querySelectorAll("[data-score-key] strong")].map(
       (node) => node.textContent,
     ),
-  ).toEqual(["-2", "-1", "0"]);
+  ).toEqual(["+3", "+4", "+5"]);
   await click('[data-result-reader] button[aria-label="Изменить выбор"]');
   expect(container.querySelector("[data-score-key]")).toBeNull();
   expect(
@@ -83,7 +83,7 @@ it("records a choice, then lets the player revise it without stale scores", asyn
     [...container.querySelectorAll("[data-score-key] strong")].map(
       (node) => node.textContent,
     ),
-  ).toEqual(["+4", "+4", "+5"]);
+  ).toEqual(["+9", "+9", "+10"]);
 });
 
 it("focuses the selected button and resets the result when the starting scene changes", async () => {
@@ -105,27 +105,6 @@ it("focuses the selected button and resets the result when the starting scene ch
   await act(async () => container.querySelector<HTMLButtonElement>('[data-hotspot="petr"]')!.click());
   expect(container.querySelector('[data-choice-inspection="petr"]')).not.toBeNull();
   expect(container.querySelector('[data-hotspot="petr"]')?.getAttribute("aria-pressed")).toBe("true");
-});
-
-it("shows the existing place description before confirmation and updates it when switching", async () => {
-  await act(async () =>
-    root.render(<ScenesGame context={context} startAt="compact" />),
-  );
-  await click('[data-hotspot="place-1"]');
-  expect(container.querySelector('[aria-label="Описание варианта"]')?.textContent)
-    .toContain("Над ящиками с гирями у задних дверей. Креплений нет.");
-  await click('[data-hotspot="place-2"]');
-  expect(container.querySelectorAll("[data-choice-inspection]")).toHaveLength(1);
-  expect(container.querySelector('[aria-label="Описание варианта"]')?.textContent)
-    .toContain("Над ящиком с посудой, до самой крыши. На стенке есть стропы.");
-  expect(container.querySelector('[aria-label="Описание варианта"]')?.textContent)
-    .not.toContain("Креплений нет.");
-  expect(container.querySelector("[data-result]")).toBeNull();
-  await click('[data-hotspot="auto"]');
-  expect(container.querySelector('[data-choice-inspection="auto"]')?.textContent)
-    .toContain("Compact");
-  expect(container.querySelector('[data-choice-inspection="auto"]')?.textContent)
-    .not.toContain("Креплений нет.");
 });
 
 it("shows a single-paragraph task alongside the places on the art", async () => {

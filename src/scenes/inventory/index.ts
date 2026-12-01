@@ -36,15 +36,27 @@ const branches = [
   },
 ] as const;
 
+// Notion «Копирайтинг», редакция 01.12.
+export const inventoryRewrites: Record<string, string> = {
+  "4FCD4F75": "Разместить коробку в свободной ячейке у входа, чтобы она не мешала разгружать другие товары.",
+  "126E10DA": "Хранить подарок здесь можно, но забирать его будет неудобно. При подготовке грузов к отправке сотрудникам пришлось пройти через весь склад.",
+  "01E19BE1": "На первый взгляд все логично. Но грузы, которые нужно было отправить вместе на барже, оказались в разных концах склада. Работники склада сбились с ног и потратили дополнительное время на сборку общей партии.",
+  "26CAA917": "Распределим грузы по первым буквам их названий. Отправим (подарок) на стеллаж «(буква)», чтобы не искать подарок по всему складу.",
+  "50B1777D": "Посоветоваться со старшим кладовщиком, который хорошо знает склад и поможет найти подходящее место для (подарка).",
+  "277603D2": "Воспользоваться умной системой управления складом.",
+  "7DC9A705": `За работу взялась система Inventory. ${scenarioParagraph("7DC9A705").replace(/^Inventory - это/u, "Это")}`,
+};
+
 export function inventoryOptions(context: SceneContext): SceneOption[] {
   const name = parcelNames[context.parcel];
   const resolve = (id: string) =>
-    scenarioParagraph(id)
+    (inventoryRewrites[id] ?? scenarioParagraph(id))
       .replaceAll("(сюрприза)", name.genitive)
       .replaceAll("(сюрприз)", name.accusative)
       .replaceAll("(подарок)", name.accusative)
       .replaceAll("(подарке)", name.prepositional)
       .replaceAll("(подарка)", name.genitive)
+      .replaceAll("(буква)", inventoryAlphabet[context.parcel].letter)
       .replace(
         "в середине/в конце (в зависимости от первой буквы слова названия подарка – Н, Л, Ф)",
         inventoryAlphabet[context.parcel].resultPosition,
@@ -53,7 +65,7 @@ export function inventoryOptions(context: SceneContext): SceneOption[] {
     id,
     label: resolve(label),
     accessibleDescription: warehouseZone(id, context).description,
-    result: results.map(resolve),
+    result: results.flatMap((id) => resolve(id).split(" Работники склада").map((part, i) => (i ? `Работники склада${part}` : part))),
     score: { ...score },
     sourceIds: [label, ...results, scoreId],
   }));

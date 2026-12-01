@@ -71,7 +71,7 @@ test("reload checkpoints and an upstream gift change never retain discarded deci
     scores: { energy: 0, empathy: 0, efficiency: 0 },
   });
   await page.locator("[data-choice-confirm]").click();
-  await proceed(page, "Дальше: погрузка");
+  await proceed(page, "Перейти к погрузке");
 
   const answers: Record<string, string> = {};
   for (const [index, choice] of ["auto", "wms", "remote", "robot"].entries()) {
@@ -104,7 +104,7 @@ test("reload checkpoints and an upstream gift change never retain discarded deci
       page.locator(`[data-scene="${scene}"] [data-result-reader]`),
     ).toBeVisible();
     await expect.poll(async () => (await saved(page)).answers).toEqual(answers);
-    if (scene !== "lastmile") await proceed(page, scene === "compact" ? "Дальше: склад" : scene === "inventory" ? "Дальше: баржа" : "Дальше: последняя миля");
+    if (scene !== "lastmile") await proceed(page, scene === "compact" ? "Поехали в Лабытнанги!" : scene === "inventory" ? "Погрузка на баржу" : "Дальше: последняя миля");
   }
 
   const oldScope = (await saved(page)).scope;
@@ -162,7 +162,7 @@ test("reload checkpoints and an upstream gift change never retain discarded deci
   });
   await pickCarrier(page, "express");
   await page.locator("[data-choice-confirm]").click();
-  await proceed(page, "Дальше: погрузка");
+  await proceed(page, "Перейти к погрузке");
   await expect.poll(async () => (await saved(page)).answers).toEqual({});
 
   for (const [index, choice] of ["auto", "wms", "remote", "rover"].entries()) {
@@ -175,7 +175,7 @@ test("reload checkpoints and an upstream gift change never retain discarded deci
     await expect(page.locator("[data-result-reader]")).toBeVisible();
     await proceed(
       page,
-      scene === "compact" ? "Дальше: склад" : scene === "inventory" ? "Дальше: баржа" : scene === "crane" ? "Дальше: последняя миля" : "К вручению подарка",
+      scene === "compact" ? "Поехали в Лабытнанги!" : scene === "inventory" ? "Погрузка на баржу" : scene === "crane" ? "Дальше: последняя миля" : "К вручению подарка",
     );
   }
   await page.getByRole("button", { name: "Узнать, какой вы логист" }).click();

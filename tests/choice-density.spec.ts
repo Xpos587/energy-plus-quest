@@ -13,7 +13,8 @@ for (const width of [320, 620, 835, 1440]) {
       for (const answer of await answers.all()) {
         await expect(answer).toBeInViewport({ ratio: 1 });
         expect((await answer.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-        if (width === 1440 && scene !== 'compact') expect((await answer.boundingBox())!.height).toBeLessThanOrEqual(64);
+        // Crane pins are art boxes over the cab/office, sized by the quay.
+        if (width === 1440 && !['compact', 'crane'].includes(scene)) expect((await answer.boundingBox())!.height).toBeLessThanOrEqual(64);
       }
       if (['crane','compact','lastmile'].includes(scene)) {
         // The barge choice lives on the quay pins; the panel keeps no answer list.

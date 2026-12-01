@@ -40,7 +40,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 752, height: 877 
     await page.screenshot({ path: info.outputPath("compact-stable.png") });
 
     await page.locator('[data-hotspot="place-3"]').click();
-    await page.locator("[data-choice-confirm]").click();
+
     await expect(figure).toHaveAttribute("data-fixed-result", "true");
     await expect(figure).toHaveAttribute("data-camera-detail", "true");
     const plane = figure.locator("[data-world-plane]");

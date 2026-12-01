@@ -106,7 +106,7 @@ test("disabled browser storage still allows the complete journey and restart", a
   await openCarrier(page, "professional", "alva", "camera");
   await pickCarrier(page, "crew");
   await page.locator("[data-choice-confirm]").click();
-  await proceed(page, "Дальше: погрузка");
+  await proceed(page, "Перейти к погрузке");
   for (const [scene, choice] of [["compact", "auto"], ["inventory", "wms"], ["crane", "remote"], ["lastmile", "rover"]]) {
     await expect(page.locator(`[data-scene="${scene}"]`)).toBeVisible();
     await readBriefing(page);
@@ -118,7 +118,7 @@ test("disabled browser storage still allows the complete journey and restart", a
     await page.keyboard.press("Enter");
     await page.locator("[data-choice-confirm]").click();
     await expect(page.locator("[data-result-reader]")).toBeVisible();
-    await proceed(page, scene === "lastmile" ? "К вручению подарка" : scene === "compact" ? "Дальше: склад" : scene === "inventory" ? "Дальше: баржа" : "Дальше: последняя миля");
+    await proceed(page, scene === "lastmile" ? "К вручению подарка" : scene === "compact" ? "Поехали в Лабытнанги!" : scene === "inventory" ? "Погрузка на баржу" : "Дальше: последняя миля");
   }
   await page.getByRole("button", { name: "Узнать, какой вы логист" }).click();
   await expect(page.locator("[data-certificate-totals] strong")).toHaveText(["7", "8", "10"]);

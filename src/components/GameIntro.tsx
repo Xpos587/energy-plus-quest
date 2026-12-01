@@ -1,6 +1,5 @@
 import { ArrowLeft, ArrowRight, ChartLine, Heart, Zap } from "lucide-react";
 import { type CSSProperties, useRef, useState } from "react";
-import { scenarioParagraph } from "../game/scenarioDocument";
 import { sceneChoiceImage } from "../scenes/artwork";
 import { imageAsset } from "../game/imageAssets";
 import { usePageTitle } from "./usePageTitle";
@@ -8,32 +7,15 @@ import { BrandLockup } from "./BrandLockup";
 import styles from "./GameIntro.module.css";
 import { progressSteps, routeArt, routeStamp } from "./stageProgress";
 
-/* Under each stage name: the scenario's own scene title ("Сцена N. …" minus the number). */
-const stageCaptions = ["207E7D8D", "1599ECBA", "4A260F2F", "726CB289", "0ACB585F"].map(
-  (id) => scenarioParagraph(id, "structure").replace(/^Сцена \d\. /, ""),
-);
+/* Egor 25.11: no stage names, only what happens at each stage. */
+const stageCaptions = ["Выбор перевозчика", "Погрузка на фуру", "Хранение на складе", "Погрузка на баржу", "Последняя миля"];
 
-/* One line instead of the two canonical paragraphs (R19, 09.11): the five
-   stages below are the screen's subject, the story only sets them up. */
-const parcelStory = [
-  scenarioParagraph("24D093EF"),
-  scenarioParagraph("42DF6085"),
-].join(" ");
-/* The letter's own words (R19): one rule, no «Тогда вперёд!» and no second
-   restatement of the destination already printed above it. */
-const invitation = scenarioParagraph("38763B42");
-const explanation = scenarioParagraph("4C9AA992");
-const metricParts = explanation.match(
-  /^(.*?) (В пути вы будете получать баллы за то, что) (.*?) \(Энергия\), (.*?) \(Эмпатия\) и (.*?) \(Эффективность\)\. (.*)$/,
-);
-if (!metricParts)
-  throw new Error("Canonical introduction metrics structure changed");
-const [, mission, , , , , canonicalPreparation] = metricParts;
-const metricLead = "Ваши решения в пути приносят баллы за:";
-const preparation = canonicalPreparation.replace(
-  "Но сначала выберите роль, подарок и получателя.",
-  "Перед началом пути выберите роль, подарок и получателя.",
-);
+// Notion «Копирайтинг», редакция 01.12.
+const parcelStory = "Главное правило в логистике — все грузы важны: и многотонная турбина, и посылка для близкого человека. Провезите подарок на Крайний Север по всем звеньям маршрута — и мы расскажем вам, к какому типу логистов вы принадлежите.";
+const invitation = "В игре вы будете решать задачи, с которыми сталкивается каждый логист.";
+const metricLead = "Ваши решения принесут вам баллы по трем шкалам:";
+// Egor 25.11 (Notion «Копирайтинг»).
+const preparation = "У логистики много нюансов, давайте погрузимся в них. В начале игры выберите отправителя, подарок и получателя.";
 
 /* Same icons as the in-game score delta, so the player recognises them later.
    One noun phrase per metric reads straight after the lead above it. */
@@ -41,19 +23,19 @@ const metrics = [
   {
     key: "energy",
     title: "Энергия",
-    text: "Экономия времени, сил, топлива и денег.",
+    text: "За экономию сил, топлива или денег.",
     Icon: Zap,
   },
   {
     key: "empathy",
     title: "Эмпатия",
-    text: "Забота о получателе и людях рядом.",
+    text: "За заботу о героях игры.",
     Icon: Heart,
   },
   {
     key: "efficiency",
     title: "Эффективность",
-    text: "Решение, которое сокращает путь или ускоряет доставку.",
+    text: "За быструю доставку и оптимальное распределение ресурсов.",
     Icon: ChartLine,
   },
 ];
@@ -102,14 +84,14 @@ export function GameIntro({
                 Доставляем <br />
                 радость
               </h1>
-              <p className={styles.promise}>{mission}</p>
+              <p className={styles.promise}>Привезите подарок на Крайний Север и узнайте, какой вы логист!</p>
               <button
                 className={styles.primary}
                 data-intro-enter
                 type="button"
                 onClick={() => turnPage(0)}
               >
-                Далее <ArrowRight aria-hidden="true" size={25} />
+                Начать игру <ArrowRight aria-hidden="true" size={25} />
               </button>
             </div>
           </section>
@@ -136,7 +118,6 @@ export function GameIntro({
                             <b aria-hidden="true">{index + 1}</b>
                           </span>
                           <span className={styles.stopLink} aria-hidden="true" />
-                          <span className={styles.stopLabel}>{step.label}</span>
                           <span className={styles.stopCaption}>{stageCaptions[index]}</span>
                         </li>
                       ))}
@@ -214,7 +195,7 @@ export function GameIntro({
                     type="button"
                     onClick={() => turnPage(1)}
                   >
-                    К маршрутному листу{" "}
+                    Правила игры{" "}
                     <ArrowRight size={24} aria-hidden="true" />
                   </button>
                 ) : (
@@ -224,7 +205,7 @@ export function GameIntro({
                     type="button"
                     onClick={onStart}
                   >
-                    Собрать посылку <ArrowRight size={24} aria-hidden="true" />
+                    Выбрать героя <ArrowRight size={24} aria-hidden="true" />
                   </button>
                 )}
               </nav>

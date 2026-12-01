@@ -244,11 +244,11 @@ test("five-scene journey supports rereading, cancellation, revising and reloadin
       .getByRole("button", {
         name:
           scene === "carrier"
-            ? "Дальше: погрузка"
+            ? "Перейти к погрузке"
             : scene === "compact"
-              ? "Дальше: склад"
+              ? "Поехали в Лабытнанги!"
               : scene === "inventory"
-                ? "Дальше: баржа"
+                ? "Погрузка на баржу"
                 : scene === "crane"
                   ? "Дальше: последняя миля"
                   : "К вручению подарка",
@@ -344,7 +344,7 @@ test("touch: reading a long consequence keeps the scene still and actions reacha
       .evaluate((el: HTMLImageElement) => el.decode());
     await checkResult(phone);
     await expect(phone.locator('[data-scene-panning="true"]')).toHaveCount(0);
-    await expect(phone.getByRole("button", { name: "Дальше: баржа", exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(phone.getByRole("button", { name: "Погрузка на баржу", exact: true })).toBeInViewport({ ratio: 1 });
     await phone.screenshot({ path: info.outputPath("touch-reader.png") });
   } finally {
     await phone.close();
@@ -362,7 +362,7 @@ test("back arrow returns to the previous scene from both reading and choosing", 
   await page.locator("[data-choice-confirm]").click();
   await checkResult(page);
   await page
-    .getByRole("button", { name: "Дальше: погрузка", exact: true })
+    .getByRole("button", { name: "Перейти к погрузке", exact: true })
     .click();
   await readCondition(page);
   await page
@@ -374,7 +374,7 @@ test("back arrow returns to the previous scene from both reading and choosing", 
     .locator("[data-score-key] strong")
     .allTextContents();
   for (const phase of ["reading", "choosing"]) {
-    await page.getByRole("button", { name: "Дальше: склад", exact: true }).click();
+    await page.getByRole("button", { name: "Поехали в Лабытнанги!", exact: true }).click();
     await expect(
       page.getByRole("region", { name: "Условие задания", exact: true }),
     ).toBeVisible();

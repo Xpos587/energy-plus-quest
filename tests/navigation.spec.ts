@@ -27,7 +27,7 @@ test("returning through every Back button leaves both profile cards clickable", 
     }
     await expect(
       page.getByRole("heading", {
-        name: "Выберите свою роль",
+        name: "Кто ты?",
         exact: true,
       }),
     ).toBeVisible();

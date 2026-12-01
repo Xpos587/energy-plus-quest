@@ -73,7 +73,7 @@ for (const [width, height] of [
       page.locator('[data-layout="result"][data-carrier="express"]'),
     ).toBeVisible();
     await expect(
-      page.getByRole("button", { name: /Дальше: погрузка|Читать дальше/ }),
+      page.getByRole("button", { name: /Перейти к погрузке|Читать дальше/ }),
     ).toBeVisible();
     expect(errors).toEqual([]);
   });

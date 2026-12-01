@@ -36,7 +36,7 @@ for (const viewport of [
     await expect(page.locator('[data-outcome-art="crew"]')).toBeVisible();
     await expect(page.locator("[data-score-key]")).toHaveCount(3);
 
-    await page.getByRole("button", { name: "Дальше: погрузка" }).click();
+    await page.getByRole("button", { name: "Перейти к погрузке" }).click();
     await expect(page.locator('[data-scene="compact"]')).toBeVisible();
     await expect(page.getByTestId("scene-question")).toContainText("лодку");
     await noHorizontalOverflow();
@@ -54,7 +54,7 @@ test("parcel and recipient names stay grammatical in the next decision", async (
     await openCarrier(page, "professional", recipient, parcel);
     await pickCarrier(page, "crew");
     await page.locator("[data-choice-confirm]").click();
-    await page.getByRole("button", { name: "Дальше: погрузка" }).click();
+    await page.getByRole("button", { name: "Перейти к погрузке" }).click();
     const question = page.getByTestId("scene-question");
     await expect(question).toContainText(expected);
     await expect(question).not.toContainText(

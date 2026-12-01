@@ -51,7 +51,7 @@ for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
       await rotate(page, ...(n % 2 === 0 ? [size.width, size.height] : [size.height, size.width]) as [number, number]);
     }
     expect(covered).toBe(complete.length);
-    await expect(page.getByRole("button", { name: "Дальше: баржа", exact: true })).toBeInViewport({ ratio: 0.98 });
+    await expect(page.getByRole("button", { name: "Погрузка на баржу", exact: true })).toBeInViewport({ ratio: 0.98 });
   });
 }
 
@@ -126,7 +126,7 @@ for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
       await reachable(card.locator("[data-choice-confirm]"));
       await card.locator("[data-choice-confirm]").click();
       await expect(page.locator("[data-result-reader]")).toBeVisible();
-      await proceed(page, scene === "carrier" ? "Дальше: погрузка" : scene === "compact" ? "Дальше: склад" : scene === "inventory" ? "Дальше: баржа" : "Дальше: последняя миля");
+      await proceed(page, scene === "carrier" ? "Перейти к погрузке" : scene === "compact" ? "Поехали в Лабытнанги!" : scene === "inventory" ? "Погрузка на баржу" : "Дальше: последняя миля");
     }
     await expect(page.locator('[data-scene="lastmile"]')).toBeVisible();
     expect(errors).toEqual([]);

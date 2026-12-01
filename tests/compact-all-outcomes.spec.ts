@@ -6,7 +6,7 @@ for (const parcel of ['socks', 'camera', 'boat'] as const) {
    const intro = page.getByRole('button',{name:/^(Далее|К выбору)$/});
    for(let n=0;n<20&&await intro.isVisible();n++) await intro.click();
    const choice=page.locator(`[data-hotspot="${id}"]`);
-   await choice.click();await page.locator('[data-choice-confirm]').click();
+   await choice.click();
    await expect(page.locator('[data-result-reader]')).toBeVisible();
    // Result keeps only the chosen place marked, and it no longer accepts input.
    const placed=id==='auto'?(parcel==='boat'?'place-4':'place-3'):id;
@@ -20,7 +20,7 @@ for (const parcel of ['socks', 'camera', 'boat'] as const) {
    await expect(page.locator('[data-result-reader]')).toHaveCount(0);
    for (const overlay of await page.locator('[data-loading-zone], [data-hotspot]').all())
     await expect(overlay).toBeVisible();
-   await choice.click();await page.locator('[data-choice-confirm]').click();
+   await choice.click();
    await expect(page.locator('[data-result-reader]')).toBeVisible();
    const pages:string[]=[];
    for(let n=0;n<30;n++) {
@@ -32,7 +32,7 @@ for (const parcel of ['socks', 'camera', 'boat'] as const) {
    }
    const normalize=(text:string)=>text.replace(/\s+/g,' ').trim();
    expect(normalize(pages.join(' ')).length).toBeGreaterThan(40);
-    const proceed=page.getByRole('button',{name:'Дальше: склад',exact:true});
+    const proceed=page.getByRole('button',{name:'Поехали в Лабытнанги!',exact:true});
    await expect(proceed).toBeInViewport({ratio:1});
    await proceed.click();
    await expect(page.locator('[data-scene="inventory"]')).toBeVisible();

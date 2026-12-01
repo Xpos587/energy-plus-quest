@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { scenarioParagraph } from "../../game/scenarioDocument";
+
 import { SceneOutcomeArt } from "../SceneOutcomeArt";
 import { warehouseCallouts } from "./callouts";
 import { inventoryScene } from "./index";
@@ -34,7 +34,7 @@ describe("warehouse alphabet follows gift names and starts at receiving", () => 
       expect(parseFloat(marker.style.top)).toBeCloseTo(warehouseCallouts(parcel).alphabet.y * 100);
       expect(marker.querySelector("span")?.textContent).toBe("2");
       expect(marker.title).toBe(`Стеллаж «${letter}»`);
-      expect(marker.getAttribute("aria-label")).toContain("по алфавиту");
+      expect(marker.getAttribute("aria-label")).toContain("по первым буквам");
       for (const [id, point] of Object.entries(warehouseCallouts(parcel)).filter(([id]) => id !== "alphabet")) {
         const unchanged = host.querySelector<HTMLElement>(
           `[data-hotspot="${id}"]`,
@@ -45,7 +45,9 @@ describe("warehouse alphabet follows gift names and starts at receiving", () => 
       const option = inventoryScene
         .options(context)
         .find((option) => option.id === "alphabet")!;
-      expect(option.result).toEqual([scenarioParagraph("01E19BE1")]);
+      expect(option.label).toContain(`стеллаж «${letter}»`);
+      expect(option.result.join(" ")).toContain("оказались в разных концах склада");
+      expect(option.result).toHaveLength(2);
       expect(option.score).toEqual({ energy: -3, empathy: 0, efficiency: -1 });
       host.innerHTML = renderToStaticMarkup(
         <SceneOutcomeArt

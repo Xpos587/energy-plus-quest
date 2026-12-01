@@ -18,7 +18,7 @@ export function warehouseZone(id: WarehouseChoice, context: SceneContext) {
   if (!range) throw new Error(`Missing warehouse shelf for ${gift.letter}`);
   const zones = {
     entrance: {
-      label: "У приёмки",
+      label: "В зоне приёмки",
       description: "Свободные ячейки у ворот приёмки, слева.",
       points: "91,339 169,326 238,364 221,428 125,415 91,387",
       labelX: 0.17,

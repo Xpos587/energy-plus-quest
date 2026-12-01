@@ -54,7 +54,7 @@ test(`${route.parcel}/${route.lastmile} reaches certificate, restores progress a
   await expectScreenIdentity(page);
   await pickCarrier(page, route.carrier);
   await page.locator("[data-choice-confirm]").click();
-  await finishResult(page, "Дальше: погрузка");
+  await finishResult(page, "Перейти к погрузке");
 
   for (const [scene, choice] of [["compact", "auto"], ["inventory", "wms"], ["crane", "remote"], ["lastmile", route.lastmile]]) {
     await expect(page.locator(`[data-scene="${scene}"]`)).toBeVisible();
@@ -66,11 +66,13 @@ test(`${route.parcel}/${route.lastmile} reaches certificate, restores progress a
     await expect(marker).toBeFocused();
     await expectNoInteractionDecorations(page);
     await page.keyboard.press("Enter");
-    await expect(page.locator("[data-choice-inspection]")).toBeVisible();
-    await expect(page.locator("[data-result-reader]")).toHaveCount(0);
-    await expectNoInteractionDecorations(page);
-    await expect(page.locator("[data-choice-confirm]")).toBeInViewport({ ratio: 0.98 });
-    await page.locator("[data-choice-confirm]").click();
+    if (scene !== "compact") {
+      await expect(page.locator("[data-choice-inspection]")).toBeVisible();
+      await expect(page.locator("[data-result-reader]")).toHaveCount(0);
+      await expectNoInteractionDecorations(page);
+      await expect(page.locator("[data-choice-confirm]")).toBeInViewport({ ratio: 0.98 });
+      await page.locator("[data-choice-confirm]").click();
+    } else await expect(page.locator("[data-choice-inspection]")).toHaveCount(0);
     await expect(page.locator("[data-result-reader]")).toBeVisible({ timeout: 15000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     // Result text can appear before its asynchronously decoded illustration.
@@ -82,9 +84,17 @@ test(`${route.parcel}/${route.lastmile} reaches certificate, restores progress a
       await page.reload();
       await expect(page.locator('[data-scene="inventory"] [data-result-reader]')).toBeVisible();
     }
-    await finishResult(page, scene === "lastmile" ? "К вручению подарка" : scene === "compact" ? "Дальше: склад" : scene === "inventory" ? "Дальше: баржа" : "Дальше: последняя миля");
+    await finishResult(page, scene === "lastmile" ? "К вручению подарка" : scene === "compact" ? "Поехали в Лабытнанги!" : scene === "inventory" ? "Погрузка на баржу" : "Дальше: последняя миля");
   }
   await expect(page.locator("[data-journey-ending]")).toBeVisible();
+  await page.screenshot({ path: info.outputPath("delivery.png") });
+  if (route.parcel === "camera" && info.project.name === "desktop-chromium") {
+    const lines = await page.locator("[data-journey-ending] section p").evaluate(async node => {
+      await document.fonts.ready;
+      return Math.round(node.getBoundingClientRect().height / parseFloat(getComputedStyle(node).lineHeight));
+    });
+    expect(lines).toBe(3);
+  }
   await expectScreenIdentity(page);
   await expectNoInteractionDecorations(page);
   await page.getByRole("button", { name: "Узнать, какой вы логист" }).click();

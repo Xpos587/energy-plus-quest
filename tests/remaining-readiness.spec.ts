@@ -83,7 +83,7 @@ test("small remaining scenes show bounded artwork and confirm real choices", asy
   await page.setViewportSize({ width: 320, height: 568 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const [scene, choice, label] of [
-    ["inventory", "wms", "Дальше: баржа"],
+    ["inventory", "wms", "Погрузка на баржу"],
     ["crane", "remote", "Дальше: последняя миля"],
     ["lastmile", "robot", "К вручению подарка"],
   ]) {

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "Xpos587/energy-plus-quest",
-  "release": "media-2026-11-24-current-r32",
+  "release": "media-2026-12-01-current",
   "archives": [
     {
       "name": "media-01-32eb00d20ba4.tar.gz",
@@ -6845,6 +6845,44 @@
           "path": "public/scene1-v4/plate-wide-v18@2x.webp",
           "bytes": 1286098,
           "sha256": "19ab8e479e58da5ef5369d5dacd923c546a9e106637bda586eeb296af4629439"
+        }
+      ]
+    },
+    {
+      "name": "r36-runtime-1096459d0ab4.tar.gz",
+      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-12-01-current/r36-runtime-1096459d0ab4.tar.gz",
+      "bytes": 2691074,
+      "sha256": "1096459d0ab45722c28c73564f74d73bca4b8b71b19185ee037a96851b99f9dc",
+      "files": [
+        {
+          "path": "public/compact-art/boat-zone3-no-fit-tall-crew-v50.webp",
+          "bytes": 235164,
+          "sha256": "c9818a1fe6fe21a80ef6b48ab96bfbc14a6328c5a9ab2b100e5c6ae972045c68"
+        },
+        {
+          "path": "public/compact-art/boat-zone3-no-fit-tall-old-v50.webp",
+          "bytes": 240876,
+          "sha256": "eb3f2d53ebab61cab7b863e359b68d6e8037426b5305e528bc6563ab833f92d6"
+        },
+        {
+          "path": "public/compact-art/boat-zone3-no-fit-tall-old4-v50.webp",
+          "bytes": 239636,
+          "sha256": "1b75c57709d9c3b76c739e500bfe7fd507cbb5ea70fde666a9b5e85ab7520f42"
+        },
+        {
+          "path": "public/compact-art/boat-zone3-no-fit-tall-v48.webp",
+          "bytes": 241862,
+          "sha256": "961d95576abdf37cc8448005c26f28451c87cb5f19b5f563b7bb66b29f136154"
+        },
+        {
+          "path": "public/scene-art/barge-v7/desk/plate-tall.webp",
+          "bytes": 1036702,
+          "sha256": "c1fb43ee0f01f374a4988add6f6a7b0aef2322feee92cd3d86c073b7d3f693f4"
+        },
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-35/intro-tall.webp",
+          "bytes": 694910,
+          "sha256": "87545d80e2f1c315485a39faefb646ffe61b207a517693723b61d97e77028d40"
         }
       ]
     }

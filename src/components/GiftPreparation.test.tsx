@@ -82,14 +82,14 @@ it("restores preparation at the selected recipient after a page reload", async (
 it("names cards as answers and steps back to the sender", async () => {
   const host = await render(<Setup />);
   await click(host, '[data-choice="student"]');
-  expect(host.querySelector('[data-choice="khor"]')?.textContent).toBe("Хабту");
+  expect(host.querySelector('[data-choice="khor"]')?.textContent).toBe("Оленю Хабту");
   expect(host.querySelector('[data-choice="arseniy"]')?.textContent).toBe(
-    "Арсению",
+    "Вахтовику Арсению",
   );
   await click(host, '[data-choice="khor"]');
   await click(host, "button:not([data-choice])");
   await click(host, "button:not([data-choice])");
-  expect(host.querySelector("h1")?.textContent).toBe("Выберите свою роль");
+  expect(host.querySelector("h1")?.textContent).toBe("Кто ты?");
   expect(JSON.parse(host.querySelector("output")!.textContent!).step).toBe(
     "profile",
   );

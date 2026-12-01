@@ -1,22 +1,11 @@
 .story { display: grid; gap: 6px; margin: 0 0 4px; }
 .context { margin: 0; font-size: var(--type-support, 16px); line-height: 1.35; color: #082946; }
 .card { display: grid; gap: 16px; min-width: 0; color: #082946; }
-.facts { margin: 0; padding: 0 12px; border: 1px solid #dbe7ef; border-radius: 10px; background: #f6f9fc; font-family: var(--font-brand); }
-.facts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 12px; padding: 12px 0; }
-.facts > div + div { border-top: 1px solid #dbe7ef; }
-.facts dt { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: #52677e; font-size: 14px; line-height: 1.4; }
-.facts dt svg { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 2px; stroke-width: 1.8; }
-.facts dd { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.4; }
 .note { margin: 0; font-size: 16px; line-height: 1.4; }
-/* Short phones: the facts, the note and both actions fit the card without scrolling. */
 @media (orientation: portrait) and (max-height: 700px) {
   .card { gap: 8px; }
-  .facts > div { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 6px 0; }
-  .facts dt { font-size: 13px; white-space: nowrap; }
-  .facts dd { font-size: 15px; line-height: 1.3; }
   .note { font-size: 14px; line-height: 1.35; }
 }
 /* Owner 20.11 («плывёт»): switching pins must not move the card or resize the quay above it.
-   Title, «Откуда управляет» and the note each hold two lines, the longest any way needs. */
+   Title and note each hold two lines, the longest any way needs. */
 :global([data-choice-inspection]):has(.card) h3 { min-height: 2lh; }
-.facts > div:first-child dd, .note { min-height: 2lh; }

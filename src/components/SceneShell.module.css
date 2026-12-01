@@ -70,11 +70,6 @@
 @media (min-width: 1500px) and (min-height: 950px) { .app[data-scene="crane"] .frame { --rail-zoom: 1.3; } }
 @media (min-width: 1800px) and (min-height: 1100px) { .app[data-scene="crane"] .frame { --rail-zoom: 1.5; } }
 @media (min-width: 2300px) and (min-height: 1300px) { .app[data-scene="crane"] .frame { --rail-zoom: 1.7; } }
-/* Even scaled, the quay brief is shorter than the rail: keep the actions with the text, centred, not across a hole. */
-@media (min-width: 901px) and (min-height: 501px) {
-  .app[data-scene="crane"] .frame :is([data-testid="scene-question"], [data-choice-inspection]) { justify-content: center; }
-  .app[data-scene="crane"] .frame :is([data-choice-navigation], [data-choice-inspection] > div:last-child) { margin-top: calc(12px * var(--rail-zoom)); }
-}
 
 /* On phones, the art owns a real row: cards cannot cover the tap targets. */
 @media (max-width: 900px) and (orientation: portrait) {
@@ -89,6 +84,11 @@
   }
   .app[data-scene="crane"] .frame:not([data-layout="result"]) :is([data-testid="scene-question"], [aria-label="Условие задания"], [data-choice-inspection]) { align-self: stretch; max-height: none; }
   .app[data-scene="crane"] .frame:not([data-layout="result"]) :is([data-choice-navigation], [data-choice-inspection] > div:last-child) { margin-top: auto; }
+  .app[data-scene="crane"] .frame [data-testid="scene-question"]:has([data-choice-navigation]) { gap: 7px; }
+  .app[data-scene="crane"] .frame [data-testid="scene-question"]:has([data-choice-navigation]) [data-compact-goals] { gap: 7px; padding-block: 9px; }
+  .app[data-scene="crane"] .frame [data-testid="scene-question"] [data-choice-navigation] {
+    position: sticky; bottom: 0; background: #fff;
+  }
   .frame [data-scene-header] { position: relative; inset: auto; grid-row: 1; padding: env(safe-area-inset-top, 0px) 10px 0; gap: 8px; }
   .frame [data-scene-header] > div:first-child { flex: 1; max-width: 310px; }
   .frame [data-scene-world] { position: relative; inset: auto; grid-row: 2; width: 100%; height: 100%; }

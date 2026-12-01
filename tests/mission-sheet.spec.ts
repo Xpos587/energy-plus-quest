@@ -98,7 +98,7 @@ for (const width of [734, 749, 900, 1024, 1100, 390, 320]) {
       await expect(reading).not.toHaveText(initial);
       expect(await expectCarrierResultGeometry(page)).toEqual(before);
     }
-    await finishResult(page, "Дальше: погрузка");
+    await finishResult(page, "Перейти к погрузке");
   });
 }
 

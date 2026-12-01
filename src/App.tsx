@@ -16,7 +16,6 @@ import flow from "./components/SceneInteraction.module.css";
 import { outcomeArtwork } from "./game/artwork";
 import { carrierFacts } from "./game/carrierFacts";
 import {
-  carrierBriefing,
   findCarrier,
   findParcel,
   findRecipient,
@@ -207,7 +206,8 @@ function CarrierScreen({
   const [mapReading, setMapReading] = useState(false);
   // The client's wording: the criteria live in the question itself, plain
   // text, no goal chips (the map shows reliability: smoke and shake).
-  const taskQuestion = "Выберите лучшую фуру, чтобы доставить быстрее и проще";
+  // Egor 25.11: one line on the card, no separate «Задание».
+  const taskQuestion = "Наш подарок — в начале пути. Давайте найдем подходящего перевозчика, который доставит его в далекие Лабытнанги. Для этого выберите одну из фур на карте.";
   const panel = useRef<HTMLElement>(null);
   const choiceTrigger = useRef<HTMLElement | null>(null);
   useEffect(() => {
@@ -280,13 +280,8 @@ function CarrierScreen({
         question={taskQuestion}
         navigation="fixed"
         onReadingChange={setMapReading}
-        paragraphs={[
-          interpolateOutcome(
-            carrierBriefing,
-            undefined,
-            findParcel(state.parcel)?.accusativeTitle,
-          ),
-        ]}
+        // Egor 25.11: «Убрать пункт задание» — the question carries the whole task.
+        paragraphs={[]}
         onBack={onBack}
         inspecting={!!pendingId}
         onOpen={() => setPendingId(undefined)}
@@ -435,7 +430,7 @@ function Outcome({
                 onBack,
                 onNext,
                 backLabel: "Изменить выбор",
-                nextLabel: "Дальше: погрузка",
+                nextLabel: "Перейти к погрузке",
               }}
             />
           </div>

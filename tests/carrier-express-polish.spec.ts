@@ -68,10 +68,10 @@ for (const [width, height] of [
         await next.click();
       }
       await expect(
-        page.getByRole("button", { name: "Дальше: погрузка", exact: true }),
+        page.getByRole("button", { name: "Перейти к погрузке", exact: true }),
       ).toBeInViewport({ ratio: 1 });
       await page
-        .getByRole("button", { name: "Дальше: погрузка", exact: true })
+        .getByRole("button", { name: "Перейти к погрузке", exact: true })
         .click();
       await expect(page.locator('[data-scene="compact"]')).toBeVisible();
       const state = await page.evaluate(

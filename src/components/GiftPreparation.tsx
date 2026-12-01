@@ -14,7 +14,9 @@ type Props = {
 const recipientDative = { alva: "Майме", khor: "Хабту", arseniy: "Арсению" };
 /* Cards answer their question: «Кому отправим?» → «Майме», «Что отправим?» → «Лодку». */
 const cardName: Record<string, string> = {
-  ...recipientDative,
+  alva: "Ненецкой девочке Майме",
+  khor: "Оленю Хабту",
+  arseniy: "Вахтовику Арсению",
   ...Object.fromEntries(
     parcels.map((p) => [p.id, p.accusativeTitle[0].toUpperCase() + p.accusativeTitle.slice(1)]),
   ),
@@ -37,7 +39,7 @@ export function GiftPreparation({ state, onAction, onBackToIntro }: Props) {
         : parcels;
   const title =
     state.step === "profile"
-      ? "Выберите свою роль"
+      ? "Кто ты?"
       : state.step === "recipient"
         ? "Кому отправим подарок?"
         : `Что отправим ${state.recipient ? recipientDative[state.recipient] : "в подарок"}?`;

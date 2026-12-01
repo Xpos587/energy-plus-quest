@@ -19,7 +19,7 @@ import { LastmileZones } from "./lastmile/LastmileZones";
 import { warehouseCamera } from "./inventory/warehouseCamera";
 
 const shortMarkerLabels: Record<string, string> = {
-  entrance: "У приёмки", alphabet: "По алфавиту", keeper: "Кладовщик", wms: "Автоподбор",
+  entrance: "В зоне приёмки", alphabet: "По алфавиту", keeper: "Кладовщик", wms: "Автоподбор",
 };
 
 const markerInset = 24;

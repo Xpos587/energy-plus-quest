@@ -12,10 +12,11 @@ export const remainingScenes = [
   lastmileScene,
 ];
 export function briefingParagraphs(scene: SceneId, intro: string[]) {
-  // Scene 2 (R19, phone): the cargo line already says where the truck goes, so
-  // the choice screen keeps only the question, the goals and the picture.
-  // Scene 4 (call 17.11): the story sits on the choice screen itself (CraneDecisionContext).
-  if (scene === "compact" || scene === "crane") return [];
+  if (scene === "compact") return intro.slice(0, -1);
+  // The crane story is rendered by CraneDecisionContext.
+  if (scene === "crane") return [];
+  // Egor 25.11: the warehouse intro shares the choice screen; its last sentence is the question itself.
+  if (scene === "inventory") return intro.map((text) => text.replace(/\s*Давайте решим, где его разместить\.$/, ""));
   return scene === "lastmile" ? intro.slice(0, -1) : intro;
 }
 

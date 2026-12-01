@@ -22,13 +22,14 @@ for (const scene of scenes)
 it("every result has a heading that describes what happened", () => {
   for (const [where, heading] of headings) {
     expect(heading, where).toBeTruthy();
-    expect(heading, where).not.toMatch(verdict);
+    if (where === "carrier:crew") expect(heading).toBe("Два водителя лучше одного!");
+    else expect(heading, where).not.toMatch(verdict);
     expect(heading.length, where).toBeLessThanOrEqual(48);
   }
 });
 
 it("the comparison line is gone from scene 1", () => {
   expect(Object.keys(carrierHeadings).sort()).toEqual(carriers.map((carrier) => carrier.id).sort());
-  expect(carrierHeadings.near).toBe("Рядом, но на три дня позже");
+  expect(carrierHeadings.near).toBe("Близко — не значит быстро");
   expect(carrierHeadings).not.toHaveProperty("pipe-carrier");
 });

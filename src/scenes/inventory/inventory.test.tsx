@@ -5,7 +5,7 @@ import { scenarioParagraph } from "../../game/scenarioDocument";
 import { sceneChoiceImage } from "../artwork";
 import type { SceneContext } from "../types";
 import { warehouseCallouts } from "./callouts";
-import { inventoryScene } from "./index";
+import { inventoryRewrites, inventoryScene } from "./index";
 
 const branches = [
   ["entrance", "4FCD4F75", ["126E10DA"], "24A59A28", [-2, -1, 0]],
@@ -32,6 +32,7 @@ describe("inventoryScene", () => {
         .replaceAll("(подарок)", names.accusative)
         .replaceAll("(подарке)", names.prepositional)
         .replaceAll("(подарка)", names.genitive)
+        .replaceAll("(буква)", { camera: "Ф", socks: "Н", boat: "Л" }[parcel])
         .replace(
           "в середине/в конце (в зависимости от первой буквы слова названия подарка – Н, Л, Ф)",
           parcel === "camera" ? "в конце" : "в середине",
@@ -42,8 +43,8 @@ describe("inventoryScene", () => {
       it(`${parcel}: ${id} exact copy, provenance, score and art`, () => {
         const option = inventoryScene.options(context).find((o) => o.id === id);
         if (!option) throw new Error(`Missing warehouse option: ${id}`);
-        expect(option.label).toBe(resolve(scenarioParagraph(label)));
-        expect(option.result).toEqual(results.map((p) => resolve(scenarioParagraph(p))));
+        expect(option.label).toBe(resolve(inventoryRewrites[label] ?? scenarioParagraph(label)));
+        expect(option.result.join(" ")).toBe(results.map((p) => resolve(inventoryRewrites[p] ?? scenarioParagraph(p))).join(" "));
         expect(option.sourceIds).toEqual([label, ...results, scoreId]);
         expect(option.score).toEqual({
           energy: scores[0],

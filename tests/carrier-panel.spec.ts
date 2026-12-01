@@ -13,8 +13,16 @@ for (const viewport of [
     await openCarrier(page, "professional", "alva", "boat");
 
     const task = page.getByRole("region", { name: "Задание сцены" });
-    await expect(task).toContainText("Выберите лучшую фуру, чтобы доставить быстрее и проще");
-    await expect(task.locator("[data-scene-choice]")).toHaveCount(5);
+    await expect(task).toContainText("Наш подарок — в начале пути. Давайте найдем подходящего перевозчика, который доставит его в далекие Лабытнанги. Для этого выберите одну из фур на карте.");
+    await expect(task.getByRole("button", { name: "Задание", exact: true })).toHaveCount(0);
+    await expect(task.locator("[data-scene-choice]")).toHaveCount(0);
+    const navigation = task.locator("[data-choice-navigation]");
+    const back = navigation.getByRole("button", { name: /К выбору подарка/ });
+    await expect(back).toBeVisible();
+    const rowBox = (await navigation.boundingBox())!;
+    const backBox = (await back.boundingBox())!;
+    expect(Math.abs(rowBox.width - backBox.width)).toBeLessThan(2);
+    await expect(page.locator("[data-carrier-choice], [data-map-autopick]")).toHaveCount(4);
     await expect(page.locator("[data-map-viewport]")).toBeVisible();
     await expect(task).not.toContainText("Красная фура — старая");
 
@@ -28,14 +36,14 @@ for (const viewport of [
     ).toBeVisible();
     await expect(page.locator("[data-score-key]")).toHaveCount(3);
     await expect(page.locator('[data-score-key="energy"] strong')).toHaveText(
-      "+1",
+      "+6",
     );
     await expect(
       page.locator('[data-score-key="efficiency"] strong'),
-    ).toHaveText("-2");
+    ).toHaveText("+3");
     await expect(page.locator('[data-outcome-art="near"]')).toBeVisible();
-    await page.getByRole("button", { name: "Назад к машинам" }).click();
-    await expect(task.locator("[data-scene-choice]")).toHaveCount(5);
+    await page.getByRole("button", { name: "Изменить выбор", exact: true }).click();
+    await expect(page.locator("[data-carrier-choice], [data-map-autopick]")).toHaveCount(4);
   });
 }
 
@@ -49,5 +57,5 @@ test("automatic carrier route explains itself before confirmation", async ({
   await expect(inspection).toContainText(/подбира|перевоз/i);
   await page.locator("[data-choice-cancel]").click();
   await expect(inspection).toHaveCount(0);
-  await expect(page.locator('[data-scene-choice="express"]')).toBeFocused();
+  await expect(page.locator('[data-map-autopick]')).toBeFocused();
 });

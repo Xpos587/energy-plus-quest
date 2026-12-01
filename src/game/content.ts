@@ -15,7 +15,7 @@ export const profiles: ChoiceItem<ProfileId>[] = [
   },
   {
     id: "professional",
-    title: "Профессионал",
+    title: "Профессиональный логист",
   },
 ];
 

@@ -21,7 +21,6 @@ import { sceneChoiceImage } from "./artwork";
 import { recipientNames } from "./names";
 import { progressSteps } from "../components/stageProgress";
 import { choiceLabel } from "./choiceLabel";
-import { CompactCard } from "./compact/CompactCard";
 import { craneCaptions, craneFacts } from "./crane/artwork";
 import { CraneDecisionContext, CraneFacts } from "./crane/CraneDecisionContext";
 import { inventoryAlphabet } from "./inventory/alphabet";
@@ -47,7 +46,7 @@ const sceneBriefs: Partial<Record<SceneId, SceneBrief>> = {
   compact: {
     eyebrow: "Наряд на погрузку",
     route: () => "Фура до склада в Лабытнанги",
-    goals: ["Погрузить быстро", "Довезти целым", "Не занять лишнее"],
+    goals: ["Погрузить быстро", "Довезти целым", "Не занять лишнее пространство"],
     // Titles name the highlighted place; previews reuse its artwork description.
     places: () => ({
       "place-1": ["Место 1", ""],
@@ -60,18 +59,18 @@ const sceneBriefs: Partial<Record<SceneId, SceneBrief>> = {
   inventory: {
     eyebrow: "Карточка хранения",
     route: () => "Склад в Лабытнанги, пару дней до баржи",
-    goals: ["Без лишнего крюка", "Не потерять подарок", "Ближе к отгрузке"],
+    goals: ["Без лишних шагов", "Не потерять подарок", "Разместиться ближе к отгрузке"],
     places: ({ parcel }) => ({
-      entrance: ["У приёмки", "Свободные ячейки у входа"],
-      alphabet: [`Стеллаж «${inventoryAlphabet[parcel].letter}»`, "По первой букве названия"],
-      keeper: ["Кладовщик", "Спросить опытного коллегу"],
-      wms: ["Автоподбор места", "Система Inventory сама подберёт ячейку"],
+      entrance: ["Рядом с зоной приемки", "Свободные ячейки у входа"],
+      alphabet: ["В алфавитном порядке", `Стеллаж «${inventoryAlphabet[parcel].letter}»`],
+      keeper: ["Спросить кладовщика", "Спросить опытного коллегу"],
+      wms: ["Подобрать автоматически", "Система Inventory сама подберет ячейку"],
     }),
   },
   crane: {
     eyebrow: "Погрузка на баржу",
     route: () => "С причала на баржу — по Оби на Север",
-    goals: ["Беречь силы", "Позаботиться о людях", "Успеть к барже"],
+    goals: ["Берегите силы", "Позаботиться о людях", "Успейте к барже"],
     places: () => Object.fromEntries(
       Object.entries(craneFacts).map(([id, fact]) => [id, [optionTitles[id], fact.note]]),
     ),
@@ -96,10 +95,11 @@ const tapHintIdle: Partial<Record<SceneId, string>> = {
   lastmile: "Нажмите на транспорт",
 };
 const tapHintText = (id: SceneId, focused?: string) =>
-  focused ? `${focused} · нажмите, чтобы узнать подробнее` : tapHintIdle[id];
+  focused ? `${focused} · ${id === "compact" ? "нажмите, чтобы выбрать" : "нажмите, чтобы узнать подробнее"}` : tapHintIdle[id];
 export function SceneGoals({ goals }: { goals: SceneBrief["goals"] }) {
   return (
-    <ul className={flow.compactGoals} aria-label="Что важно" data-compact-goals>
+    <ul className={flow.compactGoals} aria-label="Важно на этапе" data-compact-goals>
+      <li data-goals-lead aria-hidden="true">Важно на этапе</li>
       {scorePoints.map(({ key, icon: Icon, score }, index) => (
         <li key={key} data-goal-key={key} data-metric={key}><Icon aria-hidden="true" size={16} strokeWidth={2.2} /><span>{goals[index]}</span><small>{score}</small></li>
       ))}
@@ -111,7 +111,7 @@ const optionTitles: Record<string, string> = {
   "place-2": "Место 2",
   "place-3": "Место 3",
   "place-4": "Место 4",
-  entrance: "У приёмки",
+  entrance: "В зоне приёмки",
   keeper: "Кладовщик",
   alphabet: "По алфавиту",
   wms: "Автоподбор места",
@@ -253,11 +253,12 @@ function ScenesSession({
   const selected = options.find(({ id }) => id === state.answers[scene.id]);
   const [resultBeat, setResultBeat] = useState(0);
   const [focusedChoice, setFocusedChoice] = useState<string>();
-  // Truck, barge and last mile: the places on the art are the only choice; a place opens a card, the card confirms.
+  // On the truck a tap commits directly; other artwork choices open an inspection card.
   const [pendingId, setPendingId] = useState<string>();
   // Barge: after the card confirms, the quay plays the way out before the result.
   const [playingCrane, setPlayingCrane] = useState<string>();
-  const inspectsOnArt = ["crane", "compact", "lastmile", "inventory"].includes(scene.id) && state.phase === "choice";
+  const onArtwork = state.phase === "choice";
+  const inspectsOnArt = onArtwork && scene.id !== "compact";
   const pending = inspectsOnArt ? options.find(({ id }) => id === pendingId) : undefined;
   const score = totalScores(state, remainingScenes, context, initialScores);
   const { Art } = scene;
@@ -378,8 +379,9 @@ function ScenesSession({
               title={title}
               paragraphs={briefingParagraphs(scene.id, intro)}
               // Scene 2 (Teo 05.11): condition and choice on one screen, no separate intro step.
-              initiallyOpen={scene.id !== "compact" && !session.briefed?.includes(scene.id)}
-              showLeadOnChoice={scene.id === "compact"}
+              // Egor 25.11: the warehouse intro joins its choice screen too.
+              initiallyOpen={scene.id !== "compact" && scene.id !== "inventory" && !session.briefed?.includes(scene.id)}
+              showLeadOnChoice={scene.id === "compact" || scene.id === "inventory"}
               onConditionComplete={() => setSession(current => ({
                 ...current,
                 briefed: [...new Set([...(current.briefed ?? []), scene.id])],
@@ -391,6 +393,7 @@ function ScenesSession({
                   <>
                     {scene.id === "crane" ? <CraneDecisionContext paragraphs={intro} /> : <LastmileDecisionContext />}
                     {/* Last scene, tired players (05.11): the task is plain text, no goal icons. */}
+                    {/* Egor 25.11: say why the three icons are here. */}
                     {scene.id === "crane" && <SceneGoals goals={brief!.goals} />}
                   </>
                 ) : brief ? (
@@ -402,7 +405,7 @@ function ScenesSession({
               inspecting={!!pending}
               onOpen={() => setPendingId(undefined)}
               // Owner 20.11: one choice UI — the pins on the quay; no option buttons under the picture.
-              action={inspectsOnArt ? undefined : (
+              action={onArtwork ? undefined : (
                 <SceneChoices
                   variant="scene"
                   options={options.map((option) => ({
@@ -446,7 +449,7 @@ function ScenesSession({
                 {...syncFocus}
               />
             )}
-            {inspectsOnArt && !resultVisible && !playing && (
+            {onArtwork && !playing && (
               <CarrierTapHint
                 selectedId={pending?.id}
                 text={tapHintText(scene.id, focusedChoice && (scene.id === "crane" ? craneCaptions[focusedChoice as keyof typeof craneCaptions] : places?.[focusedChoice]?.[0]))}
@@ -458,12 +461,9 @@ function ScenesSession({
               selectionKey={pending.id}
               reminder={<DeliveryReminder state={context} route={brief?.route(context)} />}
               returnFocus={document.querySelector<HTMLElement>(`[data-hotspot="${pending.id}"]`)}
-              title={scene.id === "compact" || scene.id === "inventory" ? places![pending.id][0] : optionTitles[pending.id]}
-              cancelLabel={scene.id === "compact" ? "К кузову" : scene.id === "inventory" ? "К складу" : scene.id === "lastmile" ? "К транспорту" : "К причалу"}
-              continuous={scene.id === "compact"}
-              paragraphs={scene.id === "compact"
-                ? pending.id !== "auto" && pending.accessibleDescription ? [pending.accessibleDescription] : undefined
-                : scene.id === "inventory" || scene.id === "lastmile" ? [choiceLabel(pending.label)] : undefined}
+              title={scene.id === "inventory" ? places![pending.id][0] : optionTitles[pending.id]}
+              cancelLabel={scene.id === "inventory" ? "К складу" : scene.id === "lastmile" ? "К транспорту" : "К причалу"}
+              paragraphs={scene.id === "inventory" || scene.id === "lastmile" ? [choiceLabel(pending.label)] : undefined}
               // The quay plays for seconds: keep the chosen option on screen, locked, instead of snapping back to the question.
               confirming={!!playing}
               onCancel={() => { if (!playing) setPendingId(undefined); }}
@@ -472,10 +472,7 @@ function ScenesSession({
                 else { setPendingId(undefined); choose(pending.id); }
               }}
             >
-              {scene.id === "compact"
-                ? pending.id === "auto" ? <CompactCard /> : undefined
-                : scene.id !== "crane" ? undefined
-                : <CraneFacts id={pending.id as keyof typeof craneFacts} />}
+              {scene.id === "crane" && <CraneFacts id={pending.id as keyof typeof craneFacts} />}
             </ChoiceInspection>
           )}
           {resultVisible ? (
@@ -522,6 +519,8 @@ function ScenesSession({
                       ? "Завершено"
                       : scene.number === 5
                         ? "К вручению подарка"
+                        : scene.id === "compact" ? "Поехали в Лабытнанги!"
+                        : scene.id === "inventory" ? "Погрузка на баржу"
                         : `Дальше: ${progressSteps[scene.number].label.toLocaleLowerCase("ru-RU")}`,
                   }}
                 />

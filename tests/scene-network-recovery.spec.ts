@@ -127,7 +127,7 @@ for (const [index, scene] of stages.entries()) {
     for (let n = 0; n < 40 && (await more.isVisible()); n++) await more.click();
     await page
       .getByRole("button", {
-        name: ["Дальше: погрузка", "Дальше: склад", "Дальше: баржа", "Дальше: последняя миля"][index],
+        name: ["Перейти к погрузке", "Поехали в Лабытнанги!", "Погрузка на баржу", "Дальше: последняя миля"][index],
         exact: true,
       })
       .click();
@@ -215,7 +215,7 @@ for (const [index, scene] of stages.entries()) {
         await more.click();
       await page
         .getByRole("button", {
-          name: ["Дальше: погрузка", "Дальше: склад", "Дальше: баржа", "Дальше: последняя миля"][index],
+          name: ["Перейти к погрузке", "Поехали в Лабытнанги!", "Погрузка на баржу", "Дальше: последняя миля"][index],
           exact: true,
         })
         .click();

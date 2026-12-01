@@ -22,16 +22,6 @@ it("shows scene 2 condition with its choice, separates later conditions and reme
     await act(async () => b.click());
   };
   const condition = () => host.querySelector('[aria-label="Условие задания"]');
-  async function read() {
-    const seen: string[] = [];
-    for (let i = 0; i < 40 && condition(); i++) {
-      seen.push(
-        host.querySelector('[data-testid="scene-intro"]')?.textContent ?? "",
-      );
-      await click(find("Далее") ?? find("К выбору"));
-    }
-    return seen.join(" ").replace(/\s+/g, " ").trim();
-  }
   try {
     await act(async () =>
       root.render(
@@ -47,32 +37,20 @@ it("shows scene 2 condition with its choice, separates later conditions and reme
       host.querySelector('[data-testid="scene-question"]')?.textContent,
     ).toContain(remainingScenes[0].intro(context).at(-1)!);
     await click(host.querySelector('[data-hotspot="place-1"]'));
-    await click(host.querySelector("[data-choice-confirm]"));
     expect(host.querySelector("[data-result]")).not.toBeNull();
     await click(find("Изменить выбор"));
     expect(condition()).toBeNull();
     await click(host.querySelector('[data-hotspot="place-1"]'));
-    await click(host.querySelector("[data-choice-confirm]"));
     for (let i = 0; i < 40 && find("Читать дальше"); i++)
       await click(find("Читать дальше"));
-    await click(find("Дальше: склад"));
+    await click(find("Поехали в Лабытнанги!"));
     expect(host.querySelector("[data-scene]")?.getAttribute("data-scene")).toBe(
       "inventory",
     );
-    expect(condition()).not.toBeNull();
-    const warehouse = await read();
-    expect(warehouse).toBe(
-      remainingScenes[1].intro(context).join(" ").replace(/\s+/g, " ").trim(),
-    );
-    await click(find("К этапу «Загрузка»"));
-    expect(host.querySelector("[data-result]")).not.toBeNull();
-    await click(find("Дальше: склад"));
+    // Egor 25.11: the warehouse intro shares its choice screen too.
     expect(condition()).toBeNull();
-    expect(find("Задание")).toBeDefined();
-    await click(find("Задание"));
-    expect(condition()).not.toBeNull();
-    await read();
-    expect(document.activeElement?.textContent).toBe("Задание");
+    expect(find("Задание")).toBeUndefined();
+    expect(host.textContent).toContain(remainingScenes[1].intro(context)[0].replace(/\s*Давайте решим, где его разместить\.$/, ""));
   } finally {
     await act(async () => root.unmount());
     host.remove();
@@ -117,7 +95,7 @@ it("opens the new separate condition even when an older immediate-choice save st
         </GameProvider>,
       ),
     );
-    expect(host.querySelector('[aria-label="Условие задания"]')).not.toBeNull();
+    expect(host.querySelector('[aria-label="Условие задания"]')).toBeNull(); // shown on the choice screen since Egor 25.11
   } finally {
     await act(async () => root.unmount());
     host.remove();

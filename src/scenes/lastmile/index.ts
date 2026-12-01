@@ -3,21 +3,22 @@ import { parcelNames, recipientNames } from "../names";
 import type { SceneContext, SceneDefinition, SceneOption } from "../types";
 import { LastmileArt } from "./LastmileArt";
 
-export const pipeCarrierResult = "Мощный вездеход провёз и подарок, и трубы с баржи — но только до берега реки. Для посылки пришлось вызывать вездеход-амфибию, а трубы везти обратно на причал. А это потерянное время и деньги.";
+export const pipeCarrierResult = "Вездеход без труда довез подарок и трубы с баржи до берега реки, но перебраться на другую сторону не смог. Для подарка пришлось вызывать вездеход-амфибию, а трубы вернуть на причал. В итоге — лишние расходы и потерянное время.";
 
 export function lastmileOptions({ recipient }: SceneContext): SceneOption[] {
  const remote = recipient !== "arseniy";
  return [
-  { id: "helicopter", label: source("2D9B5DEE"),
-    result: [source("11ADFA69-text"), ...(remote ? [source("056B051D").replace("чума/ мест, где обитает Хабт", recipient === "alva" ? "чума" : "мест, где обитает Хабт")] : [])],
+  { id: "helicopter", label: "Подняться в воздух и быстро пролететь над болотами и реками.",
+    result: ["Вертолет быстро преодолел все естественные преграды. Доставка обошлась недешево — зато вместе с вашим грузом удалось доставить часть труб на месторождение.", ...(remote ? [source("056B051D").replace("чума/ мест, где обитает Хабт", recipient === "alva" ? "чума" : "мест, где обитает Хабт")] : [])],
     score: {energy:-4, empathy:remote ? -2 : 0, efficiency:4},
     sourceIds:["2D9B5DEE", "11ADFA69-text", ...(remote ? ["056B051D"] : []), "22D5F7AA"] },
-  { id:"rover", label:source("42123CE2"), result:[source("06D090A1-text")],
+  { id:"rover", label:"Выбрать машину, для которой болота и бездорожье — привычная среда.", result:["Вездеход уверенно преодолел болотные топи благодаря шинам со сверхнизким давлением.", "Даже река не стала препятствием — машина просто перешла в режим плавания и двинулась дальше, разбивая тонкий лед."],
     score:{energy:4,empathy:3,efficiency:5}, sourceIds:["42123CE2","06D090A1-text","333D692C"] },
-  { id:"robot", label:source("3B981493"), result:[source("5629AB4A"),source("2289FF3B")],
+  // Notion «Копирайтинг», редакция 01.12.
+  { id:"robot", label:"Этот компактный ровер отлично доставляет багаж пассажиров в аэропортах — поможет и здесь. Дадим водителям отдохнуть!", result:["С небольшими препятствиями тележка справилась без проблем, но сложный рельеф оказался ей не по силам. В итоге она увязла в грунте, и пришлось вызывать спецтехнику."],
     score:{energy:-4,empathy:3,efficiency:-5}, sourceIds:["3B981493","5629AB4A","2289FF3B","67543BB5"] },
-  // Teo, call 05.11: say at once "to the river bank — yes, across the river — no". Replaces 4E705130 + 7F6FF7ED.
-  { id:"pipe-carrier", label:source("4172314D"), result:[pipeCarrierResult],
+
+  { id:"pipe-carrier", label:"Выглядит надежно! Пусть захватит наш груз вместе с трубами.", result:[pipeCarrierResult],
     score:{energy:-5,empathy:0,efficiency:-3}, sourceIds:["4172314D","3052219F"] },
  ];
 }
