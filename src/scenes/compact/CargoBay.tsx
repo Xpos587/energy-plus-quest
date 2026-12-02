@@ -1,5 +1,4 @@
 import { type RefObject, useId } from "react";
-import { preparationCardArtwork } from "../../game/artwork";
 import { ArtworkLoading } from "../../components/ArtworkLoading";
 import { useArtworkLoading } from "../../components/useArtworkLoading";
 import { detailImageAsset, imageAsset } from "../../game/imageAssets";
@@ -46,12 +45,13 @@ function TerminalStand({ x, y }: { x: number; y: number }) {
   );
 }
 
-// Silhouettes use the actual parcel art. The boat keeps the same width as in
-// the loaded truck; the other two are sized against the small restraint slots.
-const waitingGift = {
+// The boat keeps the same width as in the loaded truck (cut from its art).
+// Camera and socks are side-view sprites drawn for the floor, with their own
+// contact shadow, so they rest on the ground instead of floating.
+const waitingGift: Record<ParcelId, { source: string; size: [number, number]; crop?: string; path?: string }> = {
   boat: { source: imageAsset('compact-art/boat-zone1-axle-v53.png'), crop: '82 434 500 130', size: [380, 99], path: 'M12 67Q12 30 55 21L125 7 162 12 353 28 406 31 423 12 466 8 482 19 485 35 497 49 498 79 473 101 426 114 124 117 67 114 39 100 19 84Z' },
-  camera: { source: preparationCardArtwork.camera, crop: '500 240 680 430', size: [77, 49], path: 'M48 297L94 219 147 165 234 154 262 126 316 120 350 86 441 89 485 103 571 151 589 168 609 173 651 250 664 313 654 348 606 370 584 366 550 410 495 423 385 407 331 376 242 380 174 394 145 381 138 354 75 361 48 342Z M144 205L104 241 74 300 69 319 85 337 145 333Z M583 197L604 306 600 332 621 341 635 319 631 285 600 227Z' },
-  socks: { source: preparationCardArtwork.socks, crop: '480 80 740 680', size: [71, 65], path: 'M237 78L382 115 358 195 326 297 327 367 347 431 388 526 402 590 385 634 354 660 306 669 266 657 228 620 193 558 168 506 131 449 92 430 77 395 78 362 96 337 153 300 185 223 209 146Z M441 69L583 94 586 115 578 167 567 227 559 301 581 357 615 411 653 468 671 531 652 579 617 613 574 625 528 610 483 564 444 505 408 445 370 415 344 373 344 330 370 280 394 220 410 136Z' },
+  camera: { source: imageAsset('compact-art/waiting-camera-v1.png'), size: [88, 45] },
+  socks: { source: imageAsset('compact-art/waiting-socks-v1.png'), size: [80, 42] },
 };
 
 export function CargoBay({
@@ -91,7 +91,7 @@ export function CargoBay({
   const glow = useId();
   const giftMask = useId();
   const gift = parcel ? waitingGift[parcel] : undefined;
-  const [cropX, cropY, cropWidth, cropHeight] = gift?.crop.split(" ").map(Number) ?? [];
+  const [cropX, cropY, cropWidth, cropHeight] = gift?.crop?.split(" ").map(Number) ?? [];
   const cabMask = useId();
   // The carrier choice is identified by color on the city map. Keep that
   // identity on the same truck here without recoloring cargo or surroundings.
@@ -190,16 +190,18 @@ export function CargoBay({
         filter={`url(#${cabHue})`}
         aria-hidden="true"
       />}
-      {gift && terminal && artwork.status === "ready" && (<>
-        <ellipse data-gift-shadow aria-hidden="true" pointerEvents="none"
-          cx={400 - gift.size[0] / 2} cy={terminal.y + offsetY + 122}
-          rx={gift.size[0] * .46} ry={Math.min(10, gift.size[0] * .08)}
-          fill="#243f55" opacity=".26" style={{ filter: "blur(4px)" }} />
+      {gift && terminal && artwork.status === "ready" && <ellipse data-gift-shadow aria-hidden="true" pointerEvents="none"
+        cx={400 - gift.size[0] / 2} cy={terminal.y + offsetY + (gift.path ? 122 : 125)}
+        rx={gift.size[0] * .46} ry={Math.min(10, gift.size[0] * .08)}
+        fill="#243f55" opacity={gift.path ? .26 : .32} style={{ filter: "blur(4px)" }} />}
+      {gift && terminal && artwork.status === "ready" && (gift.path ? <>
         <svg data-waiting-gift={parcel} x={400 - gift.size[0]} y={terminal.y + offsetY + 126 - gift.size[1]} width={gift.size[0]} height={gift.size[1]} viewBox={`0 0 ${cropWidth} ${cropHeight}`} pointerEvents="none">
           <clipPath id={giftMask}><path d={gift.path} clipRule="evenodd" /></clipPath>
-          <image href={gift.source} x={-cropX} y={-cropY} width={parcel === "boat" ? 1369 : 1774} height={parcel === "boat" ? 1149 : 887} clipPath={`url(#${giftMask})`} />
+          <image href={gift.source} x={-cropX} y={-cropY} width={1369} height={1149} clipPath={`url(#${giftMask})`} />
         </svg>
-      </>)}
+      </> : <image data-waiting-gift={parcel} href={gift.source} pointerEvents="none"
+        x={400 - gift.size[0]} y={terminal.y + offsetY + 129 - gift.size[1]}
+        width={gift.size[0]} height={gift.size[1]} />)}
       {artwork.status !== "ready" && (
         <foreignObject x="350" y="365" width="340" height="130">
           <ArtworkLoading

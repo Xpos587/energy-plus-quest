@@ -6885,6 +6885,24 @@
           "sha256": "87545d80e2f1c315485a39faefb646ffe61b207a517693723b61d97e77028d40"
         }
       ]
+    },
+    {
+      "name": "gift-floor-62d51160e9ec.tar.gz",
+      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-12-01-current/gift-floor-62d51160e9ec.tar.gz",
+      "bytes": 137385,
+      "sha256": "62d51160e9ecbc13092e8308147ee25475830982eb91c3e69e6636ce5f0cb656",
+      "files": [
+        {
+          "path": "public/compact-art/waiting-camera-v1.png",
+          "bytes": 65976,
+          "sha256": "45240326ac28dc801ec62cdc92089fdd7afa32f3eac87bd018fcc6ae8836cd6a"
+        },
+        {
+          "path": "public/compact-art/waiting-socks-v1.png",
+          "bytes": 71086,
+          "sha256": "14a3361c999dc0fa1078c4e94e92bf2c6420d6a3fb07851a28be00cf0a00f60a"
+        }
+      ]
     }
   ]
 }
