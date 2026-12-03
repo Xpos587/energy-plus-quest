@@ -6903,6 +6903,19 @@
           "sha256": "14a3361c999dc0fa1078c4e94e92bf2c6420d6a3fb07851a28be00cf0a00f60a"
         }
       ]
+    },
+    {
+      "name": "lastmile-bow-152fd0769cae.tar.gz",
+      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-12-01-current/lastmile-bow-152fd0769cae.tar.gz",
+      "bytes": 449411,
+      "sha256": "152fd0769cae19af415bf544b103160c6aad4f633592878900efb93821ca54d3",
+      "files": [
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-19/robot-parcel-bow.webp",
+          "bytes": 449058,
+          "sha256": "f1412083fb2bf5cf0c1c11e3d6e83a9ddbf6c887f1f10c947c9892d345111759"
+        }
+      ]
     }
   ]
 }
