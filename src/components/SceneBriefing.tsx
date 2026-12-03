@@ -17,6 +17,13 @@ import { useAmbientMotion } from "./useAmbientMotion";
 import { progressSteps } from "./stageProgress";
 import { useTextPages } from "./useTextPages";
 import styles from "./SceneInteraction.module.css";
+
+const backLabels: Record<string, string> = {
+  carrier: "К выбору фуры",
+  loading: "К выбору места в кузове",
+  warehouse: "К выбору места на складе",
+  barge: "К погрузке на баржу",
+};
 import chrome from "./QuestChrome.module.css";
 
 export function SceneBriefing({
@@ -120,11 +127,11 @@ export function SceneBriefing({
     currentStep === 0
       ? "К выбору подарка"
       : (
-          // Narrow phones show "← Перевозчик"; the full name stays for screen readers.
+          // Teo 03.12: name the previous choice, not "К этапу «…»". Narrow phones show "← Назад";
+          // the full name stays for screen readers.
           <span>
-            <span className={styles.backPrefix}>К этапу «</span>
-            {progressSteps[currentStep - 1].label}
-            <span className={styles.backPrefix}>»</span>
+            <span className={styles.backPrefix}>{backLabels[progressSteps[currentStep - 1].id]}</span>
+            <span className={styles.backShort} aria-hidden="true">Назад</span>
           </span>
         );
   useLayoutEffect(() => {

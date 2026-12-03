@@ -420,7 +420,6 @@ function Outcome({
               titleTabIndex={-1}
               title={
                 <ChoiceVerdict
-                  picked={`Ваш выбор · ${carrier.id === "express" ? "Автоматический подбор" : carrierFacts[carrier.id].label}`}
                   heading={carrierHeadings[carrier.id]}
                 />
               }

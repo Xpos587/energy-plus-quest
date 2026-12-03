@@ -121,7 +121,7 @@ test("reload checkpoints and an upstream gift change never retain discarded deci
     await expect(page.locator(`[data-scene="${scene}"]`)).toBeVisible();
     await expect(page.locator("[data-result-reader]")).toHaveCount(0);
     await briefing(page);
-    await page.getByRole("button", { name: /^К этапу/ }).click();
+    await page.getByRole("button", { name: /^(К выбору (фуры|места)|К погрузке)/ }).click();
   }
   await expect(
     page.locator('[data-layout="result"][data-carrier="crew"]'),

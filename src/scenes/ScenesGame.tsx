@@ -99,7 +99,7 @@ const tapHintText = (id: SceneId, focused?: string) =>
 export function SceneGoals({ goals }: { goals: SceneBrief["goals"] }) {
   return (
     <ul className={flow.compactGoals} aria-label="Важно на этапе" data-compact-goals>
-      <li data-goals-lead aria-hidden="true">Важно на этапе</li>
+      <li data-goals-lead aria-hidden="true">Важно на этапе:</li>
       {scorePoints.map(({ key, icon: Icon, score }, index) => (
         <li key={key} data-goal-key={key} data-metric={key}><Icon aria-hidden="true" size={16} strokeWidth={2.2} /><span>{goals[index]}</span><small>{score}</small></li>
       ))}
@@ -125,10 +125,9 @@ const optionTitles: Record<string, string> = {
 };
 const zeroScores: Scores = { energy: 0, empathy: 0, efficiency: 0 };
 
-export function ChoiceVerdict({ picked, heading }: { picked: string; heading: string }) {
+export function ChoiceVerdict({ heading }: { heading: string }) {
   return (
     <span className={flow.compactVerdict} data-verdict="none">
-      <small>{picked}</small>
       <span>{heading}</span>
     </span>
   );

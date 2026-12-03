@@ -117,7 +117,7 @@ for (const [index, scene] of stages.entries()) {
     await retry.click();
     await expect.poll(() => failures).toBeGreaterThan(before);
     await expect(feedback).toBeVisible();
-    await page.getByRole("button", { name: /^К этапу/ }).click();
+    await page.getByRole("button", { name: /^(К выбору (фуры|места)|К погрузке)/ }).click();
     await expect(page.locator("[data-result-reader]")).toBeVisible();
     await expect(page.locator("[data-artwork-status]")).toHaveCount(0);
     const more = page.getByRole("button", {
@@ -200,7 +200,7 @@ for (const [index, scene] of stages.entries()) {
       const target = page.locator(`[data-hotspot="${scene.choice}"]`);
       await target.focus();
       await expect(target).not.toBeFocused();
-      await page.getByRole("button", { name: /^К этапу/ }).click();
+      await page.getByRole("button", { name: /^(К выбору (фуры|места)|К погрузке)/ }).click();
       await expect(page.locator("[data-result-reader]")).toBeVisible();
       release();
       await expect.poll(() => pending).toBe(0);

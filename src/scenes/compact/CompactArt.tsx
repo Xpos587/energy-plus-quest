@@ -205,7 +205,6 @@ export function CompactArt({
           carrier={context.carrier}
           regions={markersVisible && !showResult ? regions : []}
           terminal={terminal}
-          parcel={context.parcel}
           autoActive={selectedId === "auto"}
           offsetY={offsetY}
         />

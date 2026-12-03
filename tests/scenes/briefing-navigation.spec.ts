@@ -68,20 +68,20 @@ test("current briefing, persistence and back navigation preserve previous result
   await expect(warehouseReader).toBeVisible();
   const warehouseScores = await warehouseReader.locator('[data-score-key]').allTextContents();
   await finishResult(page, 'Погрузка на баржу');
-  const backToWarehouse = page.locator('[data-scene="crane"] [data-choice-navigation]').getByRole('button', { name: /Склад/ });
+  const backToWarehouse = page.locator('[data-scene="crane"] [data-choice-navigation]').getByRole('button', { name: /на складе/ });
   await expect(backToWarehouse).toBeInViewport({ ratio: .99 });
   await backToWarehouse.click();
   await expect(warehouseReader.locator('[data-result-heading="wms"]')).toBeVisible();
   expect(await warehouseReader.locator('[data-score-key]').allTextContents()).toEqual(warehouseScores);
   await warehouseReader.getByRole('button', { name: 'Изменить выбор', exact: true }).click();
 
-  await page.getByRole("button", { name: /^К этапу «/ }).click();
+  await page.getByRole("button", { name: /^(К выбору (фуры|места)|К погрузке)/ }).click();
   await expect(page.locator('[data-scene="compact"] [data-result-reader]')).toBeVisible();
   expect(compactScores).toHaveLength(3);
   expect(await page.locator("[data-score-key]").allTextContents()).toEqual(compactScores);
   await expect(page.locator("[data-result-reading]")).toContainText(compactResultText.slice(0, 30));
   await page.getByRole("button", { name: "Изменить выбор", exact: true }).click();
-  await page.getByRole("button", { name: /^К этапу «/ }).click();
+  await page.getByRole("button", { name: /^(К выбору (фуры|места)|К погрузке)/ }).click();
   await expect(page.locator('[data-layout="result"][data-carrier="near"]')).toBeVisible();
   expect(await page.locator("[data-score-key]").allTextContents()).toEqual(carrierScores);
   expect(errors).toEqual([]);

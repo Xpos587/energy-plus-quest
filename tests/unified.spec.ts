@@ -132,7 +132,7 @@ test("back restores compact result, choice copy and usable layout at four viewpo
   await page.locator("[data-choice-confirm]").click();
   await finishResult(page, "Поехали в Лабытнанги!");
   await expect(page.locator('[data-scene="inventory"]')).toBeVisible();
-  await page.getByRole("button", { name: /^К этапу «/ }).click();
+  await page.getByRole("button", { name: /^(К выбору (фуры|места)|К погрузке)/ }).click();
   await expect(page.locator('[data-scene="compact"] [data-result-reader]')).toBeVisible();
   await page.getByRole("button", { name: "Изменить выбор" }).click();
   await expect(prompt).toBeVisible();
