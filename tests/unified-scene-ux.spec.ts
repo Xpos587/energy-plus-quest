@@ -32,9 +32,11 @@ for (const [width, height] of [[1440, 900], [390, 844], [320, 568], [844, 390], 
       await expect(page.getByRole("button", { name: /анимаци/i })).toHaveCount(0);
       const question = page.locator('[data-testid="scene-question"]');
       const reminder = question.locator("[data-delivery-reminder]");
-      await expect(reminder).toBeInViewport({ ratio: 1 });
       await expect(reminder).toContainText("Лодка для Хабта");
-      await expect(reminder.locator("img")).toBeVisible();
+      if (width > 900 && height > 500) {
+        await expect(reminder).toBeInViewport({ ratio: 1 });
+        await expect(reminder.locator("img")).toBeVisible();
+      } else await expect(reminder).toBeHidden();
       await page.screenshot({ path: info.outputPath(`${scene}-${width}-choice.png`) });
       const activate = width <= 600 ? "tap" : "click";
       for (const id of ids) {
@@ -48,7 +50,8 @@ for (const [width, height] of [[1440, 900], [390, 844], [320, 568], [844, 390], 
         const inspection = page.locator("[data-choice-inspection]");
         await expect(inspection).toHaveAttribute("data-choice-inspection", id);
         await expect(page.locator("[data-result-reader]")).toHaveCount(0);
-        await expect(inspection.locator("[data-delivery-reminder]")).toBeInViewport({ ratio: 1 });
+        if (width > 900 && height > 500) await expect(inspection.locator("[data-delivery-reminder]")).toBeInViewport({ ratio: 1 });
+        else await expect(inspection.locator("[data-delivery-reminder]")).toBeHidden();
         // A real wheel/swipe on the card (not scrollIntoView) must bring Confirm fully on screen when the frame scrolls.
         const card = await inspection.boundingBox();
         await page.mouse.move(card!.x + 24, card!.y + 24);
@@ -151,9 +154,11 @@ for (const parcel of ["boat", "camera", "socks"] as const) {
     await openCarrier(page, "student", "khor", parcel);
     const question = page.locator('[data-testid="scene-question"] [data-delivery-reminder]');
     await expect(question).toHaveAttribute("data-parcel", parcel);
+    await expect(question).toBeHidden();
     const source = await question.locator("img").getAttribute("src");
     await pickCarrier(page, "express");
     await expect(page.locator('[data-choice-inspection] [data-delivery-reminder] img')).toHaveAttribute("src", source!);
+    await expect(page.locator('[data-choice-inspection] [data-delivery-reminder]')).toBeHidden();
     await page.locator("[data-choice-cancel]").click();
     await expect(page.locator("[data-result-reader]")).toHaveCount(0);
     await pickCarrier(page, "express");
