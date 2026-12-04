@@ -3740,6 +3740,12 @@
   .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-reader] footer button:last-child { grid-column: 1; grid-row: 3; }
 }
 
+/* Side-panel result stories grow with wide screens so the reading text keeps
+   pace with the larger artwork; 1440px and below stay at 20px. */
+@media (min-width: 1001px) and (min-height: 701px) {
+  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame[data-layout="result"] { --type-body: clamp(20px, 1.2vw, 22px); }
+}
+
 /* Decision criteria: text-sized, non-interactive, and grouped with their icons. */
 .compactGoals {
   display: grid; flex: none; gap: 10px;
@@ -4045,10 +4051,22 @@
   .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame.frame.frame[data-interaction="inspect-confirm"] :is([data-crane-decision-context], [data-lastmile-decision-context]) { font-size: 14px; line-height: 1.3; }
 }
 
-/* Carrier results: the story sheet takes its real height before the art and
-   uses the shared centered reader, so heading, text and actions stay together. */
+/* Keep delivery context to the left of the verdict on desktop, without
+   stretching the story or reserving empty rows under it. */
 @media (min-width: 901px) and (min-height: 501px) {
   .app[data-scene="carrier"] .frame.frame.frame.frame[data-layout="result"] { grid-template-rows: minmax(0, 1fr) auto; }
+  .app[data-scene="carrier"] .frame[data-layout="result"] [data-result-reader] {
+    display: grid; grid-template-columns: minmax(190px, 23%) minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 48px); align-content: start;
+  }
+  .app[data-scene="carrier"] [data-carrier-outcome] [data-delivery-reminder] { grid-column: 1; grid-row: 1 / 3; align-self: start; font-size: 16px; }
+  .app[data-scene="carrier"] [data-carrier-outcome] [data-delivery-reminder] strong { font-size: 18px; }
+  .app[data-scene="carrier"] [data-carrier-outcome] [data-delivery-reminder] img { width: 48px; height: 48px; }
+  .app[data-scene="carrier"] [data-carrier-outcome] h1 { grid-column: 2; }
+  .app[data-scene="carrier"] .frame.frame.frame[data-layout="result"] [data-result-reading] {
+    grid-column: 2; max-width: 62ch; font-size: clamp(23px, 1.45vw, 27px); line-height: 1.45;
+  }
+  .app[data-scene="carrier"] [data-carrier-outcome] footer { grid-column: 1 / -1; }
 }
 
 /* Short phones reserve paragraph space before enlarging the picture. */
@@ -4179,21 +4197,31 @@
 /* Teo 03.12: three separate blocks in the task panel — who and where (reminder),
    the task as one connected text, then the goals as a secondary hint.
    !important: the scene-specific prompt rules above use long selector chains. */
-[data-testid="scene-question"] > [data-delivery-reminder] { margin-bottom: 20px; }
+[data-testid="scene-question"] > [data-delivery-reminder] { margin-bottom: 26px; border-bottom: 0; padding-bottom: 0; }
 [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) {
   max-width: none !important;
   color: #082946 !important;
-  font-size: 18px !important;
+  font-size: 19px !important;
   font-weight: 400 !important;
-  line-height: 1.4 !important;
+  line-height: 1.45 !important;
 }
 [data-testid="scene-question"] [data-crane-decision-context] p { font: inherit; color: inherit; }
-[data-testid="scene-question"] [data-compact-goals] { margin-top: 20px !important; }
-[data-testid="scene-question"] [data-compact-goals] li svg { width: 22px; height: 22px; padding: 2px 1px; border-radius: 0; color: var(--metric); background: none; }
+[data-testid="scene-question"] [data-compact-goals] {
+  margin-top: 26px !important;
+  background: transparent;
+}
+[data-testid="scene-question"] [data-compact-goals] li { font-size: 16px; font-weight: 400; }
+[data-testid="scene-question"] [data-compact-goals] [data-goals-lead] { font-weight: 500; }
+[data-testid="scene-question"] [data-compact-goals] li svg { width: 16px; height: 16px; padding: 0; border-radius: 0; color: var(--metric); background: none; }
 @media (max-width: 600px), (max-height: 500px) and (orientation: landscape) {
+  [data-testid="scene-question"] > [data-delivery-reminder] { margin-bottom: 16px; }
+  [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { font-size: 18px !important; line-height: 1.4 !important; }
+  [data-testid="scene-question"] [data-compact-goals] { margin-top: 16px !important; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
   [data-testid="scene-question"] > [data-delivery-reminder] { margin-bottom: 10px; }
-  [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { font-size: 17px !important; line-height: 1.35 !important; }
   [data-testid="scene-question"] [data-compact-goals] { margin-top: 10px !important; }
+  [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { font-size: 15px !important; line-height: 1.3 !important; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { font-size: 15px !important; line-height: 1.3 !important; }
