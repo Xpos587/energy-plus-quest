@@ -3740,16 +3740,6 @@
   .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-reader] footer button:last-child { grid-column: 1; grid-row: 3; }
 }
 
-/* Side-panel results keep scores and actions right under the story instead of
-   pinning them to the panel bottom; long stories still page within the panel. */
-@media (min-width: 1001px) and (min-height: 701px) {
-  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-narrative] { flex: none; }
-  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-reader] footer { margin-top: 0; }
-  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-reading] { --result-fit-viewport: 1; flex: none; height: auto; min-height: 2lh; max-height: var(--result-reading-height, 60dvh); }
-  /* Paged stories keep one stable box so the controls do not jump between pages. */
-  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-density="paged"] [data-result-reading] { height: var(--result-reading-height, 60dvh); }
-}
-
 /* Decision criteria: text-sized, non-interactive, and grouped with their icons. */
 .compactGoals {
   display: grid; flex: none; gap: 10px;
