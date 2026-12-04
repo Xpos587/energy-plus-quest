@@ -4227,8 +4227,8 @@
   [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { font-size: 15px !important; line-height: 1.3 !important; }
 }
 
-/* Phones: the verdict opens the carrier result; the parcel reminder stays on
-   desktop only (approved by the client 04.12). */
+/* Phones: every result opens with its verdict; the parcel reminder stays on
+   desktop results and on all task panels (approved by the client 04.12). */
 @media (max-width: 900px), (max-height: 500px) {
-  .app[data-scene="carrier"] [data-carrier-outcome] [data-delivery-reminder] { display: none; }
+  [data-result-reader] [data-delivery-reminder] { display: none; }
 }

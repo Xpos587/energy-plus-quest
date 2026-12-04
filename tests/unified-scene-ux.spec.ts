@@ -62,7 +62,9 @@ for (const [width, height] of [[1440, 900], [390, 844], [320, 568], [844, 390], 
       await page.screenshot({ path: info.outputPath(`${scene}-${width}-preview.png`) });
       await page.locator("[data-choice-confirm]")[activate]();
       await expect(page.locator("[data-result-reader]")).toBeVisible();
-      await expect(page.locator("[data-result-reader] [data-delivery-reminder]")).toBeInViewport({ ratio: 1 });
+      const resultReminder = page.locator("[data-result-reader] [data-delivery-reminder]");
+      if (width > 900 && height > 500) await expect(resultReminder).toBeInViewport({ ratio: 1 });
+      else await expect(resultReminder).toBeHidden();
       await expect(page.locator("[data-score-delta]")).toHaveCount(1);
       const reading = page.locator("[data-result-reading]");
       if (await page.locator('[data-result-reader][data-continuous=true]').count() &&
@@ -157,6 +159,6 @@ for (const parcel of ["boat", "camera", "socks"] as const) {
     await pickCarrier(page, "express");
     await page.locator("[data-choice-confirm]").click();
     await expect(page.locator('[data-result-reader] [data-delivery-reminder] img')).toHaveAttribute("src", source!);
-    await expect(page.locator('[data-result-reader] [data-delivery-reminder]')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('[data-result-reader] [data-delivery-reminder]')).toBeHidden();
   });
 }
