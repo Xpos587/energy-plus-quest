@@ -67,7 +67,7 @@ it("records a choice, then lets the player revise it without stale scores", asyn
     [...container.querySelectorAll("[data-score-key] strong")].map(
       (node) => node.textContent,
     ),
-  ).toEqual(["+3", "+4", "+5"]);
+  ).toEqual(["3", "4", "5"]);
   await click('[data-result-reader] button[aria-label="Изменить выбор"]');
   expect(container.querySelector("[data-score-key]")).toBeNull();
   expect(
@@ -83,7 +83,7 @@ it("records a choice, then lets the player revise it without stale scores", asyn
     [...container.querySelectorAll("[data-score-key] strong")].map(
       (node) => node.textContent,
     ),
-  ).toEqual(["+9", "+9", "+10"]);
+  ).toEqual(["9", "9", "10"]);
 });
 
 it("focuses the selected button and resets the result when the starting scene changes", async () => {

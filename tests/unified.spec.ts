@@ -82,7 +82,6 @@ test("remaining stages preserve current copy, geometry, scores and accessible ch
   page.on("pageerror", error => errors.push(error.message));
   await openCarrier(page, "professional", "alva", "boat");
   await pickCarrier(page, "express");
-  await page.locator("[data-choice-confirm]").click();
   await finishResult(page, "Перейти к погрузке");
   for (const [index, [scene, option, label]] of stages.entries()) {
     await expect(page.locator(`[data-scene="${scene}"]`)).toBeVisible();

@@ -7,7 +7,7 @@ import { GameIntro } from "./components/GameIntro";
 import { GiftPreparation } from "./components/GiftPreparation";
 import { IllustratedCityMap } from "./components/IllustratedCityMap";
 import { ImageSources } from "./components/ImageSources";
-import { DeliveryReminder, QuestHeader } from "./components/QuestShell";
+import { QuestHeader } from "./components/QuestShell";
 import shell from "./components/SceneShell.module.css";
 import { restoreArtworkFocus } from "./components/restoreArtworkFocus";
 import { ResultCopy } from "./components/ResultCopy";
@@ -101,7 +101,9 @@ function Game() {
           navigate({ type: "RESET" });
         }}
         onBackToCarrier={() => {
+          // Teo 05.12: back from the first scene reopens the carrier map, not its result.
           setRemaining(false);
+          navigate({ type: "BACK" });
         }}
       />
     );
@@ -194,7 +196,6 @@ function CarrierScreen({
   onBack: () => void;
   focusCarrier?: CarrierId;
 }) {
-  const { state } = useGame();
   const scope = useOptionalSaveScope();
   const [pendingId, setPendingId] = useStoredState<CarrierId | undefined>(
     scope && `${scope}:carrier-pending`,
@@ -235,6 +236,8 @@ function CarrierScreen({
       element?.removeEventListener("scene-map-inspection-release", release);
   }, [setPendingId]);
   const inspect = (id: CarrierId) => {
+    // Teo 05.12: auto-pick is a refusal to choose, Express is not introduced yet — no card, straight to the result.
+    if (id === "express") return onSelect(id);
     choiceTrigger.current =
       document.activeElement instanceof HTMLElement &&
       document.activeElement.matches(
@@ -275,7 +278,6 @@ function CarrierScreen({
         currentStep={0}
         title="Выбор перевозчика"
         showLeadOnChoice={false}
-        reminder={<DeliveryReminder state={state} route="Фура до склада в Лабытнанги" />}
         initiallyOpen={false}
         question={taskQuestion}
         navigation="fixed"
@@ -299,7 +301,6 @@ function CarrierScreen({
         <ChoiceInspection
           returnFocus={choiceTrigger.current}
           selectionKey={pendingId}
-          reminder={<DeliveryReminder state={state} route="Фура до склада в Лабытнанги" />}
           media={pendingId !== "express"}
           eyebrow={
             // Crew already lists «Два водителя» in its facts; auto-select has its own title.
@@ -416,7 +417,6 @@ function Outcome({
           <div className={flow.resultStory}>
             <ResultCopy
               key={carrier.id}
-              reminder={<DeliveryReminder state={state} route="Фура до склада в Лабытнанги" />}
               titleTabIndex={-1}
               title={
                 <ChoiceVerdict

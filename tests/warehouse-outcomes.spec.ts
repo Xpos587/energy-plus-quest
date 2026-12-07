@@ -90,7 +90,7 @@ for (const width of [320, 390]) {
             page.locator(
               `[data-score-key="${["energy", "empathy", "efficiency"][i]}"] strong`,
             ),
-          ).toHaveText(score > 0 ? `+${score}` : String(score));
+          ).toHaveText(String(score));
         }
         await expect(
           page.getByRole("button", { name: "Погрузка на баржу", exact: true }),

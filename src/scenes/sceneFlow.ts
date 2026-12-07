@@ -13,11 +13,11 @@ export const remainingScenes = [
 ];
 export function briefingParagraphs(scene: SceneId, intro: string[]) {
   if (scene === "compact") return intro.slice(0, -1);
-  // The crane story is rendered by CraneDecisionContext.
-  if (scene === "crane") return [];
+  // The crane and last-mile stories are rendered by CraneDecisionContext on the choice screen.
+  if (scene === "crane" || scene === "lastmile") return [];
   // Egor 25.11: the warehouse intro shares the choice screen; its last sentence is the question itself.
   if (scene === "inventory") return intro.map((text) => text.replace(/\s*Давайте решим, где его разместить\.$/, ""));
-  return scene === "lastmile" ? intro.slice(0, -1) : intro;
+  return intro;
 }
 
 /** Explicit forward navigation starts the target condition; reloads retain their reading state. */

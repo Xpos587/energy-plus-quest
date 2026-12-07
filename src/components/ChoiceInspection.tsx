@@ -10,7 +10,6 @@ export function ChoiceInspection({
   selectionKey,
   title,
   eyebrow,
-  reminder,
   children,
   paragraphs,
   media = false,
@@ -25,7 +24,6 @@ export function ChoiceInspection({
   title: string;
   /** What the option is, above its name (e.g. «У ворот склада» over «Синяя фура»). */
   eyebrow?: string;
-  reminder?: ReactNode;
   children?: ReactNode;
   paragraphs?: string[];
   media?: boolean;
@@ -80,7 +78,6 @@ export function ChoiceInspection({
         }
       }}
     >
-      {reminder}
       <div className={styles.inspectionHeading}>
         <h3 id={id} ref={heading} tabIndex={-1}>
           {eyebrow && (

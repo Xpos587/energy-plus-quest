@@ -16,12 +16,11 @@ type ResultNavigation = {
   nextLabel: string;
 };
 
-export function ResultCopy({ paragraphs, title, titleTabIndex, children, reminder, navigation, continuous = false, onDisplayedBeatChange }: {
+export function ResultCopy({ paragraphs, title, titleTabIndex, children, navigation, continuous = false, onDisplayedBeatChange }: {
   paragraphs: string[];
   title?: ReactNode;
   titleTabIndex?: number;
   children?: ReactNode;
-  reminder?: ReactNode;
   navigation?: ResultNavigation;
   continuous?: boolean;
   onDisplayedBeatChange?: (beat: number) => void;
@@ -75,7 +74,6 @@ export function ResultCopy({ paragraphs, title, titleTabIndex, children, reminde
   };
   return (
     <section className={styles.reader} aria-label="Рассказ о результате" data-result-reader data-result-density={density} data-continuous={continuous || undefined}>
-      {reminder}
       <div className={styles.narrativeRow} data-result-narrative>
         {title != null && <h1 tabIndex={titleTabIndex}>{title}</h1>}
         {children && <div className={styles.consequence}>{children}</div>}

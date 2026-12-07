@@ -37,7 +37,7 @@
   inset: 6px;
   border: 2px solid white;
   background: var(--blue, #003ca6);
-  box-shadow: 0 2px 7px rgb(4 19 39 / 35%);
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 65%), 0 2px 7px rgb(4 19 39 / 35%);
 }
 
 /* Keep the tiny trolley visible; the hit target remains 44 px. */
@@ -82,7 +82,7 @@
   .stage[data-camera-moving="true"] .warehouseSurround { transition: none; }
 }
 .stage:is([data-world-scene="inventory"], [data-world-scene="lastmile"]) .marker { width: 44px; height: 44px; min-width: 44px; min-height: 44px; font-size: 12px; font-weight: 700; }
-.stage:is([data-world-scene="inventory"], [data-world-scene="lastmile"]) .marker::before { inset: 12px; border: 1px solid white; border-radius: 5px; background: #075d9b; box-shadow: 0 1px 4px #04132730; }
+.stage:is([data-world-scene="inventory"], [data-world-scene="lastmile"]) .marker::before { inset: 12px; border: 1px solid white; border-radius: 5px; background: #075d9b; box-shadow: 0 0 0 4px #ffffffa6, 0 1px 4px #04132730; }
 @media (min-width: 1001px) {
   .stage:is([data-world-scene="inventory"], [data-world-scene="lastmile"]) .marker { font-size: 14px; }
   .stage:is([data-world-scene="inventory"], [data-world-scene="lastmile"]) .marker::before { inset: 10px; }

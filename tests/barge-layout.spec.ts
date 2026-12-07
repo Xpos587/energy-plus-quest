@@ -35,7 +35,8 @@ for (const parcel of ['camera', 'socks', 'boat']) {
         await next.click();
       }
       await expect(page.locator('[data-scene="lastmile"]')).toBeVisible();
-      await expect(page.locator('[data-scene-briefing][data-reading="true"]')).toBeVisible();
+      // Teo 05.12: the last-mile story sits on its choice screen; there is no separate reading step.
+      await expect(page.locator('[data-testid="scene-question"]')).toBeVisible();
       await page.screenshot({ path: `${captures}/${info.project.name}-${parcel}-${id}-lastmile.png` });
     });
   }

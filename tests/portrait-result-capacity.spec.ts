@@ -33,7 +33,7 @@ for (const [width, height] of [
         await page.locator(`[${["crane", "compact", "lastmile", "inventory"].includes(scene) ? "data-hotspot" : "data-scene-choice"}="${choice}"]`).click();
       }
       // Last mile opens the result straight from the vehicle; the others confirm on a card.
-      if (["carrier", "crane", "compact", "inventory"].includes(scene))
+      if (["crane", "compact", "inventory"].includes(scene))
         await page.locator("[data-choice-confirm]").click();
       const reading = page.locator("[data-result-reading]");
       await expect(reading).toBeVisible({ timeout: 15_000 }); // the quay plays the crane consequence first

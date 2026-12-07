@@ -125,9 +125,7 @@ for (const scene of ["compact", "inventory", "crane", "lastmile"]) {
           .allTextContents();
         expect(delta).toEqual(
           ["energy", "empathy", "efficiency"].map((k) =>
-            option.score[k] > 0
-              ? `+${option.score[k]}`
-              : String(option.score[k]),
+            String(option.score[k]),
           ),
         );
         if (scene === "compact")

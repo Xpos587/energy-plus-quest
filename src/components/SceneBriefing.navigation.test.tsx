@@ -36,7 +36,7 @@ it.each(["choosing", "reading"])(
         await press("Предыдущая страница");
         expect(onBack).not.toHaveBeenCalled();
       }
-      await press("К выбору подарка");
+      await press("Назад, к выбору подарка");
       expect(onBack).toHaveBeenCalledTimes(1);
     } finally {
       await act(async () => root.unmount());

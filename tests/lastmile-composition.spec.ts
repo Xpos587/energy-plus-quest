@@ -48,18 +48,9 @@ for (const [width, height] of [[320, 568], [320, 960], [360, 640], [360, 800], [
     expect(view.top).toBeLessThanOrEqual(0.5);
     expect(view.left + view.planeWidth).toBeGreaterThanOrEqual(view.width - 0.5);
     expect(view.top + view.planeHeight).toBeGreaterThanOrEqual(view.height - 0.5);
-    // The existing breathing ring reaches 1.15x. Check its entire animation envelope,
-    // not a lucky screenshot frame. Vehicle names must not cover the drawing.
+    // Vehicle names must not cover the drawing; untried vehicles breathe with a glow around their own shape.
     await expect(stage.locator('[data-lastmile-label]')).toHaveCount(0);
-    const annotations = await stage.evaluate(el => [...el.querySelectorAll('[data-lastmile-ripple]')].map(circle => {
-      const id = circle.getAttribute('data-lastmile-ripple')!;
-      return { id, cx: Number(circle.getAttribute('cx')), cy: Number(circle.getAttribute('cy')), radius: Number(circle.getAttribute('r')) * 1.15 };
-    }));
-    expect(annotations).toHaveLength(4);
-    for (let i = 0; i < annotations.length; i++) for (let j = i + 1; j < annotations.length; j++) {
-      const a = annotations[i], b = annotations[j];
-      expect(Math.hypot(a.cx - b.cx, a.cy - b.cy), `${a.id}/${b.id} breathing rings overlap`).toBeGreaterThan(a.radius + b.radius);
-    }
+    await expect(stage.locator('path[data-lastmile-ripple]')).toHaveCount(4);
     if (portraitPhone) {
       const buttons = await stage.locator('button[data-hotspot]').evaluateAll(nodes => nodes.map(node => {
         const box = node.getBoundingClientRect();

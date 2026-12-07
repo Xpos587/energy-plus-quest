@@ -14,8 +14,8 @@ for (const [width, height] of [
     const map = page.locator('[data-mode="live"]');
     const before = await map.boundingBox();
     await expect(page.getByRole("button", { name: "Подробнее о задаче" })).toHaveCount(0);
-    await pickCarrier(page, "express");
-    await expect(page.locator('[data-choice-inspection="express"]')).toBeVisible();
+    await pickCarrier(page, "near");
+    await expect(page.locator('[data-choice-inspection="near"]')).toBeVisible();
     const during = await map.boundingBox();
     expect(during?.x).toBe(before?.x);
     expect(during?.y).toBe(before?.y);

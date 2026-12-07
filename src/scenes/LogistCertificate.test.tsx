@@ -88,8 +88,7 @@ it("speaks in the first person in every shared certificate", () => {
     }
 });
 
-it("shows final totals as the per-stage average shifted to 0…10", async () => {
+it("shows final totals as the sum of the displayed 0…10 stage scores", async () => {
   const { finalScore } = await import("./endingCopy");
-  expect([-25, -5, 0, 5, 12, 25, 40].map(finalScore)).toEqual([0, 4, 5, 6, 7, 10, 10]);
-  expect(finalScore(-40)).toBe(0);
+  expect([-25, -5, 0, 5, 12, 25].map(finalScore)).toEqual([0, 20, 25, 30, 37, 50]);
 });

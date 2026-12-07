@@ -51,7 +51,7 @@ test("current briefing, persistence and back navigation preserve previous result
   await expect(compactQuestion).toContainText("Время разместить фотоаппарат в кузове");
   const compactPrompt = await compactQuestion.innerText();
   expect(compactPrompt.length).toBeGreaterThan(30);
-  const { resultText: compactResultText, scores: compactScores } = await confirmChoice(page, "place-3", "Поехали в Лабытнанги!");
+  const { scores: compactScores } = await confirmChoice(page, "place-3", "Поехали в Лабытнанги!");
 
   const inventoryBriefing = page.locator('[data-scene="inventory"] [data-scene-briefing]');
   // Inventory shows its condition on the choice screen; it stays there after reload.
@@ -71,18 +71,14 @@ test("current briefing, persistence and back navigation preserve previous result
   const backToWarehouse = page.locator('[data-scene="crane"] [data-choice-navigation]').getByRole('button', { name: /на складе/ });
   await expect(backToWarehouse).toBeInViewport({ ratio: .99 });
   await backToWarehouse.click();
-  await expect(warehouseReader.locator('[data-result-heading="wms"]')).toBeVisible();
-  expect(await warehouseReader.locator('[data-score-key]').allTextContents()).toEqual(warehouseScores);
-  await warehouseReader.getByRole('button', { name: 'Изменить выбор', exact: true }).click();
-
-  await page.getByRole("button", { name: /^(К выбору (фуры|места)|К погрузке)/ }).click();
-  await expect(page.locator('[data-scene="compact"] [data-result-reader]')).toBeVisible();
+  // Teo 05.12: «Назад» reopens the previous scene's choice (its answer is cleared), not its result.
+  await expect(page.locator('[data-scene="inventory"] [data-testid="scene-question"]')).toBeVisible();
+  await expect(warehouseReader).toHaveCount(0);
+  expect(warehouseScores).toHaveLength(3);
+  await page.locator('[data-scene="inventory"] [data-choice-navigation]').getByRole('button', { name: /в кузове/ }).click();
+  await expect(compactQuestion).toBeVisible();
+  await expect(page.locator('[data-result-reader]')).toHaveCount(0);
   expect(compactScores).toHaveLength(3);
-  expect(await page.locator("[data-score-key]").allTextContents()).toEqual(compactScores);
-  await expect(page.locator("[data-result-reading]")).toContainText(compactResultText.slice(0, 30));
-  await page.getByRole("button", { name: "Изменить выбор", exact: true }).click();
-  await page.getByRole("button", { name: /^(К выбору (фуры|места)|К погрузке)/ }).click();
-  await expect(page.locator('[data-layout="result"][data-carrier="near"]')).toBeVisible();
-  expect(await page.locator("[data-score-key]").allTextContents()).toEqual(carrierScores);
+  expect(carrierScores).toHaveLength(3);
   expect(errors).toEqual([]);
 });

@@ -126,7 +126,7 @@ test("all five stages retain bounded artwork and panels through delivery", async
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openCarrier(page, "professional", "khor", "boat");
   await checkLayout(page, "choice");
-  await pickCarrier(page, "express");
+  await pickCarrier(page, "crew");
   await expectConfirmReachable(page);
   await checkLayout(page, "inspection");
   await page.locator("[data-choice-confirm]").click();

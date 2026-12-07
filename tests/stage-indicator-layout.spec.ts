@@ -96,7 +96,7 @@ for (const [index, [scene, choice]] of [
       await page.locator(`[data-hotspot="${choice}"]`).focus();
       await page.keyboard.press("Enter");
     }
-    if (scene !== "lastmile")
+    if (scene !== "lastmile" && scene !== "carrier")
       await page.locator("[data-choice-confirm]").click();
     const resultHeader = page.locator("[data-header-result]");
     await expect(resultHeader).toBeVisible({ timeout: 15_000 });

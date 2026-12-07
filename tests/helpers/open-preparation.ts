@@ -40,7 +40,9 @@ export async function pickCarrier(
     id === "express" ? "[data-map-autopick]" : `[data-carrier-choice="${id}"]`,
   );
   if (id === "express") {
+    // Auto-pick skips the inspection card and opens the result (Teo 05.12).
     await target.click();
+    return;
   } else {
     await target.focus();
     await page.keyboard.press("Enter");

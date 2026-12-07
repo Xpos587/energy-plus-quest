@@ -46,9 +46,9 @@ test("all outcomes use exactly one canonical metrics panel, not cumulative total
   await panel.screenshot({ path: info.outputPath("carrier-metrics.png") });
   await page.getByRole("button", { name: "Перейти к погрузке" }).click();
   for (const [scene, id, values] of [
-    ["compact", "auto", ["-4", "+3", "+5"]],
-    ["inventory", "wms", ["+4", "+4", "+5"]],
-    ["crane", "remote", ["+4", "+4", "+5"]],
+    ["compact", "auto", ["-4", "3", "5"]],
+    ["inventory", "wms", ["4", "4", "5"]],
+    ["crane", "remote", ["4", "4", "5"]],
     ["lastmile", "pipe-carrier", ["-5", "0", "-3"]],
   ] as const) {
     await expect(panel).toHaveCount(0);
@@ -138,7 +138,7 @@ test("each choice displays its own source score, including parcel and recipient 
         for (const [key, value] of Object.entries(option.score))
           await expect(
             panel.locator(`[data-score-key="${key}"] strong`),
-          ).toHaveText(value > 0 ? `+${value}` : String(value));
+          ).toHaveText(String(value));
         await expect(page.locator("dl")).toHaveCount(0);
         await page
           .getByRole("button", { name: "Изменить выбор", exact: true })

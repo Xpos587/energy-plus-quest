@@ -21,7 +21,7 @@ test("returning through every Back button leaves both profile cards clickable", 
       .getByRole("button", { name: "Назад к машинам", exact: true })
       .click();
     await expect(page.locator("[data-carrier-map]")).toBeVisible();
-    await page.getByRole("button", { name: "К выбору подарка", exact: true }).click();
+    await page.getByRole("button", { name: "Назад, к выбору подарка", exact: true }).click();
     for (let step = 0; step < 2; step += 1) {
       await page.getByRole("button", { name: "Назад", exact: true }).click();
     }

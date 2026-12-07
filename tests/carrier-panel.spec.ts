@@ -17,7 +17,7 @@ for (const viewport of [
     await expect(task.getByRole("button", { name: "Задание", exact: true })).toHaveCount(0);
     await expect(task.locator("[data-scene-choice]")).toHaveCount(0);
     const navigation = task.locator("[data-choice-navigation]");
-    const back = navigation.getByRole("button", { name: /К выбору подарка/ });
+    const back = navigation.getByRole("button", { name: /Назад, к выбору подарка/ });
     await expect(back).toBeVisible();
     const rowBox = (await navigation.boundingBox())!;
     const backBox = (await back.boundingBox())!;
@@ -36,26 +36,22 @@ for (const viewport of [
     ).toBeVisible();
     await expect(page.locator("[data-score-key]")).toHaveCount(3);
     await expect(page.locator('[data-score-key="energy"] strong')).toHaveText(
-      "+6",
+      "6",
     );
     await expect(
       page.locator('[data-score-key="efficiency"] strong'),
-    ).toHaveText("+3");
+    ).toHaveText("3");
     await expect(page.locator('[data-outcome-art="near"]')).toBeVisible();
     await page.getByRole("button", { name: "Изменить выбор", exact: true }).click();
     await expect(page.locator("[data-carrier-choice], [data-map-autopick]")).toHaveCount(4);
   });
 }
 
-test("automatic carrier route explains itself before confirmation", async ({
+test("automatic carrier route opens its result without a card (Teo 05.12)", async ({
   page,
 }) => {
   await openCarrier(page);
   await pickCarrier(page, "express");
-  const inspection = page.locator("[data-choice-inspection]");
-  await expect(inspection).toContainText("Подобрать фуру автоматически");
-  await expect(inspection).toContainText(/подбира|перевоз/i);
-  await page.locator("[data-choice-cancel]").click();
-  await expect(inspection).toHaveCount(0);
-  await expect(page.locator('[data-map-autopick]')).toBeFocused();
+  await expect(page.locator("[data-choice-inspection]")).toHaveCount(0);
+  await expect(page.locator('[data-layout="result"][data-carrier="express"]')).toBeVisible();
 });

@@ -11,11 +11,10 @@ import { progressSteps, routeArt, routeStamp } from "./stageProgress";
 const stageCaptions = ["Выбор перевозчика", "Погрузка на фуру", "Хранение на складе", "Погрузка на баржу", "Последняя миля"];
 
 // Notion «Копирайтинг», редакция 01.12.
-const parcelStory = "Главное правило в логистике — все грузы важны: и многотонная турбина, и посылка для близкого человека. Провезите подарок на Крайний Север по всем звеньям маршрута — и мы расскажем вам, к какому типу логистов вы принадлежите.";
+// Teo 05.12: no hanging short words at line ends (\u00a0 binds them to the next word).
+const parcelStory = "Главное правило в\u00a0логистике\u00a0— все грузы важны: и\u00a0многотонная турбина, и\u00a0посылка для близкого человека. Провезите подарок на\u00a0Крайний Север по\u00a0всем звеньям маршрута\u00a0— и\u00a0мы расскажем вам, к\u00a0какому типу логистов вы\u00a0принадлежите.";
 const invitation = "В игре вы будете решать задачи, с которыми сталкивается каждый логист.";
 const metricLead = "Ваши решения принесут вам баллы по трем шкалам:";
-// Egor 25.11 (Notion «Копирайтинг»).
-const preparation = "У логистики много нюансов, давайте погрузимся в них. В начале игры выберите отправителя, подарок и получателя.";
 
 /* Same icons as the in-game score delta, so the player recognises them later.
    One noun phrase per metric reads straight after the lead above it. */
@@ -129,23 +128,14 @@ export function GameIntro({
                       className={styles.letter}
                       aria-label="Маршрутный лист"
                     >
-                      <header className={styles.letterHead}>
-                        <div>
-                          <h1 id="intro-title">Маршрутный лист</h1>
-                          <p className={styles.address}>
-                            <span className={styles.fieldName}>
-                              Пункт назначения
-                            </span>{" "}
-                            <strong className={styles.destination}>
-                              Крайний Север
-                            </strong>
-                          </p>
-                        </div>
+                      {/* Teo 04.12: no visible sheet title or address; the stamp stays. */}
+                      <h1 id="intro-title" className={styles.hiddenTitle}>Маршрутный лист</h1>
+                      <div className={styles.letterHead}>
+                        <p className={styles.invitation}>{invitation}</p>
                         <span className={styles.stamp} aria-hidden="true">
                           <img src={routeStamp} alt="" />
                         </span>
-                      </header>
-                      <p className={styles.invitation}>{invitation}</p>
+                      </div>
                       <div className={styles.scoring}>
                         <p className={styles.metricLead}>{metricLead}</p>
                         <ul className={styles.metrics} aria-label="Показатели">
@@ -165,7 +155,6 @@ export function GameIntro({
                           ))}
                         </ul>
                       </div>
-                      <p className={styles.preparation}>{preparation}</p>
                     </article>
                   </>
                 )}

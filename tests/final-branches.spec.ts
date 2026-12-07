@@ -40,7 +40,7 @@ async function checkOutcome(page: import("@playwright/test").Page, key: string, 
     Math.max(0, Math.min(figureBox!.y + figureBox!.height, panelBox!.y + panelBox!.height) - Math.max(figureBox!.y, panelBox!.y));
   expect(overlap, "outcome illustration and reading panel occupy separate regions").toBeLessThan(2);
   expect(await page.locator("[data-score-key] strong").allTextContents()).toEqual(
-    expectedScores.map(value => value > 0 ? `+${value}` : `${value}`),
+    expectedScores.map(value => `${value}`),
   );
   const text = page.getByTestId("result-copy");
   await expect(text).toBeVisible();

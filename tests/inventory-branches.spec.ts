@@ -13,7 +13,7 @@ for (const parcel of ['boat', 'camera', 'socks']) {
       const image = page.locator('[data-outcome-scene] img');
       await image.evaluate((img: HTMLImageElement) => img.decode());
       for (const [i, score] of scores.entries()) {
-        await expect(page.locator(`[data-score-key="${['energy', 'empathy', 'efficiency'][i]}"] strong`)).toHaveText(score > 0 ? `+${score}` : String(score));
+        await expect(page.locator(`[data-score-key="${['energy', 'empathy', 'efficiency'][i]}"] strong`)).toHaveText(String(score));
       }
       await page.getByRole('button', { name: 'Изменить выбор', exact: true }).click();
       await expect(page.locator('[data-hotspot]')).toHaveCount(4);

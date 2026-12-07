@@ -9,24 +9,12 @@
 .glow { pointer-events: none; animation: glowIn 220ms ease-out both; }
 @keyframes glowIn { from { opacity: 0; } }
 
-/* Untried vehicles breathe: a soft white ring that widens and fades, staggered per vehicle. */
-.ripple {
-  fill: #ffffff26;
-  stroke: #fff;
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-  pointer-events: none;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: breathe 2.8s ease-out infinite both; animation-play-state: var(--ambient-motion, running);
-}
-@keyframes breathe {
-  0% { transform: scale(.55); opacity: 0; }
-  25% { opacity: .9; }
-  100% { transform: scale(1.15); opacity: 0; }
-}
+/* Untried vehicles breathe: the hover glow around their own silhouette pulses softly, staggered.
+   Owner 07.12: bright rings and ground ellipses looked foreign to the painting. */
+.ripple { pointer-events: none; animation: breathe 2.8s ease-in-out infinite both; animation-play-state: var(--ambient-motion, running); }
+@keyframes breathe { 0%, 100% { opacity: .15; } 50% { opacity: .85; } }
 @media (prefers-reduced-motion: reduce) {
-  .ripple { animation: none; transform: none; opacity: .55; fill: none; }
+  .ripple { animation: none; opacity: .6; }
   .glow { animation: none; }
 }
 

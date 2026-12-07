@@ -3,7 +3,7 @@ import { parcelNames, recipientNames } from "../names";
 import type { SceneContext, SceneDefinition, SceneOption } from "../types";
 import { LastmileArt } from "./LastmileArt";
 
-export const pipeCarrierResult = "Вездеход без труда довез подарок и трубы с баржи до берега реки, но перебраться на другую сторону не смог. Для подарка пришлось вызывать вездеход-амфибию, а трубы вернуть на причал. В итоге — лишние расходы и потерянное время.";
+export const pipeCarrierResult = "Тяжело нагруженная машина без труда довезла подарок и трубы до берега реки, но перебраться на другую сторону не смогла. Для перевозки подарка пришлось вызывать вездеход-амфибию, а трубы вернуть на причал. В итоге — лишние расходы и потерянное время.";
 
 export function lastmileOptions({ recipient }: SceneContext): SceneOption[] {
  const remote = recipient !== "arseniy";

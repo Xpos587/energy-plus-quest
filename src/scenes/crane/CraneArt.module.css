@@ -43,10 +43,11 @@ div.layer { overflow: hidden; }
 .hotspot[data-offstage] { display: none; }
 .hotspot:focus-visible { outline: none; }
 /* Untried actors breathe: a soft white ring that widens and fades, staggered. */
+/* Teo 05.12: brighter, so the picture reads as the place to choose. */
 .ripple {
-  fill: #ffffff26;
+  fill: #ffffff4d;
   stroke: #fff;
-  stroke-width: 3;
+  stroke-width: 4;
   vector-effect: non-scaling-stroke;
   transform-box: fill-box;
   transform-origin: center;
@@ -54,13 +55,13 @@ div.layer { overflow: hidden; }
 }
 @keyframes breathe {
   0% { transform: scale(.55); opacity: 0; }
-  25% { opacity: .9; }
+  25% { opacity: 1; }
   100% { transform: scale(1.15); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .plane { transition: none !important; }
   .layer { animation: none !important; }
-  .ripple { animation: none; transform: none; opacity: .55; fill: none; }
+  .ripple { animation: none; transform: none; opacity: .8; fill: none; }
 }
 
 /* Story overlay for the hand-drawn cast: remote signal, the 3-hour clock, reactions. */
@@ -108,7 +109,7 @@ div.layer { overflow: hidden; }
    Inside the hotspot button, so tapping the name opens the same card; shifted sideways to stay on the stage (--room-*). */
 .pin {
   position: absolute;
-  bottom: calc(100% + 7px);
+  bottom: calc(100% + var(--pin-lift, 7px));
   left: 50%;
   width: 0;
   pointer-events: none;
@@ -118,7 +119,7 @@ div.layer { overflow: hidden; }
   position: absolute;
   bottom: 0;
   left: 0;
-  translate: clamp(calc(6px - var(--room-left, 999px)), -50%, calc(var(--room-right, 999px) - 100% - 6px)) 0;
+  translate: clamp(calc(6px - var(--room-left, 999px)), calc(-50% + var(--chip-shift, 0px)), calc(var(--room-right, 999px) - 100% - 6px)) 0;
   /* Call 21.11: only the option number, as the warehouse map; the card says who and how. */
   display: grid;
   place-items: center;
@@ -127,13 +128,13 @@ div.layer { overflow: hidden; }
   border: 2px solid #fff;
   border-radius: 50%;
   background: #075d9b;
-  box-shadow: 0 2px 10px #08294640;
+  box-shadow: 0 0 0 4px #ffffffa6, 0 2px 10px #08294640;
   color: #fff;
   font: 700 16px/1 var(--font-brand, system-ui), system-ui, sans-serif;
   pointer-events: auto;
   transition: background-color 160ms ease;
 }
-.pin[data-below] .pinChip { top: 0; bottom: auto; }
+.pin[data-below] .pinChip { top: 0; bottom: auto; translate: clamp(calc(6px - var(--room-left, 999px)), -50%, calc(var(--room-right, 999px) - 100% - 6px)) 0; }
 /* Pin 3 sits on the office windows, not above the building or on its operator. */
 .hotspot[data-hotspot="remote"] .pin { top: 50%; bottom: auto; }
 .hotspot[data-hotspot="remote"] .pinChip { top: 0; bottom: auto; transform: translateY(-50%); }
@@ -157,6 +158,8 @@ div.layer { overflow: hidden; }
 .hotspot:disabled .pin { display: none; }
 /* Narrow stage: a smaller badge; the tap box under it stays 44 px. */
 @container (max-width: 560px) {
+  /* Fedya 07.12: on phones the badge floats higher, clear of the crane cab and the people. Keep in sync with CraneArt.tsx. */
+  .pin { --pin-lift: 18px; }
   .pinChip { width: 30px; height: 30px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .pinChip { transition: none; } }

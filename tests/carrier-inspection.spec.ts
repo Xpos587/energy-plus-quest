@@ -17,13 +17,13 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height });
     await openCarrier(page, "professional", "alva", "boat");
     await expect(page.locator("[data-map-controls]")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "К выбору подарка", exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "Назад, к выбору подарка", exact: true })).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole("button", { name: "Подробнее о задаче", exact: true })).toHaveCount(0);
     const surface = page.locator("[data-map-surface]");
     const poster = surface.locator("[data-city-plate]");
     await expect(surface).toHaveAttribute("data-motion-reason", "ready");
     const overviewPlate = (await poster.getAttribute("data-city-plate"))!;
-    for (const id of [...mapCarrierIds, "express"] as const) {
+    for (const id of mapCarrierIds) {
       await pickCarrier(page, id);
       await expect(
         page.locator(`[data-carrier-inspection="${id}"]`),
@@ -41,7 +41,7 @@ for (const [width, height] of [
       // Wait for the overview artwork, not the departing inspection's still-ready atlas.
       await expect(poster).toHaveAttribute("data-city-plate", overviewPlate);
       await expect(surface).toHaveAttribute("data-motion-reason", "ready");
-      if (id !== "express") await expect(page.locator(`[data-carrier-choice="${id}"]`)).toBeFocused();
+      await expect(page.locator(`[data-carrier-choice="${id}"]`)).toBeFocused();
     }
     await pickCarrier(page, "crew");
     await expect(page.locator('[data-carrier-inspection="crew"] img')).toHaveCount(0);

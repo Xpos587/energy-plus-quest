@@ -64,8 +64,8 @@ describe("remaining scene progression", () => {
     expect(state.answers).toEqual({ compact: "a" });
     state = reduce(state, { type: "BACK" });
     expect(state.sceneIndex).toBe(0);
-    expect(state.phase).toBe("result");
-    state = reduce(state, { type: "BACK" });
+    expect(state.phase).toBe("choice");
+    expect(state.answers).toEqual({});
     state = reduce(state, { type: "CHOOSE", id: "b" });
     expect(totalScores(state, scenes, context)).toEqual({
       energy: 1,

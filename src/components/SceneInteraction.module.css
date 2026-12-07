@@ -2878,8 +2878,8 @@
     gap: 12px;
   }
   .app[data-scene="inventory"] .frame.frame[data-layout="result"] [data-result-feedback] { grid-column: 1; grid-row: 1; }
-  .app[data-scene="inventory"] .frame.frame[data-layout="result"] [data-result-reader] footer button:first-child { grid-row: 2; }
-  .app[data-scene="inventory"] .frame.frame[data-layout="result"] [data-result-reader] footer button:last-child { grid-column: 1; grid-row: 3; }
+  .app[data-scene="inventory"] .frame.frame[data-layout="result"] [data-result-reader] footer button:first-child { grid-row: 3; }
+  .app[data-scene="inventory"] .frame.frame[data-layout="result"] [data-result-reader] footer button:last-child { grid-column: 1; grid-row: 2; }
 }
 @media (max-width: 900px) and (orientation: portrait) {
   .app[data-scene] {
@@ -3736,14 +3736,14 @@
   }
   .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-feedback] { grid-column: 1; grid-row: 1; margin-bottom: 4px; }
   .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-reader] footer button { width: 100%; }
-  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-reader] footer button:first-child { grid-column: 1; grid-row: 2; }
-  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-reader] footer button:last-child { grid-column: 1; grid-row: 3; }
+  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-reader] footer button:first-child { grid-column: 1; grid-row: 3; }
+  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame[data-layout="result"] [data-result-reader] footer button:last-child { grid-column: 1; grid-row: 2; }
 }
 
 /* Side-panel result stories grow with wide screens so the reading text keeps
    pace with the larger artwork; 1440px and below stay at 20px. */
 @media (min-width: 1001px) and (min-height: 701px) {
-  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame[data-layout="result"] { --type-body: clamp(20px, 1.2vw, 22px); }
+  .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame[data-layout="result"] { }
 }
 
 /* Decision criteria: text-sized, non-interactive, and grouped with their icons. */
@@ -4051,22 +4051,12 @@
   .app:is([data-scene="compact"], [data-scene="inventory"], [data-scene="crane"], [data-scene="lastmile"]) .frame.frame.frame.frame.frame.frame.frame.frame.frame.frame[data-interaction="inspect-confirm"] :is([data-crane-decision-context], [data-lastmile-decision-context]) { font-size: 14px; line-height: 1.3; }
 }
 
-/* Keep delivery context to the left of the verdict on desktop, without
-   stretching the story or reserving empty rows under it. */
+/* Desktop carrier result: the story without stretching or reserving empty rows under it. */
 @media (min-width: 901px) and (min-height: 501px) {
   .app[data-scene="carrier"] .frame.frame.frame.frame[data-layout="result"] { grid-template-rows: minmax(0, 1fr) auto; }
-  .app[data-scene="carrier"] .frame[data-layout="result"] [data-result-reader] {
-    display: grid; grid-template-columns: minmax(190px, 23%) minmax(0, 1fr);
-    column-gap: clamp(24px, 3vw, 48px); align-content: start;
-  }
-  .app[data-scene="carrier"] [data-carrier-outcome] [data-delivery-reminder] { grid-column: 1; grid-row: 1 / 3; align-self: start; font-size: 16px; }
-  .app[data-scene="carrier"] [data-carrier-outcome] [data-delivery-reminder] strong { font-size: 18px; }
-  .app[data-scene="carrier"] [data-carrier-outcome] [data-delivery-reminder] img { width: 48px; height: 48px; }
-  .app[data-scene="carrier"] [data-carrier-outcome] h1 { grid-column: 2; }
   .app[data-scene="carrier"] .frame.frame.frame[data-layout="result"] [data-result-reading] {
-    grid-column: 2; max-width: 62ch; font-size: clamp(23px, 1.45vw, 27px); line-height: 1.45;
+    max-width: 62ch; font-size: var(--type-body); line-height: 1.45;
   }
-  .app[data-scene="carrier"] [data-carrier-outcome] footer { grid-column: 1 / -1; }
 }
 
 /* Short phones reserve paragraph space before enlarging the picture. */
@@ -4194,14 +4184,12 @@
   .app[data-scene="crane"] .frame[data-layout="result"] .result > * { zoom: var(--result-zoom); }
 }
 
-/* Teo 03.12: three separate blocks in the task panel — who and where (reminder),
-   the task as one connected text, then the goals as a secondary hint.
+/* Teo 03.12: the task as one connected text, then the goals as a secondary hint.
    !important: the scene-specific prompt rules above use long selector chains. */
-[data-testid="scene-question"] > [data-delivery-reminder] { margin-bottom: 26px; border-bottom: 0; padding-bottom: 0; }
 [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) {
   max-width: none !important;
   color: #082946 !important;
-  font-size: 19px !important;
+  font-size: var(--type-body) !important; /* Teo 04.12: one body size — the same as the results. */
   font-weight: 400 !important;
   line-height: 1.45 !important;
 }
@@ -4214,21 +4202,14 @@
 [data-testid="scene-question"] [data-compact-goals] [data-goals-lead] { font-weight: 500; }
 [data-testid="scene-question"] [data-compact-goals] li svg { width: 16px; height: 16px; padding: 0; border-radius: 0; color: var(--metric); background: none; }
 @media (max-width: 600px), (max-height: 500px) and (orientation: landscape) {
-  [data-testid="scene-question"] > [data-delivery-reminder] { margin-bottom: 16px; }
-  [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { font-size: 18px !important; line-height: 1.4 !important; }
+  [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { line-height: 1.4 !important; }
   [data-testid="scene-question"] [data-compact-goals] { margin-top: 16px !important; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  [data-testid="scene-question"] > [data-delivery-reminder] { margin-bottom: 10px; }
   [data-testid="scene-question"] [data-compact-goals] { margin-top: 10px !important; }
-  [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { font-size: 15px !important; line-height: 1.3 !important; }
+  [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { line-height: 1.3 !important; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { font-size: 15px !important; line-height: 1.3 !important; }
+  [data-testid="scene-question"]:is(:has(.questionLead), :has([data-crane-decision-context])) :is(.questionLead, .questionPrompt, [data-crane-decision-context]) { line-height: 1.3 !important; }
 }
 
-/* Phones: no parcel reminder on any screen; tasks and results open with their
-   own text. Desktop keeps the reminder (client request 04.12). */
-@media (max-width: 900px), (max-height: 500px) {
-  [data-delivery-reminder][data-parcel] { display: none; }
-}

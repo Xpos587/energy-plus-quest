@@ -101,8 +101,8 @@ test("rotating away from a failed map loads the matching artwork and can rotate 
     "wide",
   );
   await expect(surface).toHaveAttribute("data-motion-state", "playing");
-  await pickCarrier(page, "express");
+  await pickCarrier(page, "near");
   await expect(
-    page.locator('[data-choice-inspection="express"]'),
+    page.locator('[data-choice-inspection="near"]'),
   ).toBeVisible();
 });

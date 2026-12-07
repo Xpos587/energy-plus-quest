@@ -5,7 +5,6 @@ import { choiceArtwork } from "../game/artwork";
 import { thumbnailAsset } from "../game/imageAssets";
 import { findParcel, findProfile, findRecipient } from "../game/content";
 import type { GameState } from "../game/types";
-import { deliveryLine } from "../scenes/names";
 import chrome from "./QuestChrome.module.css";
 import { StageIndicator } from "./StageIndicator";
 import { BrandLockup } from "./BrandLockup";
@@ -116,16 +115,6 @@ function SelectionSummary({ state }: { state: DeliverySelection }) {
         ) : null,
       )}
     </fieldset>
-  );
-}
-
-export function DeliveryReminder({ state, route }: { state: DeliverySelection; route?: string }) {
-  if (!state.parcel || !state.recipient) return null;
-  return (
-    <div className={chrome.deliveryReminder} data-delivery-reminder data-parcel={state.parcel}>
-      <img src={thumbnailAsset(choiceArtwork[state.parcel])} alt="" />
-      <span><strong>{deliveryLine(state.parcel, state.recipient)}</strong>{route && <small>{route}</small>}</span>
-    </div>
   );
 }
 

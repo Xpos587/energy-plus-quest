@@ -17,14 +17,14 @@ async function render(element: React.ReactNode, compact = false) {
 it("keeps canonical exposition in two mobile states before starting", async () => {
   const start = vi.fn(); const host = await render(<GameIntro onStart={start} />, true);
   if (host.querySelector("[data-intro-enter]")) await act(async () => host.querySelector<HTMLButtonElement>("[data-intro-enter]")!.click());
-  expect(host.textContent).toContain("Главное правило в логистике — все грузы важны");
+  expect(host.textContent).toContain("Главное правило в\u00a0логистике\u00a0— все грузы важны");
   expect(host.textContent).not.toContain(scenarioParagraph("38763B42"));
   expect(host.textContent).not.toContain(scenarioParagraph("4C9AA992"));
   await act(async () => host.querySelector<HTMLButtonElement>('[data-intro-next]')!.click());
   expect(start).not.toHaveBeenCalled();
   expect(host.textContent).toContain("В игре вы будете решать задачи, с которыми сталкивается каждый логист.");
   expect(host.textContent).toContain("Ваши решения принесут вам баллы по трем шкалам:");
-  expect(host.textContent).toContain("В начале игры выберите отправителя, подарок и получателя.");
+  expect(host.textContent).not.toContain("В начале игры выберите отправителя"); // Teo 04.12: callout removed
   expect(host.querySelectorAll("li")).toHaveLength(3);
   expect(host.textContent).toContain("За экономию сил, топлива или денег");
   expect(host.textContent).toContain("За заботу о героях игры");
@@ -37,7 +37,7 @@ it("keeps canonical exposition in two mobile states before starting", async () =
 it("reveals the same metric explanation progressively on desktop", async () => {
   const host = await render(<GameIntro onStart={() => {}} />);
   if (host.querySelector("[data-intro-enter]")) await act(async () => host.querySelector<HTMLButtonElement>("[data-intro-enter]")!.click());
-  expect(host.textContent).toContain("Главное правило в логистике — все грузы важны");
+  expect(host.textContent).toContain("Главное правило в\u00a0логистике\u00a0— все грузы важны");
   expect(host.querySelector("[aria-label=\"Показатели\"]")).toBeNull();
   expect(host.querySelectorAll("[aria-label=\"Этапы доставки в игре\"] li")).toHaveLength(5);
   expect(host.querySelector<HTMLImageElement>('img[src*="route-v2/warehouse.webp"]')).not.toBeNull();
@@ -109,7 +109,7 @@ it("opens the approved illustrated cover before both authored briefings and retu
   expect(host.querySelector('img[src*="revision-15/intro-wide"]')).not.toBeNull();
   expect(host.textContent).not.toContain("многотонная турбина");
   await act(async () => host.querySelector<HTMLButtonElement>('[data-intro-enter]')!.click());
-  expect(host.textContent).toContain("Главное правило в логистике — все грузы важны");
+  expect(host.textContent).toContain("Главное правило в\u00a0логистике\u00a0— все грузы важны");
   await act(async () => Array.from(host.querySelectorAll('button')).find(button => button.textContent?.trim() === 'Назад')!.click());
   expect(host.querySelector('[data-intro-enter]')).not.toBeNull();
   expect(start).not.toHaveBeenCalled();

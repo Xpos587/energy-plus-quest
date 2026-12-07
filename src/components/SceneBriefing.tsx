@@ -18,11 +18,12 @@ import { progressSteps } from "./stageProgress";
 import { useTextPages } from "./useTextPages";
 import styles from "./SceneInteraction.module.css";
 
+// Teo 05.12: an explicit «Назад, к …» so the only button is not mistaken for «next».
 const backLabels: Record<string, string> = {
-  carrier: "К выбору фуры",
-  loading: "К выбору места в кузове",
-  warehouse: "К выбору места на складе",
-  barge: "К погрузке на баржу",
+  carrier: "Назад, к выбору фуры",
+  loading: "Назад, к выбору места в кузове",
+  warehouse: "Назад, к выбору места на складе",
+  barge: "Назад, к погрузке на баржу",
 };
 import chrome from "./QuestChrome.module.css";
 
@@ -36,6 +37,7 @@ export function SceneBriefing({
   navigation = "pan",
   action,
   decisionContext,
+  story,
   onBack,
   onOpen,
   onReadingChange,
@@ -46,7 +48,6 @@ export function SceneBriefing({
   keepPanHint = false,
   showLeadOnChoice = true,
   conditionLabel = "Задание",
-  reminder,
 }: {
   title: string;
   currentStep?: number;
@@ -57,6 +58,8 @@ export function SceneBriefing({
   navigation?: "pan" | "zoom" | "fixed";
   action?: ReactNode;
   decisionContext?: ReactNode;
+  /** Scene story shown before the question (Teo 04.12: the question ends the text). */
+  story?: ReactNode;
   onBack?: () => void;
   onOpen?: () => void;
   onReadingChange?: (reading: boolean) => void;
@@ -69,12 +72,9 @@ export function SceneBriefing({
   /** Names what the hidden condition holds, e.g. «Куда везём?». */
   conditionLabel?: string;
   /** Persistent parcel context, shared with preview and result cards. */
-  reminder?: ReactNode;
 }) {
   usePageTitle(`${title} — Доставляем радость`);
   const { stopped } = useAmbientMotion();
-  // The stage count lives in the progress strip, so the reminder carries only
-  // what goes where and the current leg (R19).
   // A separate first-entry condition and optional rereading share the same pages.
   // The whole condition is already on the choice screen: no separate «Задание» to reopen.
   const conditionShown = showLeadOnChoice && paragraphs.length === 1;
@@ -125,7 +125,7 @@ export function SceneBriefing({
   }, [visible, current]);
   const backLabel =
     currentStep === 0
-      ? "К выбору подарка"
+      ? "Назад, к выбору подарка"
       : (
           // Teo 03.12: name the previous choice, not "К этапу «…»". Narrow phones show "← Назад";
           // the full name stays for screen readers.
@@ -312,10 +312,10 @@ export function SceneBriefing({
         data-testid="scene-question"
         inert={visible}
       >
-        {reminder}
         {!visible && showLeadOnChoice && paragraphs[0] && (
           <p className={styles.questionLead}>{paragraphs[0]}</p>
         )}
+        {story}
         <div className={styles.questionTop} data-choice-prompt>
           <p className={styles.questionPrompt}>{question}</p>
         </div>
@@ -438,7 +438,6 @@ export function SceneBriefing({
           className={styles.briefingCard}
           aria-label="Условие задания"
         >
-          {reminder}
           <section
             ref={body}
             aria-label="Текст условия"

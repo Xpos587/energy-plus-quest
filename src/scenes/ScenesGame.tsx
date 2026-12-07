@@ -1,6 +1,6 @@
 import { ChartLine, Heart, Zap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { DeliveryReminder, QuestHeader } from "../components/QuestShell";
+import { QuestHeader } from "../components/QuestShell";
 import shell from "../components/SceneShell.module.css";
 import { restoreArtworkFocus } from "../components/restoreArtworkFocus";
 import { ResultCopy } from "../components/ResultCopy";
@@ -18,14 +18,12 @@ import { prefetchImage } from "../game/imageAssets";
 import { useStoredState } from "../game/persistence";
 import type { Scores } from "../game/types";
 import { sceneChoiceImage } from "./artwork";
-import { recipientNames } from "./names";
 import { progressSteps } from "../components/stageProgress";
 import { choiceLabel } from "./choiceLabel";
 import { craneCaptions, craneFacts } from "./crane/artwork";
-import { CraneDecisionContext, CraneFacts } from "./crane/CraneDecisionContext";
+import { CraneDecisionContext } from "./crane/CraneDecisionContext";
 import { inventoryAlphabet } from "./inventory/alphabet";
 import { JourneyEnding } from "./JourneyEnding";
-import { LastmileDecisionContext } from "./lastmile/LastmileFacts";
 import { initialProgress, progressReducer, totalScores } from "./progress";
 import { SceneOutcomeArt } from "./SceneOutcomeArt";
 import type { SceneContext, SceneId } from "./types";
@@ -38,15 +36,13 @@ const scorePoints = [
 ] as const;
 type SceneBrief = {
   eyebrow: string;
-  route: (context: SceneContext) => string;
   goals: [energy: string, empathy: string, efficiency: string];
   places: (context: SceneContext) => Record<string, [name: string, detail: string]>;
 };
 const sceneBriefs: Partial<Record<SceneId, SceneBrief>> = {
   compact: {
     eyebrow: "Наряд на погрузку",
-    route: () => "Фура до склада в Лабытнанги",
-    goals: ["Погрузить быстро", "Довезти целым", "Не занять лишнее пространство"],
+    goals: ["Погрузить легко", "Довезти целым", "Сэкономить место"],
     // Titles name the highlighted place; previews reuse its artwork description.
     places: () => ({
       "place-1": ["Место 1", ""],
@@ -58,8 +54,7 @@ const sceneBriefs: Partial<Record<SceneId, SceneBrief>> = {
   },
   inventory: {
     eyebrow: "Карточка хранения",
-    route: () => "Склад в Лабытнанги, пару дней до баржи",
-    goals: ["Без лишних шагов", "Не потерять подарок", "Разместиться ближе к отгрузке"],
+    goals: ["Расположить удобно", "Сберечь силы сотрудников", "Сэкономить время перед отправкой"],
     places: ({ parcel }) => ({
       entrance: ["Рядом с зоной приемки", "Свободные ячейки у входа"],
       alphabet: ["В алфавитном порядке", `Стеллаж «${inventoryAlphabet[parcel].letter}»`],
@@ -69,15 +64,14 @@ const sceneBriefs: Partial<Record<SceneId, SceneBrief>> = {
   },
   crane: {
     eyebrow: "Погрузка на баржу",
-    route: () => "С причала на баржу — по Оби на Север",
-    goals: ["Берегите силы", "Позаботиться о людях", "Успейте к барже"],
+    goals: ["Сберечь силы", "Позаботиться о людях", "Успеть к барже"],
     places: () => Object.fromEntries(
-      Object.entries(craneFacts).map(([id, fact]) => [id, [optionTitles[id], fact.note]]),
+      // Teo 04.12: no generated note under the crane options — title only.
+      Object.keys(craneFacts).map((id) => [id, [optionTitles[id], ""]]),
     ),
   },
   lastmile: {
     eyebrow: "Последняя миля",
-    route: ({ recipient }) => `От причала в Новом Порту до ${recipientNames[recipient].genitive}`,
     goals: ["Без лишних трат", "Довезти лично", "Пройти болота"],
     places: () => ({
       helicopter: ["Вертолёт", "По воздуху"],
@@ -317,12 +311,12 @@ function ScenesSession({
     (state.sceneIndex > 0 && Object.keys(state.answers).length > 0)
       ? () => dispatch({ type: "BACK" })
       : onBackToCarrier;
-  const hasSeparateQuestion = scene.id === "compact" || scene.id === "lastmile";
-  const question = hasSeparateQuestion
+  const question = scene.id === "compact"
     ? (intro.at(-1) ?? title)
     : scene.id === "inventory"
       ? (intro[0].split(/(?<=\.)\s+/u).at(-1) ?? title)
-      : "Как погрузить подарок на баржу?";
+      // Teo 04.12: the last mile asks in these words, after its story.
+      : scene.id === "lastmile" ? "Какой транспорт выбрать для доставки подарка?" : "Как погрузить подарок на баржу?";
   const resultParagraphs =
     selected?.result.map((paragraph) =>
       scene.id === "inventory"
@@ -387,20 +381,16 @@ function ScenesSession({
               }))}
               navigation="fixed"
               question={question}
+              // Crane and last mile (Teo 04.12): one screen, the story first, the question at its end.
+              story={scene.id === "crane" || scene.id === "lastmile"
+                ? <CraneDecisionContext paragraphs={scene.id === "crane" ? intro : intro.slice(0, -1)} />
+                : undefined}
               decisionContext={
-                scene.id === "crane" || scene.id === "lastmile" ? (
-                  <>
-                    {scene.id === "crane" ? <CraneDecisionContext paragraphs={intro} /> : <LastmileDecisionContext />}
-                    {/* Last scene, tired players (05.11): the task is plain text, no goal icons. */}
-                    {/* Egor 25.11: say why the three icons are here. */}
-                    {scene.id === "crane" && <SceneGoals goals={brief!.goals} />}
-                  </>
-                ) : brief ? (
-                  <SceneGoals goals={brief.goals} />
-                ) : undefined
+                // Last scene, tired players (05.11): the task is plain text, no goal icons.
+                // Egor 25.11: say why the three icons are here.
+                brief && scene.id !== "lastmile" ? <SceneGoals goals={brief.goals} /> : undefined
               }
               onBack={back}
-              reminder={<DeliveryReminder state={context} route={brief?.route(context)} />}
               inspecting={!!pending}
               onOpen={() => setPendingId(undefined)}
               // Owner 20.11: one choice UI — the pins on the quay; no option buttons under the picture.
@@ -458,7 +448,6 @@ function ScenesSession({
           {pending && (
             <ChoiceInspection
               selectionKey={pending.id}
-              reminder={<DeliveryReminder state={context} route={brief?.route(context)} />}
               returnFocus={document.querySelector<HTMLElement>(`[data-hotspot="${pending.id}"]`)}
               title={scene.id === "inventory" ? places![pending.id][0] : optionTitles[pending.id]}
               cancelLabel={scene.id === "inventory" ? "К складу" : scene.id === "lastmile" ? "К транспорту" : "К причалу"}
@@ -471,7 +460,6 @@ function ScenesSession({
                 else { setPendingId(undefined); choose(pending.id); }
               }}
             >
-              {scene.id === "crane" && <CraneFacts id={pending.id as keyof typeof craneFacts} />}
             </ChoiceInspection>
           )}
           {resultVisible ? (
@@ -484,7 +472,6 @@ function ScenesSession({
               <div className={flow.resultStory}>
                 <ResultCopy
                   key={`${scene.id}:${selected.id}`}
-                  reminder={<DeliveryReminder state={context} route={brief?.route(context)} />}
                   title={brief && places ? (
                     // Teo 05.11: a plain line about what happened, no score verdict.
                     <span className={flow.compactVerdict} data-verdict="none" data-result-heading={selected.id}>

@@ -68,15 +68,12 @@ it.each(["helicopter", "rover", "robot", "pipe-carrier"])("last mile previews %s
   expect(host.querySelector('[data-testid="result-copy"]')).toBeNull();
   const card = host.querySelector('[data-choice-inspection]');
   expect(card).not.toBeNull();
-  expect(card?.querySelector('[data-delivery-reminder]')?.textContent).toContain("Хабта");
-  expect(card?.querySelector('[data-delivery-reminder] img')?.getAttribute('src')).toContain("boat");
   await act(async () => host.querySelector<HTMLButtonElement>('[data-choice-cancel]')!.click());
   expect(host.querySelector('[data-choice-inspection]')).toBeNull();
   expect(host.querySelector('[data-testid="result-copy"]')).toBeNull();
   await act(async () => vehicle.click());
   await act(async () => host.querySelector<HTMLButtonElement>('[data-choice-confirm]')!.click());
   expect(host.querySelector('[data-choice-inspection]')).toBeNull();
-  expect(host.querySelector('[data-result-reader] [data-delivery-reminder]')?.textContent).toContain("Хабта");
   expect(host.querySelector('[data-testid="result-copy"]')).not.toBeNull();
   expect(host.querySelectorAll('fieldset[aria-label="Изменение показателей"]')).toHaveLength(1);
 });

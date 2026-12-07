@@ -130,10 +130,10 @@ it.each([
       );
       expect(container.querySelector("dl")).toBeNull();
       for (const [id, values] of [
-        ["auto", ["+1", "+8", "+10"]],
-        ["wms", ["+9", "+9", "+10"]],
-        ["remote", ["+9", "+9", "+10"]],
-        ["pipe-carrier", ["0", "+5", "+2"]],
+        ["auto", ["1", "8", "10"]],
+        ["wms", ["9", "9", "10"]],
+        ["remote", ["9", "9", "10"]],
+        ["pipe-carrier", ["0", "5", "2"]],
       ] as const) {
         for (let beat = 0; beat < 30; beat++) {
           const condition = container.querySelector(

@@ -21,8 +21,8 @@ for (const [scene, choice] of [
         await briefing.getByRole("button", { name: /^(Далее|К выбору|К сцене)$/ }).click();
       }
       await page.locator(`[data-hotspot="${choice}"]`).click();
+      await page.locator("[data-choice-confirm]").click();
     }
-    await page.locator("[data-choice-confirm]").click();
     const footer = page.locator("[data-result-reader] footer");
     await expect(footer).toBeVisible({ timeout: 15000 });
     await page.evaluate(() => document.fonts.ready);

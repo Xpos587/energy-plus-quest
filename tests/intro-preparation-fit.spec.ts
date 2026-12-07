@@ -59,7 +59,7 @@ for (const [width, height] of [
           await page.locator(`[data-choice="${parcel}"]`).click();
           await expect(page.locator("[data-preparation-step]")).toHaveCount(0);
           await page
-            .getByRole("button", { name: "К выбору подарка", exact: true })
+            .getByRole("button", { name: "Назад, к выбору подарка", exact: true })
             .click();
           await expect(
             page.locator('[data-preparation-step="parcel"]'),

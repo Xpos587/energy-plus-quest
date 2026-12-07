@@ -45,10 +45,13 @@ export function progressReducer(
         : { ...state, sceneIndex: state.sceneIndex + 1, phase: "choice" };
     case "BACK": {
       if (state.phase === "choice") {
-        return state.sceneIndex === 0 ||
-          !state.answers[scenes[state.sceneIndex - 1].id]
-          ? state
-          : { ...state, sceneIndex: state.sceneIndex - 1, phase: "result" };
+        // Teo 05.12: «Назад» reopens the previous scene's choice, not its result.
+        if (state.sceneIndex === 0 || !state.answers[scenes[state.sceneIndex - 1].id]) return state;
+        const sceneIndex = state.sceneIndex - 1;
+        const kept = Object.fromEntries(
+          scenes.slice(0, sceneIndex).filter(({ id }) => state.answers[id] !== undefined).map(({ id }) => [id, state.answers[id]]),
+        );
+        return { ...state, sceneIndex, phase: "choice", answers: kept };
       }
       // Revising a choice invalidates it and all downstream answers, not just the displayed total.
       const answers = Object.fromEntries(

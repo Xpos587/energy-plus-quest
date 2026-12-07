@@ -1,44 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { openCarrier, pickCarrier } from "./helpers/open-preparation";
 
-test("automatic inspection uses the manual desktop card shell without zooming the map", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await openCarrier(page, "professional", "arseniy", "boat");
-  await pickCarrier(page, "near");
-  const manual = await page.locator("[data-choice-inspection]").boundingBox();
-  await page.locator("[data-choice-cancel]").click();
-  await expect(page.locator("[data-map-viewport]")).toHaveAttribute(
-    "data-map-scale",
-    "1",
-  );
-  const scale = "1";
-  await pickCarrier(page, "express");
-  const automatic = await page
-    .locator("[data-choice-inspection]")
-    .boundingBox();
-  expect(automatic?.width).toBeCloseTo(manual?.width, 0);
-  expect(automatic?.x).toBeCloseTo(manual?.x, 0);
-  await expect(page.locator("[data-map-viewport]")).toHaveAttribute(
-    "data-map-scale",
-    scale,
-  );
-  await expect(page.locator("[data-choice-confirm]")).toBeInViewport({
-    ratio: 1,
-  });
-  await page.locator("[data-choice-confirm]").click();
-  const icon = page.locator("[data-score-delta] svg").first();
-  expect((await icon.boundingBox())?.width).toBeGreaterThanOrEqual(22);
-});
-
 for (const [width, height] of [
   [320, 568],
   [390, 844],
   [844, 390],
   [1440, 900],
 ]) {
-  for (const id of ["old", "near", "crew", "old4", "express"]) {
+  // Express (auto-pick) has no card since Teo 05.12.
+  for (const id of ["old", "near", "crew", "old4"]) {
     test(`${id} cancel, result, return and Compact preserve choices at ${width}x${height}`, async ({
       page,
     }) => {

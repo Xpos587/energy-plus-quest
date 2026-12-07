@@ -108,31 +108,3 @@ it("pages every paragraph, keeps the question visible and allows rereading", asy
   }
 });
 
-it("reminds what goes to whom and the current leg", async () => {
-  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  const element = document.createElement("div");
-  const root = createRoot(element);
-  const text = async (currentStep: number) => {
-    await act(async () =>
-      root.render(
-        <SceneBriefing
-          title="Сцена"
-          currentStep={currentStep}
-          paragraphs={["Груз прибыл."]}
-          question="Что дальше?"
-          reminder={<span data-delivery-reminder>Лодка для Хабта · Плыть</span>}
-        />,
-      ),
-    );
-    return element.querySelector("[data-delivery-reminder]")?.textContent;
-  };
-  try {
-    // The shared reminder is rendered unchanged, independently of the progress strip.
-    expect(await text(0)).toBe("Лодка для Хабта · Плыть");
-    expect(await text(3)).toBe("Лодка для Хабта · Плыть");
-    expect(await text(4)).toBe("Лодка для Хабта · Плыть");
-  } finally {
-    await act(async () => root.unmount());
-    vi.unstubAllGlobals();
-  }
-});

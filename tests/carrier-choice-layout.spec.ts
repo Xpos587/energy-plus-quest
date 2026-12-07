@@ -56,15 +56,5 @@ for (const [width, height] of [
       await page.locator("[data-choice-cancel]").click();
       await expect(button).toBeFocused();
     }
-    await pickCarrier(page, "express");
-    await expect(page.locator("[data-choice-inspection]")).toContainText(
-      "Подобрать фуру автоматически",
-    );
-    await page.locator("[data-choice-cancel]").click();
-    await page.getByRole("button", { name: "Задание", exact: true }).click();
-    await expect(page.locator("[data-scene-briefing]")).toHaveAttribute(
-      "data-reading",
-      "true",
-    );
   });
 }

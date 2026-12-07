@@ -10,11 +10,10 @@ export const scoreItems = [
   { key: "efficiency", label: "Эффективность", icon: ChartLine },
 ] as const;
 
-const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
-
 export function ScoreDelta({ scores }: { scores: Scores }) {
   // 01.12 (Федя): show each stage on the same 0–10 scale as the certificate.
   // Stored scores stay signed so route totals and player classification are unchanged.
+  // Teo 05.12: no «+» — the 0…10 scale has no negatives.
   return (
     <fieldset className={styles.scoreDelta} data-score-delta aria-label="Изменение показателей">
       {scoreItems.map((item) => {
@@ -32,7 +31,7 @@ export function ScoreDelta({ scores }: { scores: Scores }) {
                 data-positive={points > 0}
                 data-neutral={points === 0}
               >
-                {signed(points)}
+                {points}
               </strong>
             </span>
             <em className={styles.deltaLabel}>{item.label}</em>

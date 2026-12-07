@@ -1,11 +1,2 @@
 .story { display: grid; gap: 6px; margin: 0 0 4px; }
 .context { margin: 0; font-size: var(--type-support, 16px); line-height: 1.35; color: #082946; }
-.card { display: grid; gap: 16px; min-width: 0; color: #082946; }
-.note { margin: 0; font-size: 16px; line-height: 1.4; }
-@media (orientation: portrait) and (max-height: 700px) {
-  .card { gap: 8px; }
-  .note { font-size: 14px; line-height: 1.35; }
-}
-/* Owner 20.11 («плывёт»): switching pins must not move the card or resize the quay above it.
-   Title and note each hold two lines, the longest any way needs. */
-:global([data-choice-inspection]):has(.card) h3 { min-height: 2lh; }

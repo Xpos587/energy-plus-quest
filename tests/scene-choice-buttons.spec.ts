@@ -39,6 +39,10 @@ for (const [scene, ids] of Object.entries(choices)) {
         await expect(page.locator('[data-result-reader]')).toBeVisible();
         await expect(page.locator('[data-result-heading]')).toHaveAttribute('data-result-heading', id);
         await page.getByRole('button', { name: 'Изменить выбор', exact: true }).click();
+      } else if (scene === 'carrier' && id === 'express') {
+        // Auto-pick opens the result directly (Teo 05.12).
+        await expect(page.locator('[data-result-reader]')).toBeVisible();
+        await page.getByRole('button', { name: /К машинам|Назад к машинам/ }).click();
       } else {
         await expect(page.locator('[data-choice-confirm]')).toBeVisible();
         await expect(page.locator('[data-result-reader]')).toHaveCount(0);
@@ -48,7 +52,7 @@ for (const [scene, ids] of Object.entries(choices)) {
     }
     await page.screenshot({ path: `.tmp-work/choice-buttons/${scene}-${info.project.name}.png` });
     await page.locator(`[${attr}="${ids.at(-1)}"]`).click();
-    if (scene !== 'lastmile') await page.locator('[data-choice-confirm]').click();
+    if (scene !== 'lastmile' && !(scene === 'carrier' && ids.at(-1) === 'express')) await page.locator('[data-choice-confirm]').click();
     await expect(page.locator('[data-result-reader]')).toBeVisible({ timeout: 20_000 });
     await page.getByRole('button', { name: /Изменить выбор|К машинам|Назад к машинам/ }).click();
     await expect(condition).not.toBeVisible();

@@ -63,12 +63,9 @@ for (const [width, height] of [
     await expect(card).toHaveCount(0);
     await expect(page.locator('[data-carrier-choice="near"]')).toBeFocused();
 
-    // Auto-select explains itself before confirmation, then leads to loading.
+    // Teo 05.12: auto-select opens its result directly, without a card.
     await pickCarrier(page, "express");
-    await expect(card.locator("h3")).toHaveText("Подобрать фуру автоматически");
-    await expect(card).toContainText("Как такси, только для грузов");
-    await expect(page.locator("[data-speedometer]")).toHaveCount(0);
-    await page.locator("[data-choice-confirm]").click();
+    await expect(card).toHaveCount(0);
     await expect(
       page.locator('[data-layout="result"][data-carrier="express"]'),
     ).toBeVisible();
@@ -114,8 +111,8 @@ test("reduced-motion map repaints on changes, not while idle", async ({ page }) 
   await page.setViewportSize({ width: 844, height: 390 });
   await expect.poll(paints).toBeGreaterThan(panned);
   await expect(page.locator("[data-city-plate]")).toHaveAttribute("data-city-plate", "wide");
-  await pickCarrier(page, "express");
-  await expect(page.locator('[data-choice-inspection="express"]')).toBeVisible();
+  await pickCarrier(page, "near");
+  await expect(page.locator('[data-choice-inspection="near"]')).toBeVisible();
   const selected = await paints();
   await page.locator("[data-choice-cancel]").click();
   await expect.poll(paints).toBeGreaterThan(selected);

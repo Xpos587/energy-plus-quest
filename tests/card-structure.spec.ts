@@ -23,9 +23,6 @@ for (const [width, height] of [[1440, 900], [1280, 720]]) {
       const card = page.getByTestId('scene-question');
       const world = (await page.locator('[data-scene-world]').boundingBox())!;
       expect(world.x + world.width).toBeLessThanOrEqual((await card.boundingBox())!.x + 1);
-      const image = card.locator('[data-delivery-reminder] img');
-      await expect(image).toHaveCSS('object-fit', 'cover');
-      expect(await image.evaluate(n => parseFloat(getComputedStyle(n).borderRadius))).toBeGreaterThanOrEqual(6);
       for (const button of await card.locator('[data-choice-navigation] button').all()) {
         expect(await button.evaluate(n => parseFloat(getComputedStyle(n).borderTopWidth))).toBeGreaterThanOrEqual(1);
         expect(await button.evaluate(n => getComputedStyle(n).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
@@ -50,8 +47,7 @@ for (const [width, height] of [[1440, 900], [1280, 720]]) {
       await expect(page.locator('[data-choice-confirm]')).toBeInViewport({ ratio: .99 });
       if (scene === 'crane') {
         await expect(inspection).toHaveCSS('justify-content', 'flex-start');
-        await expect(page.locator('[data-crane-facts] dl')).toHaveCount(0); // owner 26.11: no readout plate
-        await expect(page.locator('[data-crane-facts] > p')).toHaveCSS('border-left-width', '0px');
+        await expect(page.locator('[data-crane-facts]')).toHaveCount(0); // Teo 04.12: no note under the option title
       }
     }
   });
@@ -60,7 +56,6 @@ for (const [width, height] of [[1440, 900], [1280, 720]]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await openCarrier(page, 'professional', 'khor', 'socks');
     await pickCarrier(page, 'express');
-    await page.locator('[data-choice-confirm]').click();
     const footer = page.locator('[data-result-reader] footer');
     await expect(footer).toBeInViewport({ ratio: .99 });
     const pages = [];

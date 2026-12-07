@@ -31,16 +31,13 @@ it("every context and option can be revised, completed and traversed backwards w
         }
         expect(state.finished).toBe(true);
         expect(reduce(state, { type: "NEXT" })).toEqual(state);
+        // Teo 05.12: each «Назад» reopens a choice (never a result), dropping that answer.
         for (let index = remainingScenes.length - 1; index >= 0; index--) {
           state = reduce(state, { type: "BACK" });
           expect(state.finished).toBe(false);
+          expect(state.sceneIndex).toBe(index);
           expect(state.phase).toBe("choice");
           expect(state.answers[remainingScenes[index].id]).toBeUndefined();
-          if (index > 0) {
-            state = reduce(state, { type: "BACK" });
-            expect(state.sceneIndex).toBe(index - 1);
-            expect(state.phase).toBe("result");
-          }
         }
         expect(state).toEqual(initialProgress);
         expect(totalScores(state, remainingScenes, context)).toEqual({ energy: 0, empathy: 0, efficiency: 0 });

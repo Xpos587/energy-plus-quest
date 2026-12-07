@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { SoftGlow } from "../SoftGlow";
-import { contourBox } from "./camera";
 import drawing from "./segmentedContours.json";
 import styles from "./LastmileZones.module.css";
 
@@ -12,22 +11,13 @@ type Props = {
 };
 const ids = ["helicopter", "rover", "robot", "pipe-carrier"] as const;
 
-/** Centre and radius of a contour. */
-function bounds(path: string) {
-  const { x, y, w, h } = contourBox(path);
-  return { cx: x + w / 2, cy: y + h / 2, r: Math.max(w, h) / 2 };
-}
-// Preferred ring floor in plate px; nearby vehicles can cap it without shrinking tap targets.
-const ringMin = 82;
-
 /**
  * The vehicles themselves are the tap targets, without name tags. Untried vehicles
- * breathe with a soft ring; pointing at one (mouse or keyboard) lights it with a glow around its
+ * breathe with the same soft light around their own shape (owner 07.12: rings felt foreign); pointing at one (mouse or keyboard) lights it with a glow around its
  * shape — the rest of the map is never darkened (03.11: highlight the choice, don't hide the others).
  * Contours are in plate px of the one wide drawing.
  */
 export function LastmileZones({ selectedId, onSelect, focusedId, onFocusChange }: Props) {
-  const centres = ids.map(id => bounds(drawing.regions[id].path));
   const root = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState<string[]>([]);
   const [keyboardId, setKeyboardId] = useState<string>();
@@ -51,15 +41,10 @@ export function LastmileZones({ selectedId, onSelect, focusedId, onFocusChange }
       <svg className={styles.drawing} viewBox={`0 0 ${drawing.width} ${drawing.height}`} focusable="false">
         {lit && <SoftGlow className={styles.glow} data-lastmile-glow={lit} d={drawing.regions[lit as typeof ids[number]].path} />}
         {ids.map((id, i) => {
-          const b = centres[i];
-          const nearest = Math.min(...centres.filter(other => other !== b)
-            .map(other => Math.hypot(b.cx - other.cx, b.cy - other.cy)));
-          // Reserve a gap at breathe's 1.15x peak.
-          const radius = Math.min(Math.max(b.r * .8, ringMin), nearest * .48 / 1.15);
           const idle = !lit && !selectedId && !seen.includes(id);
           return (
             <g key={id} data-lastmile-object={id} data-active={selectedId === id} data-focused={focusedId === id || undefined}>
-              {idle && <circle className={styles.ripple} data-lastmile-ripple={id} cx={b.cx} cy={b.cy} r={radius} style={{ animationDelay: `${i * .7}s` }} />}
+              {idle && <SoftGlow className={styles.ripple} data-lastmile-ripple={id} d={drawing.regions[id].path} style={{ animationDelay: `${i * .7}s` }} />}
               <path
                 className={styles.zone}
                 data-lastmile-zone={id}

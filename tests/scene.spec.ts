@@ -18,7 +18,7 @@ test("preparation keeps selections and progress visible as the story advances", 
     "aria-label",
     "Этап 1 из 5: Перевозчик",
   );
-  await page.getByRole("button", { name: "К выбору подарка" }).click();
+  await page.getByRole("button", { name: "Назад, к выбору подарка" }).click();
   await expect(
     page.getByRole("heading", { name: "Что отправим Майме?" }),
   ).toBeVisible();
@@ -44,10 +44,10 @@ test("city map plays behind five distinct carrier choices", async ({
 
 for (const [id, scores] of [
   ["old", ["0", "-3", "-3"]],
-  ["near", ["+1", "0", "-2"]],
-  ["crew", ["-3", "+3", "+4"]],
+  ["near", ["1", "0", "-2"]],
+  ["crew", ["-3", "3", "4"]],
   ["old4", ["0", "-3", "-3"]],
-  ["express", ["-1", "+5", "+5"]],
+  ["express", ["-1", "5", "5"]],
 ] as const) {
   test(`${id} confirms the approved score and permits a revised carrier choice`, async ({
     page,

@@ -130,7 +130,7 @@ test("reload checkpoints and an upstream gift change never retain discarded deci
     .getByRole("button", { name: "Назад к машинам", exact: true })
     .click();
   await page
-    .getByRole("button", { name: "К выбору подарка", exact: true })
+    .getByRole("button", { name: "Назад, к выбору подарка", exact: true })
     .click();
   await expect(page.locator('[data-preparation-step="parcel"]')).toBeVisible();
   await page.locator('[data-choice="socks"]').click();
@@ -161,7 +161,6 @@ test("reload checkpoints and an upstream gift change never retain discarded deci
     scores: { energy: 0, empathy: 0, efficiency: 0 },
   });
   await pickCarrier(page, "express");
-  await page.locator("[data-choice-confirm]").click();
   await proceed(page, "Перейти к погрузке");
   await expect.poll(async () => (await saved(page)).answers).toEqual({});
 

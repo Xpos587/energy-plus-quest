@@ -11,7 +11,7 @@
   max-height: clamp(108px, 16dvh, 156px);
   overflow: hidden;
   color: #173851;
-  font-size: 22px;
+  font-size: var(--type-body);
   line-height: 1.3;
 }
 .reading p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -38,7 +38,7 @@
 .completion { color: #075d9b; font-size: 16px; font-weight: 600; }
 .reader button:focus-visible { filter: brightness(.85); }
 @media (max-width: 750px) {
-  .reading { max-height: clamp(94px, 18dvh, 132px); font-size: 18px; line-height: 1.3; }
+  .reading { max-height: clamp(94px, 18dvh, 132px); line-height: 1.3; }
   .footer { gap: 6px; }
   .footer [data-score-delta] { gap: 3px; }
   .footer [data-score-delta] strong { font-size: 20px; }
@@ -50,7 +50,7 @@
 }
 @media (max-height: 450px) {
   .reader { gap: 4px; }
-  .reading { max-height: 48px; font-size: 18px; line-height: 1.3; }
+  .reading { max-height: 48px; line-height: 1.3; }
   .readingNavigation { min-height: 22px; font-size: 13px; }
 }
 
@@ -83,7 +83,9 @@
 }
 @media (max-width: 600px) {
   /* Two actions share the available row; large text can wrap either to a full row. */
-  .reader .footer { display: flex; flex-wrap: wrap; }
-  .reader .resultFeedback { order: -1; flex-basis: 100%; }
+  /* Teo 04.12, forward first: lines stack bottom-up, so wrapped actions put
+     the next step on top; one shared row keeps back left, next right. */
+  .reader .footer { display: flex; flex-wrap: wrap-reverse; }
+  .reader .resultFeedback { order: 1; flex-basis: 100%; }
   .reader .footer button { flex: 1 1 14em; }
 }

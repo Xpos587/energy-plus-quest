@@ -87,7 +87,7 @@ test("a pending carrier answer survives resizing without committing", async ({ p
   // The carrier condition lives on the choice screen itself (no separate «Задание» reread since 25.11).
   await openCarrier(page);
   await expect(page.getByTestId("scene-question")).toBeVisible();
-  await pickCarrier(page, "express");
+  await pickCarrier(page, "crew");
   await page.setViewportSize({ width: 844, height: 390 });
   await expectTouchTarget(page.locator("[data-choice-confirm]"), page);
   await expect(page.locator("[data-choice-inspection]")).toBeVisible();
@@ -95,6 +95,6 @@ test("a pending carrier answer survives resizing without committing", async ({ p
   await expectTouchTarget(page.locator("[data-choice-confirm]"), page);
   await expect(page.locator("[data-choice-inspection]")).toBeVisible();
   await page.locator("[data-choice-inspection] h3").press("Escape");
-  await expect(page.locator('[data-carrier-choice="express"]')).toBeFocused();
+  await expect(page.locator('[data-carrier-choice="crew"]')).toBeFocused();
   await expect(page.getByTestId("scene-question")).toBeVisible();
 });
