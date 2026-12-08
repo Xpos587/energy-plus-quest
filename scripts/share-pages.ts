@@ -65,7 +65,7 @@ export function sharePage(rank: string, pageUrl: string, assets: SharePageAssets
 @font-face{font-family:"Roboto Condensed";src:url(${assets.regular}) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Roboto Condensed";src:url(${assets.bold}) format("woff2");font-weight:700;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 16px;background:#edf3f8;color:#123750;font-family:"Roboto Condensed",Verdana,sans-serif;text-align:center}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 24px;background:#edf3f8;color:#123750;font-family:"Roboto Condensed",Verdana,sans-serif;text-align:center}
 main{width:min(1040px,100%);display:grid;justify-items:center;gap:32px}
 .certificate{position:relative;width:100%;display:grid;align-items:center;gap:clamp(24px,4vw,48px);padding:clamp(36px,5vw,64px) clamp(24px,5vw,64px);background:#fffdf7;border:4px solid #07629c;box-shadow:inset 0 0 0 8px #fffdf7,inset 0 0 0 9px #07629c,0 24px 64px rgb(18 55 80/.14)}
 .certificate::before{--d:clamp(22px,3vw,32px);content:"";position:absolute;inset:calc(var(--d)/-2 - 2px);pointer-events:none;background:${diamond} 0 0/var(--d) no-repeat,${diamond} 100% 0/var(--d) no-repeat,${diamond} 0 100%/var(--d) no-repeat,${diamond} 100% 100%/var(--d) no-repeat}
