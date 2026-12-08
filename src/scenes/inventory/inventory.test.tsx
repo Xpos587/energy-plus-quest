@@ -29,6 +29,8 @@ describe("inventoryScene", () => {
       text
         .replaceAll("(сюрприза)", names.genitive)
         .replaceAll("(сюрприз)", names.accusative)
+        .replaceAll("(Подарок)", names.accusative[0].toUpperCase() + names.accusative.slice(1))
+        .replaceAll("(его)", { он: "его", она: "ее", они: "их" }[names.pronoun])
         .replaceAll("(подарок)", names.accusative)
         .replaceAll("(подарке)", names.prepositional)
         .replaceAll("(подарка)", names.genitive)

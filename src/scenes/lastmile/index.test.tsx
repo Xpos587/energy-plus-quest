@@ -2,9 +2,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { lastmileScene, pipeCarrierResult } from "./index";
 import { LastmileZones } from "./LastmileZones";
-it("untried vehicles breathe with a glow around their own shape, not a ring", () => {
+it("untried vehicles get one level row of arrows, not rings (Teo 07–08.12)", () => {
   const markup = renderToStaticMarkup(<LastmileZones />);
-  expect(markup.match(/<path[^>]*data-lastmile-ripple=/g)).toHaveLength(4);
+  const tops = [...markup.matchAll(/data-lastmile-arrow="[^"]+" style="left:[\d.]+%;top:([\d.]+)%/g)].map((m) => m[1]);
+  expect(tops).toHaveLength(4);
+  expect(new Set(tops).size).toBe(1);
   expect(markup).not.toContain("<circle");
 });
 for (const recipient of ["alva","khor","arseniy"] as const) for (const parcel of ["boat","camera","socks"] as const) {

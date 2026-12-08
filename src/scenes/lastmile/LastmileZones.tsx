@@ -10,10 +10,24 @@ type Props = {
   onFocusChange?: (id: string | undefined) => void;
 };
 const ids = ["helicopter", "rover", "robot", "pipe-carrier"] as const;
+// Teo 07.12 picked the arrows; 08.12 «подровнять»: one level row of arrows, each over the
+// vehicle body (area centroid, not bbox — the rotor and tail skew that), bouncing in unison.
+const arrowRowY = 1232;
+const arrowX = Object.fromEntries(ids.map((id) => {
+  const n = drawing.regions[id].path.match(/-?\d+(\.\d+)?/g)!.map(Number);
+  let area = 0, cx = 0;
+  for (let i = 0; i < n.length; i += 2) {
+    const [x1, y1, x2, y2] = [n[i], n[i + 1], n[(i + 2) % n.length], n[(i + 3) % n.length]];
+    const c = x1 * y2 - x2 * y1;
+    area += c; cx += (x1 + x2) * c;
+  }
+  return [id, cx / (3 * area)];
+})) as Record<typeof ids[number], number>;
 
 /**
- * The vehicles themselves are the tap targets, without name tags. Untried vehicles
- * breathe with the same soft light around their own shape (owner 07.12: rings felt foreign); pointing at one (mouse or keyboard) lights it with a glow around its
+ * The vehicles themselves are the tap targets, without name tags. Untried vehicles get a
+ * bouncing arrow above them (Teo 07.12; the white breathing glow was invisible on the
+ * light concrete). Pointing at one (mouse or keyboard) lights it with a glow around its
  * shape — the rest of the map is never darkened (03.11: highlight the choice, don't hide the others).
  * Contours are in plate px of the one wide drawing.
  */
@@ -36,15 +50,13 @@ export function LastmileZones({ selectedId, onSelect, focusedId, onFocusChange }
     return () => { stage.removeEventListener("focusin", on); stage.removeEventListener("focusout", off); };
   }, []);
   const lit = selectedId ?? keyboardId ?? focusedId;
+  const untried = ids.filter((id) => !lit && !selectedId && !seen.includes(id));
   return (
     <div ref={root} className={styles.overlay} data-lastmile-annotations data-lastmile-selection={selectedId} data-lastmile-lit={lit} aria-hidden="true">
       <svg className={styles.drawing} viewBox={`0 0 ${drawing.width} ${drawing.height}`} focusable="false">
         {lit && <SoftGlow className={styles.glow} data-lastmile-glow={lit} d={drawing.regions[lit as typeof ids[number]].path} />}
-        {ids.map((id, i) => {
-          const idle = !lit && !selectedId && !seen.includes(id);
-          return (
+        {ids.map((id) => (
             <g key={id} data-lastmile-object={id} data-active={selectedId === id} data-focused={focusedId === id || undefined}>
-              {idle && <SoftGlow className={styles.ripple} data-lastmile-ripple={id} d={drawing.regions[id].path} style={{ animationDelay: `${i * .7}s` }} />}
               <path
                 className={styles.zone}
                 data-lastmile-zone={id}
@@ -57,9 +69,11 @@ export function LastmileZones({ selectedId, onSelect, focusedId, onFocusChange }
                 vectorEffect="non-scaling-stroke"
               />
             </g>
-          );
-        })}
+        ))}
       </svg>
+      {untried.map((id) => (
+        <span key={id} className={styles.arrow} data-lastmile-arrow={id} style={{ left: `${(arrowX[id] / drawing.width) * 100}%`, top: `${(arrowRowY / drawing.height) * 100}%` }} />
+      ))}
     </div>
   );
 }

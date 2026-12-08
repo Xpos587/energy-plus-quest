@@ -48,9 +48,9 @@ for (const [width, height] of [[320, 568], [320, 960], [360, 640], [360, 800], [
     expect(view.top).toBeLessThanOrEqual(0.5);
     expect(view.left + view.planeWidth).toBeGreaterThanOrEqual(view.width - 0.5);
     expect(view.top + view.planeHeight).toBeGreaterThanOrEqual(view.height - 0.5);
-    // Vehicle names must not cover the drawing; untried vehicles breathe with a glow around their own shape.
+    // Vehicle names must not cover the drawing; untried vehicles get an arrow each (Teo 07.12).
     await expect(stage.locator('[data-lastmile-label]')).toHaveCount(0);
-    await expect(stage.locator('path[data-lastmile-ripple]')).toHaveCount(4);
+    await expect(stage.locator('[data-lastmile-arrow]')).toHaveCount(4);
     if (portraitPhone) {
       const buttons = await stage.locator('button[data-hotspot]').evaluateAll(nodes => nodes.map(node => {
         const box = node.getBoundingClientRect();

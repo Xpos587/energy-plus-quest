@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { resultHeading } from "./resultHeadings";
 
-it("names the pipe carriers' limit in the heading (Teo, 05.11)", () => {
-  expect(resultHeading("lastmile", "pipe-carrier", "camera")).toMatch(/до берега — да, через речку — нет/i);
+it("uses the Notion heading for the pipe carrier (01.12)", () => {
+  expect(resultHeading("lastmile", "pipe-carrier", "camera")).toMatch(/^Не всё пошло по плану$/);
 });
