@@ -74,7 +74,7 @@ test("city truck inspection shows qualitative pace and the model year", async ({
   await expect(page.locator("[data-map-surface]")).toHaveAttribute("data-motion-reason", "ready");
   await pickCarrier(page, "near");
   const inspection = page.locator('[data-carrier-inspection="near"]');
-  await expect(inspection).toContainText("Очень медленно");
+  await expect(inspection).toContainText("Не спеша");
   await expect(inspection).toContainText(String(carrierFacts.near.buildYear));
 });
 

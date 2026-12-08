@@ -32,7 +32,7 @@ test("map teaches zoom once, previews a truck, and returns to the overview", asy
   await expect(hint).toHaveCount(0);
   const card = page.locator('[data-carrier-inspection="near"]');
   await expect(card).toBeVisible();
-  await expect(card).toContainText("Очень медленно");
+  await expect(card).toContainText("Не спеша");
   await expect(card).toContainText("2021");
   await expect(page.locator('[data-layout="result"]')).toHaveCount(0);
   const reset = page.getByRole("button", {

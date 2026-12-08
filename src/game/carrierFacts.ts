@@ -33,7 +33,7 @@ export const carrierFacts: Record<
     imageAlt: "Синий тягач с полуприцепом на городской дороге",
     citySpeedKmh: 14,
     buildYear: 2021,
-    pace: "Очень медленно",
+    pace: "Не спеша",
   },
   crew: {
     label: "Зелёная фура",
@@ -47,6 +47,6 @@ export const carrierFacts: Record<
     imageAlt: "Жёлтый тягач с полуприцепом на городской дороге",
     citySpeedKmh: 28,
     buildYear: 2013,
-    pace: "Не спеша",
+    pace: "Нормальный",
   },
 };
