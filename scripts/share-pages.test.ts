@@ -24,7 +24,7 @@ test("share page is the sender's certificate in third person with absolute previ
   expect(certificate).toContain(`src="${assets.art}"`);
   expect(certificate).not.toMatch(/<a\b|<button\b/);
   /* One quiet CTA, outside the certificate. */
-  expect(html.match(/<a\b[^>]*>[^<]*<\/a>/g)).toEqual(['<a class="cta" href="../../">Пройти игру самому</a>']);
+  expect(html.match(/<a\b[^>]*>[^<]*<\/a>/g)).toEqual(['<a class="cta" href="../../?start">Пройти игру самому</a>']);
   expect(html).not.toMatch(/(^|[^а-яё])(Я|какой логист вы)(?![а-яё])/u);
   expect(shareCards.map((card) => card.id)).toEqual([
     "student-future", "student-energy", "student-empathy", "student-efficiency",

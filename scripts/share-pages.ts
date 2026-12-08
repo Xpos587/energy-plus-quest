@@ -97,7 +97,7 @@ h1::after{margin-left:-.08em;transform:scaleX(-1)}
 </div>
 <img class="art" src="${assets.art}" width="720" height="720" alt="">
 </article>
-<a class="cta" href="../../">Пройти игру самому</a>
+<a class="cta" href="../../?start">Пройти игру самому</a>
 </main>
 </body>
 </html>

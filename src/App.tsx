@@ -59,7 +59,14 @@ function Game() {
     (v): v is boolean => typeof v === "boolean",
   );
   // false = closed; otherwise the intro page to open (-1 cover, 1 route sheet).
-  const [introOpen, setIntroOpen] = useState<false | number>(false);
+  // Grisha 08.12: «Пройти игру самому» on a shared certificate (?start) always opens the cover, even for a returning player.
+  const [introOpen, setIntroOpen] = useState<false | number>(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("start")) return false;
+    url.searchParams.delete("start");
+    window.history.replaceState(window.history.state, "", url);
+    return -1;
+  });
   const [carrierToFocus, setCarrierToFocus] = useState<CarrierId>();
   const navigate = (action: GameAction) => {
     setCarrierToFocus(
