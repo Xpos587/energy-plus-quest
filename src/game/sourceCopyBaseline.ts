@@ -21,6 +21,7 @@ export const sourceCopy = {
     near: { heading: "", body: paragraph("512D2AEE").replace(/^Близко — не значит быстро! /u, "").replace("на 3 дня", "на три дня") },
     // Heading «Два водителя лучше одного!» is shown above (carrierHeadings); repeating it in the body read twice (owner 07.12).
     crew: { heading: "", body: "Перевозчик предоставил вам фуру сразу с двумя водителями. Они работали посменно, поэтому машина почти не останавливалась и добралась до Лабытнанги на три дня раньше срока. Правда, такая перевозка обошлась дороже обычной, так что на следующих этапах вам лучше сэкономить." },
-    express: { heading: "", body: [paragraph("7E9315CC"), paragraph("46FE90C1")].join("\n\n") },
+    // Teo 08.12 (chat): this screen was never reviewed in Notion; his text replaces the scenario copy.
+    express: { heading: "", body: "Выбрать машину помогла цифровая платформа Express.\n\nExpress – как агрегатор такси, но для промышленности, он выбирает самое выгодное предложение от проверенных перевозчиков и формирует нужные документы.\n\nВ итоге, {parcel} доставила компания с высоким рейтингом, двумя водителями в фуре и подходящей стоимостью – теперь подарок приедет к {recipientDative} на неделю раньше." },
   },
 } as const;

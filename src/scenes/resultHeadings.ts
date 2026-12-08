@@ -24,7 +24,7 @@ export const carrierHeadings: Record<string, string> = {
   old4: "Внимание, поломка!",
   near: "Близко — не значит быстро",
   crew: "Два водителя лучше одного!",
-  express: "Платформа выбрала — на неделю раньше",
+  express: "Настоящий экспресс!",
 };
 // The truck outcome depends on the parcel.
 const compactHeadings: Record<ParcelId, Record<string, string>> = {
