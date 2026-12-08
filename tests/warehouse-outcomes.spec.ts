@@ -22,7 +22,7 @@ const branches = [
   {
     id: "alphabet",
     score: [-3, 0, -1],
-    copy: "зона отгрузки находится рядом с началом алфавита",
+    copy: "оказались в разных концах склада",
   },
   { id: "keeper", score: [1, 4, -3], copy: "не рассказал" },
   { id: "wms", score: [4, 4, 5], copy: "Система выбрала оптимальное место — ближе к зоне отгрузки" },
@@ -90,7 +90,7 @@ for (const width of [320, 390]) {
             page.locator(
               `[data-score-key="${["energy", "empathy", "efficiency"][i]}"] strong`,
             ),
-          ).toHaveText(String(score));
+          ).toHaveText(String(score + 5)); // ScoreDelta shows the 0–10 scale (Teo 01.12)
         }
         await expect(
           page.getByRole("button", { name: "Погрузка на баржу", exact: true }),
