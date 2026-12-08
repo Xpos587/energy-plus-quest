@@ -23,6 +23,8 @@ const arrowX = Object.fromEntries(ids.map((id) => {
   }
   return [id, cx / (3 * area)];
 })) as Record<typeof ids[number], number>;
+// Owner 08.12: the helicopter's arrow points at the rotor hub (measured from the revision-31 rotor sprite: the pixel opaque in every frame).
+arrowX.helicopter = 587;
 
 /**
  * The vehicles themselves are the tap targets, without name tags. Untried vehicles get a
