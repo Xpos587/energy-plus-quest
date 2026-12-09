@@ -16,7 +16,7 @@ export function lastmileFlightImage(context: SceneContext) {
   return `${lastmileRigRevision}/flight-${gift}${recipient}-tall.webp`;
 }
 
-// revision-19 (03.12: robot-parcel-bow — объёмный бант, правка Гриши): sunny closeups approved 16.11 (rover, ground helicopter, robot) on the R5 bog/tundra; one rover plate for all recipients.
+// revision-19 (03.12: robot-parcel-bow — объемный бант, правка Гриши): sunny closeups approved 16.11 (rover, ground helicopter, robot) on the R5 bog/tundra; one rover plate for all recipients.
 const lastmileOutcomeRevision = 'scene-art/lastmile-family-v1/revision-19';
 
 export function lastmileOutcomeImage(option: string, context: SceneContext) {

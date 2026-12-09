@@ -74,7 +74,7 @@ test("edit numbers independently, drag, undo, save, reload and import coordinate
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("compact-layout-v1.json");
   const exported = await readFile((await download.path())!, "utf8");
-  await page.getByRole("button", { name: "Сбросить всё", exact: true }).click();
+  await page.getByRole("button", { name: "Сбросить все", exact: true }).click();
   await expect(page.getByLabel("X", { exact: true })).toHaveValue(
     String(originalX),
   );

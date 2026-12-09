@@ -38,7 +38,7 @@ export function CarrierInspection({
           </li>
           <li>
             <Truck aria-hidden="true" />
-            Учтёт технику, экипаж и цену
+            Учтет технику, экипаж и цену
           </li>
           <li>
             <FileText aria-hidden="true" />

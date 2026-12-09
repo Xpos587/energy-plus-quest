@@ -19,7 +19,7 @@ it("keeps authored beats on separate pages by default", () => {
     "Подарок прибыл на причал. ",
     "Его нужно погрузить на баржу.",
     "Кран освободится через три часа. ",
-    "Иван ждёт распоряжений.",
+    "Иван ждет распоряжений.",
   ];
   const pages = paginateTextBlocks(beats, (text) => text.length <= 60);
   expect(pages).toEqual(beats);
@@ -31,12 +31,12 @@ it("combines short briefing blocks only when merging is requested", () => {
     "Подарок прибыл на причал. ",
     "Его нужно погрузить на баржу.",
     "Кран освободится через три часа. ",
-    "Иван ждёт распоряжений.",
+    "Иван ждет распоряжений.",
   ];
   const pages = paginateTextBlocks(beats, (text) => text.length <= 60, true);
   expect(pages).toEqual([
     "Подарок прибыл на причал. \n\nЕго нужно погрузить на баржу.\n\n",
-    "Кран освободится через три часа. \n\nИван ждёт распоряжений.",
+    "Кран освободится через три часа. \n\nИван ждет распоряжений.",
   ]);
   expect(pages.join("")).toBe(beats.join("\n\n"));
 });

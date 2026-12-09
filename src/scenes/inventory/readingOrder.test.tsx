@@ -10,7 +10,7 @@ it('starts the alphabet at receiving (left) and places each gift in its bay',()=
  const p=(gift:'camera'|'socks'|'boat')=>warehouseContour('alphabet',gift).anchorPixel;
  expect(p('camera')[0]).toBeGreaterThan(1672/2);
  expect(p('boat')[0]).toBeLessThan(p('socks')[0]);
- expect(warehouseZone('alphabet',{parcel:'camera',recipient:'alva',profile:'student'}).description).toContain('приёмки');
+ expect(warehouseZone('alphabet',{parcel:'camera',recipient:'alva',profile:'student'}).description).toContain('приемки');
 });
 it('gives the tall phone plate its own coordinate plane with the same reading order',()=>{
  const t=(gift:'camera'|'socks'|'boat')=>warehouseContour('alphabet',gift,'tall').anchorPixel[0];

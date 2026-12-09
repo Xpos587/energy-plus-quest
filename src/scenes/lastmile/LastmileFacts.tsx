@@ -3,6 +3,6 @@ export const lastmileHeadings = {
   helicopter: "Быстро, дорого, но перевезли еще трубы",
   rover: "Когда бездорожье не помеха",
   robot: "Тележка не справилась с бездорожьем",
-  "pipe-carrier": "Не всё пошло по плану",
+  "pipe-carrier": "Не все пошло по плану",
 } as const;
 

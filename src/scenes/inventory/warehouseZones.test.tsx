@@ -70,7 +70,7 @@ describe("warehouse storage geography", () => {
     expect(
       options.every((option) => Boolean(option.accessibleDescription)),
     ).toBe(true);
-    expect(warehouseZone("entrance", context).description).toContain("приёмки");
+    expect(warehouseZone("entrance", context).description).toContain("приемки");
     expect(warehouseZone("keeper", context).description).toContain(
       "Опытный кладовщик",
     );

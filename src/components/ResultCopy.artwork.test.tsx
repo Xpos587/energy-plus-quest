@@ -12,7 +12,7 @@ it("keeps the consequence illustration beside the full narrative", async () => {
       root.render(
         <ResultCopy paragraphs={["Груз прибыл целым."]}>
           <figure>
-            <img src="/result.webp" alt="Закреплённый груз" />
+            <img src="/result.webp" alt="Закрепленный груз" />
             <figcaption>Ремень удержал коробку.</figcaption>
           </figure>
         </ResultCopy>,

@@ -60,14 +60,14 @@ test("downloads the story JPEG and shares the public result page", async ({
   const vk = new URL(
     (await page.getByRole("link", { name: "ВКонтакте", exact: true }).getAttribute("href"))!,
   );
-  expect(vk.searchParams.get("title")).toBe("Моё звание в игре «Доставляем радость» — «Логистический гик»");
+  expect(vk.searchParams.get("title")).toBe("Мое звание в игре «Доставляем радость» — «Логистический гик»");
   expect(vk.searchParams.get("url")).toBe("https://e-plus.media/specprojects/joydelivery/r/student-efficiency/");
   expect(vk.searchParams.get("image")).toBe("https://e-plus.media/specprojects/joydelivery/r/student-efficiency/card.jpg");
   const telegram = new URL(
     (await page.getByRole("link", { name: "Telegram", exact: true }).getAttribute("href"))!,
   );
   expect(telegram.searchParams.get("url")).toBe(vk.searchParams.get("url"));
-  expect(telegram.searchParams.get("text")).toBe("Моё звание в игре «Доставляем радость» — «Логистический гик». Пройдите игру и узнайте, какой вы логист.");
+  expect(telegram.searchParams.get("text")).toBe("Мое звание в игре «Доставляем радость» — «Логистический гик». Пройдите игру и узнайте, какой вы логист.");
   const max = new URL(
     (await page.getByRole("link", { name: "MAX", exact: true }).getAttribute("href"))!,
   );
@@ -109,7 +109,7 @@ test("on touch devices each messenger button sends the JPEG with copy and link",
       (window as unknown as { shared: { type: string; text: string } }).shared,
   );
   expect(shared.type).toBe("image/jpeg");
-  expect(shared.text).toContain("Моё звание в игре «Доставляем радость» — «Логистический гик».");
+  expect(shared.text).toContain("Мое звание в игре «Доставляем радость» — «Логистический гик».");
   expect(shared.text).toMatch(/ https:\/\/e-plus\.media\/specprojects\/joydelivery\/r\/student-[a-z]+\/$/u);
   expect(shared.text).not.toContain("Узнайте больше");
   await expect(page.getByRole("alert")).toHaveCount(0);

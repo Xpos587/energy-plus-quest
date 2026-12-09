@@ -250,7 +250,7 @@ export function InventoryConcept({
         : outcome === "keeper"
           ? "Место верное. Адрес не передан"
           : outcome === "wms"
-            ? "Рядом с отгрузкой. Адрес сохранён"
+            ? "Рядом с отгрузкой. Адрес сохранен"
             : "Куда отправится подарок?";
   return (
     <svg
@@ -314,7 +314,7 @@ export function InventoryConcept({
           <Rack x={505} y={555} letter="Н" />
           <Rack x={505} y={728} letter="А" />
           <text x={105} y={179} fontSize={29} fontWeight={800} fill={blue}>
-            ПРИЁМКА
+            ПРИЕМКА
           </text>
           <path
             d="M140 202v34m-12-12 12 12 12-12"
@@ -411,7 +411,7 @@ export function InventoryConcept({
           <Rack x={515} y={512} letter="Л" />
           <Rack x={715} y={512} letter="Б" />
           <text x={66} y={281} fontSize={29} fontWeight={800} fill={blue}>
-            ПРИЁМКА
+            ПРИЕМКА
           </text>
           <text x={936} y={283} fontSize={26} fontWeight={800} fill={blue}>
             ОТГРУЗКА

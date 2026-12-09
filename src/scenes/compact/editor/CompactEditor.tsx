@@ -447,7 +447,7 @@ export function CompactEditor() {
               setMessage("");
             }}
           >
-            Сбросить всё
+            Сбросить все
           </button>
         </div>
         <label className="editor-toggle">
@@ -662,8 +662,8 @@ export function CompactEditor() {
               {[
                 ["near", "Синяя"],
                 ["old", "Красная"],
-                ["old4", "Жёлтая"],
-                ["crew", "Зелёная"],
+                ["old4", "Желтая"],
+                ["crew", "Зеленая"],
                 ["express", "Express"],
               ].map(([id, label]) => (
                 <option key={id} value={id}>
@@ -676,7 +676,7 @@ export function CompactEditor() {
           <p className="editor-hint" data-editor-save-state>
             {JSON.stringify(layout) === applied
               ? "Текущие настройки сохранены для игры."
-              : "Есть изменения, ещё не применённые к игре."}
+              : "Есть изменения, еще не примененные к игре."}
           </p>
           <p className="editor-hint">
             Черновик сохраняется автоматически в этом браузере. «Сохранить для

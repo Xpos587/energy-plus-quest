@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { openInventory } from './inventory-fixture';
 
 // Native v4 bounds: entire worker and loaded trolley (keeper: worker + gift).
-// Alphabet bounds also include the parcel-specific plaque; entrance includes «Приёмка».
+// Alphabet bounds also include the parcel-specific plaque; entrance includes «Приемка».
 const subjects: Record<string, number[]> = {
   alphabet: [605, 210, 1370, 735],
   entrance: [400, 5, 1285, 725],

@@ -400,7 +400,7 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
             height={art.height * (1 + 2 * plateBand)}
             decoding="sync"
             draggable={false}
-            alt="Причал на Оби: Иван у офиса ПРУ слева, ближний кран, подарок на тележке, а далеко справа у баржи с трубами — портальный кран с пустой кабиной и лестницей. Пётр стоит у своего крана, под стрелой — его ящики и маленькая баржа."
+            alt="Причал на Оби: Иван у офиса ПРУ слева, ближний кран, подарок на тележке, а далеко справа у баржи с трубами — портальный кран с пустой кабиной и лестницей. Петр стоит у своего крана, под стрелой — его ящики и маленькая баржа."
           />
         </picture>
         {routePath && (
@@ -472,7 +472,7 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
                 <path d="M-7 10 H7" stroke="#fff" strokeWidth="3" />
                 <circle className={styles.dial} cx="-76" cy="24" r="10" style={{ strokeWidth: 2.5 }} />
                 <path className={styles.hand} d="M-76 18 V24 H-71" style={{ strokeWidth: 2.5, fill: "none" }} />
-                <text className={styles.tagText} x="10" y="30">Груз Петра ждёт</text>
+                <text className={styles.tagText} x="10" y="30">Груз Петра ждет</text>
               </g>
             )}
             {beat.emote && emoteAt && (

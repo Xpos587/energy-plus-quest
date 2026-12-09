@@ -18,15 +18,15 @@ export function warehouseZone(id: WarehouseChoice, context: SceneContext) {
   if (!range) throw new Error(`Missing warehouse shelf for ${gift.letter}`);
   const zones = {
     entrance: {
-      label: "В зоне приёмки",
-      description: "Свободные ячейки у ворот приёмки, слева.",
+      label: "В зоне приемки",
+      description: "Свободные ячейки у ворот приемки, слева.",
       points: "91,339 169,326 238,364 221,428 125,415 91,387",
       labelX: 0.17,
       labelY: 0.745,
     },
     alphabet: {
       label: `Стеллаж ${range.label}`,
-      description: `Стеллаж ${range.label}, буква ${gift.letter}. Алфавит начинается слева, у приёмки.`,
+      description: `Стеллаж ${range.label}, буква ${gift.letter}. Алфавит начинается слева, у приемки.`,
       points:
         context.parcel === "camera"
           ? "272,199 294,204 294,331 272,324"

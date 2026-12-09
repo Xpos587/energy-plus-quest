@@ -13,7 +13,7 @@ it("finds an oversized sentence's page breaks without measuring every word", () 
 
 it("measures each candidate once per pagination pass and remeasures after resize", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  const source = "Первое предложение. Второе предложение. Третье предложение. Четвёртое предложение.";
+  const source = "Первое предложение. Второе предложение. Третье предложение. Четвертое предложение.";
   let width = 200;
   let largestBatch = 0;
   const measurements = new Map<HTMLElement, string[]>();

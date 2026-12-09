@@ -69,7 +69,7 @@ export function SceneBriefing({
   initiallyOpen?: boolean;
   keepPanHint?: boolean;
   showLeadOnChoice?: boolean;
-  /** Names what the hidden condition holds, e.g. «Куда везём?». */
+  /** Names what the hidden condition holds, e.g. «Куда везем?». */
   conditionLabel?: string;
   /** Persistent parcel context, shared with preview and result cards. */
 }) {
@@ -335,7 +335,7 @@ export function SceneBriefing({
             data-persistent={keepPanHint || undefined}
           >
             <span aria-hidden="true">↔ </span>
-            {keepPanHint ? "Ещё варианты — листайте сцену" : "Листайте сцену"}
+            {keepPanHint ? "Еще варианты — листайте сцену" : "Листайте сцену"}
           </span>
         )}
         {(onBack || (paragraphs.length > 0 && !conditionShown)) && (

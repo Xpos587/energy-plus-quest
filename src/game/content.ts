@@ -96,7 +96,7 @@ export const carriers: CarrierChoice[] = [
     eyebrow: "Автоподбор",
     title: "Автоматический подбор",
     description:
-      "Подберёт перевозчика по состоянию техники, экипажу и стоимости.",
+      "Подберет перевозчика по состоянию техники, экипажу и стоимости.",
     score: { energy: -1, empathy: 5, efficiency: 5 },
     resultTitle: sourceCopy.outcomes.express.heading,
     resultBody: sourceCopy.outcomes.express.body,

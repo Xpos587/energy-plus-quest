@@ -119,7 +119,7 @@ test("download failure reports an error and retries after the image becomes avai
   await page.getByRole("button", { name: "Поделиться", exact: true }).click();
   await page.getByRole("button", { name: "Скачать картинку" }).click();
   await expect(page.getByRole("alert")).toHaveText(
-    "Не удалось скачать картинку. Попробуйте ещё раз.",
+    "Не удалось скачать картинку. Попробуйте еще раз.",
   );
   await page.unroute("**/brand/quest-brand-lockup.svg");
   const pending = page.waitForEvent("download");

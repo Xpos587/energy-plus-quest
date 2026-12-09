@@ -103,7 +103,7 @@ export function LogistCertificate({
       anchor.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch {
-      setError("Не удалось скачать картинку. Попробуйте ещё раз.");
+      setError("Не удалось скачать картинку. Попробуйте еще раз.");
     } finally {
       setBusy(false);
     }
@@ -120,7 +120,7 @@ export function LogistCertificate({
     } catch (e) {
       if (!(e instanceof DOMException && e.name === "AbortError"))
         setError(
-          "Не удалось отправить сертификат. Скачайте картинку и прикрепите её к сообщению.",
+          "Не удалось отправить сертификат. Скачайте картинку и прикрепите ее к сообщению.",
         );
     }
   };
@@ -138,7 +138,7 @@ export function LogistCertificate({
      and preview hosts that serve no r/<id>/ pages: its preview card carries the picture. */
   const shareUrl = `${__PUBLIC_URL__}r/${profile}-${copy.type}/`;
   /* Gender-neutral first person, same rank as the landing page heading. */
-  const title = `Моё звание в игре «Доставляем радость» — «${rankName(copy.title)}»`;
+  const title = `Мое звание в игре «Доставляем радость» — «${rankName(copy.title)}»`;
   const text = `${title}. Пройдите игру и узнайте, какой вы логист.`;
   const message = `${text} ${shareUrl}`;
   const shareFileInstead = (event: MouseEvent) => {
@@ -292,7 +292,7 @@ export function LogistCertificate({
         <h2 id="ending-share-title">Поделиться званием</h2>
         <p id="ending-share-description">
           {canShareFile
-            ? "Откроется меню телефона: выберите чат — сертификат уйдёт картинкой вместе со ссылкой на игру."
+            ? "Откроется меню телефона: выберите чат — сертификат уйдет картинкой вместе со ссылкой на игру."
             : "В чате ссылка раскроется в карточку с вашим сертификатом. Картинку можно скачать и прикрепить к сообщению."}
         </p>
         <nav className={styles.social} aria-label="Поделиться ссылкой">

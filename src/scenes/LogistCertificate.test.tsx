@@ -55,7 +55,7 @@ it.each([
       /* Share links go to the published landing page with the landing's rank, from any host. */
       const vk = new URL(host.querySelector<HTMLAnchorElement>('a[href^="https://vk.com/"]')!.href);
       expect(vk.searchParams.get("url")).toBe(`https://e-plus.media/specprojects/joydelivery/r/${profile}-${type}/`);
-      expect(vk.searchParams.get("title")).toBe(`Моё звание в игре «Доставляем радость» — «${rankName(copy.title)}»`);
+      expect(vk.searchParams.get("title")).toBe(`Мое звание в игре «Доставляем радость» — «${rankName(copy.title)}»`);
     } finally {
       await act(async () => root.unmount());
       vi.unstubAllGlobals();

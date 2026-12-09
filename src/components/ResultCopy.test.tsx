@@ -44,7 +44,7 @@ it("moves a complete sentence to avoid an isolated short outcome tail", () => {
 });
 
 it("keeps a short final paragraph on the same page when it fits", () => {
-  const text = "Подробности доставки.\n\nВсё получилось.";
+  const text = "Подробности доставки.\n\nВсе получилось.";
   expect(splitResultNarrative(text, 260, (part) => part.length <= 100)).toEqual(
     [text],
   );

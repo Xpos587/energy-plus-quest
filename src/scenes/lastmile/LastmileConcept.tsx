@@ -316,7 +316,7 @@ export function LastmileConcept({
         number={2}
         x={mobile ? 290 : 727}
         y={mobile ? 550 : 230}
-        label={mobile ? "Речка · первый лёд" : "Первый лёд"}
+        label={mobile ? "Речка · первый лед" : "Первый лед"}
       />
       <g transform={`translate(${dock.x} ${dock.y})`} data-location="quay">
         <path d="M-155 44h260v78h-260Z" fill="#abd5e5" />
@@ -499,7 +499,7 @@ export function LastmileConcept({
                 fontSize="23"
                 fontWeight="700"
               >
-                Ещё ≥ 10 км
+                Еще ≥ 10 км
               </text>
             </>
           ) : (

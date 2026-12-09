@@ -20,7 +20,7 @@ test("map teaches zoom once, previews a truck, and returns to the overview", asy
   await expect(hint).toHaveCSS("display", info.project.use.hasTouch ? "none" : "flex");
   if (!info.project.use.hasTouch) await expect(hint).toBeInViewport({ ratio: 1 });
   await expect(hint).toContainText(
-    info.project.use.hasTouch ? "Два пальца — масштаб" : "Колёсико — масштаб",
+    info.project.use.hasTouch ? "Два пальца — масштаб" : "Колесико — масштаб",
   );
   await page.screenshot({ path: info.outputPath("zoom-hint.png") });
 

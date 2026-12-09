@@ -123,7 +123,7 @@ export const craneWalkCycle = walkArt.walkCycleMetres;
 export const craneCaptions = {
   remote: "Иван управляет краном прямо из офиса",
   rush: "Иван спешит на ближайший к барже кран",
-  petr: "Пётр поможет по старой дружбе",
+  petr: "Петр поможет по старой дружбе",
 } as const;
 
 /** Short choice names for the option chips and the pins on the quay (phones fit three in one row). */
@@ -136,8 +136,8 @@ export const craneChoiceNames = {
 /** Card facts, as the truck card lists speed and year: who, from where, when. */
 export const craneFacts = {
   remote: { who: "Иван", where: "Прямо из офиса", when: "Сразу", note: "Краном управляют на расстоянии, на кран подниматься не нужно" },
-  rush: { who: "Иван", where: "Из кабины крана", when: "После подъёма", note: "Быстрее начать погрузку: Иван пройдёт причал до крана у баржи и поднимется в кабину" },
-  petr: { who: "Пётр", where: "Из кабины крана у баржи", when: "Сразу", note: "Пётр выручит по старой дружбе, но у него своя погрузка по расписанию" },
+  rush: { who: "Иван", where: "Из кабины крана", when: "После подъема", note: "Быстрее начать погрузку: Иван пройдет причал до крана у баржи и поднимется в кабину" },
+  petr: { who: "Петр", where: "Из кабины крана у баржи", when: "Сразу", note: "Петр выручит по старой дружбе, но у него своя погрузка по расписанию" },
 } as const;
 
 export const craneChoiceImage = craneArtwork.wide.plate;

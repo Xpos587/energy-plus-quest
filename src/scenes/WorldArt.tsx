@@ -19,7 +19,7 @@ import { LastmileZones } from "./lastmile/LastmileZones";
 import { warehouseCamera } from "./inventory/warehouseCamera";
 
 const shortMarkerLabels: Record<string, string> = {
-  entrance: "В зоне приёмки", alphabet: "По алфавиту", keeper: "Кладовщик", wms: "Автоподбор",
+  entrance: "В зоне приемки", alphabet: "По алфавиту", keeper: "Кладовщик", wms: "Автоподбор",
 };
 
 const markerInset = 24;
@@ -192,7 +192,7 @@ export function WorldArt({
       ? "Загрузка через задние двери слева. Ближняя стенка кузова показана в разрезе."
       : "",
     scene === "inventory"
-      ? `Алфавит идёт слева направо: от приёмки к отгрузке. Место подарка по алфавиту: буква ${alphabet.letter}, ${alphabet.resultPosition} склада.`
+      ? `Алфавит идет слева направо: от приемки к отгрузке. Место подарка по алфавиту: буква ${alphabet.letter}, ${alphabet.resultPosition} склада.`
       : "",
     active ? `Выбор: ${active.label}.` : "",
     placement ? `Размещение: №${placement}.` : "",

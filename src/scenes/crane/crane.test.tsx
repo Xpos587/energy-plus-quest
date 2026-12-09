@@ -71,7 +71,7 @@ describe("craneScene source contract", () => {
     expect(html).toMatch(/data-hotspot="remote"[^>]*>.*?data-quay-pin="remote".*?>3</);
     expect(html).toMatch(/data-hotspot="rush"[^>]*>.*?data-quay-pin="rush".*?>1</);
     expect(html).toMatch(/data-hotspot="petr"[^>]*>.*?data-quay-pin="petr".*?>2</);
-    for (const word of ["С пульта<", "Пешком<", "Пётр<"]) expect(html).not.toContain(word);
+    for (const word of ["С пульта<", "Пешком<", "Петр<"]) expect(html).not.toContain(word);
     expect(html).not.toContain("·");
     // Owner 20.11: the cut-out ladder read as macaroni; the plate's painted ladder stays alone.
     expect(html).not.toContain('data-layer="ladder"');
