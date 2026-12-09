@@ -4053,9 +4053,13 @@
 
 /* Desktop carrier result: the story without stretching or reserving empty rows under it. */
 @media (min-width: 901px) and (min-height: 501px) {
-  .app[data-scene="carrier"] .frame.frame.frame.frame[data-layout="result"] { grid-template-rows: minmax(0, 1fr) auto; }
+  .app[data-scene="carrier"] .frame.frame.frame.frame[data-layout="result"] {
+    /* Content-sized sheet; only the pager's inline grow height (if any) applies. */
+    --scene-panel-height: initial; grid-template-rows: minmax(0, 1fr) var(--scene-panel-height, auto);
+  }
   .app[data-scene="carrier"] .frame.frame.frame[data-layout="result"] [data-result-reading] {
-    max-width: 62ch; font-size: var(--type-body); line-height: 1.45;
+    /* Teo 09.12: the 20px body uses the panel width instead of paging two-line slices. */
+    --result-grow-lines: 5; max-width: none; min-height: 3lh !important; font-size: var(--type-body); line-height: 1.45;
   }
 }
 

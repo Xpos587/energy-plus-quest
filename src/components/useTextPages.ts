@@ -241,7 +241,9 @@ export function useTextPages(
           const limit = height + 0.5;
           const panel = container.closest<HTMLElement>("[data-sheet-panel]");
           const grow = (need: number) => {
-            if (fitViewport || !resultFrame || !panel || need - height > lineHeight * 2) return false;
+            // Layouts with spare room may allow more lines (--result-grow-lines).
+            const lines = parseFloat(computed.getPropertyValue("--result-grow-lines")) || 2;
+            if (fitViewport || !resultFrame || !panel || need - height > lineHeight * lines) return false;
             resultFrame.style.setProperty("--scene-panel-height", `${Math.ceil(panel.getBoundingClientRect().height + need - height)}px`);
             if (container.getBoundingClientRect().height >= need - 1) return true;
             resultFrame.style.removeProperty("--scene-panel-height");
@@ -256,6 +258,8 @@ export function useTextPages(
           const join = (from: number, to: number) => sentences.slice(from, to).join("");
           let best = [source];
           let worst = tall(source);
+          // One taller page reads better than splitting a short story (Teo 09.12).
+          if (worst > limit && grow(worst)) return best;
           for (let count = 2; count <= Math.min(3, sentences.length) && worst > limit; count++) {
             const candidates: string[][] = [];
             for (let i = 1; i < sentences.length; i++)
