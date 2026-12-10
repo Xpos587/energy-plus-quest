@@ -109,3 +109,21 @@
     height: 28px;
   }
 }
+/* Owner 10.12 (crane quay on phones): the centred chip met pin 1, which then slid away from its crane.
+   Start-aligned, the chip leaves the top right to the pins. */
+@media (max-width: 560px) {
+  .tapHint[data-align="start"] {
+    left: 12px;
+    transform: none;
+    animation-name: chipInStart;
+  }
+  .tapHint[data-align="start"][data-active] {
+    transform: translateY(-8px);
+  }
+}
+@keyframes chipInStart {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

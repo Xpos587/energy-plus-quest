@@ -217,7 +217,6 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
     return {
       left: rect.x, top: rect.y, width: rect.w, height: rect.h,
       ["--room-left" as string]: `${centre}px`, ["--room-right" as string]: `${size.width - centre}px`,
-      ["--chip-shift" as string]: `${shift.get(id) ?? 0}px`,
     };
   };
   // A pin that would stick out of the top of the stage hangs under its box instead (chip 34 px + pointer 7 px).
@@ -226,19 +225,15 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
   // Phones lift the chip higher (CraneArt.module.css --pin-lift) so it clears the cab and the people.
   const pinLift = narrow ? 18 : 7;
   const below = new Set(ids.filter((id) => (fitted.get(id)?.y ?? 0) + view.top < 45 + pinLift));
-  // Phones: the «Нажмите на номер» chip (CarrierTapHint: top 12 px, ~44 px tall, centred, ≤ ~236 px wide) covered pin 1.
-  // A chip in that band slides sideways out of it (its pointer stays on the actor), else hangs under its box.
-  const hint = narrow ? { bottom: 62, half: 120 } : undefined;
-  const shift = new Map<string, number>();
+  // Phones: the «Нажмите на номер» chip sits top-left on the quay (CarrierTapHint align="start": left 12 px,
+  // top 12 px, ~44 px tall, ≤ ~236 px wide). Owner 10.12: a pin slid sideways out of it floated away from its crane,
+  // so every pin now stands straight over its actor; only one that still meets the chip hangs under its box.
+  const hint = narrow ? { bottom: 62, right: 252 } : undefined;
   if (hint) for (const id of ids) {
     const rect = fitted.get(id);
     if (!rect || below.has(id) || id === "remote" || rect.y + view.top - pinLift - 30 >= hint.bottom) continue;
-    const w = 30, x = Math.max(6, Math.min(size.width - 6 - w, rect.x + view.left + rect.w / 2 - w / 2));
-    const [l, r] = [size.width / 2 - hint.half, size.width / 2 + hint.half];
-    if (x + w <= l || x >= r) continue;
-    if (r + w <= size.width - 6) shift.set(id, r - x);
-    else if (l - w >= 6) shift.set(id, l - w - x);
-    else below.add(id);
+    const x = Math.max(6, Math.min(size.width - 6 - 30, rect.x + view.left + rect.w / 2 - 15));
+    if (x < hint.right) below.add(id);
   }
   // The number badge is square (call 21.11: numbers only, as on the warehouse map).
   const chipBox = (id: string) => {
@@ -247,7 +242,7 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
     const w = h;
     const y = below.has(id) ? rect.y + rect.h + 7 : rect.y - pinLift - h;
     // The same edge clamp as .pinChip's translate (6 px from the stage sides), so a chip pushed in from the edge still counts its neighbours.
-    const x = Math.max(6, Math.min(size.width - 6 - w, rect.x + view.left + rect.w / 2 - w / 2)) - view.left + (below.has(id) ? 0 : shift.get(id) ?? 0);
+    const x = Math.max(6, Math.min(size.width - 6 - w, rect.x + view.left + rect.w / 2 - w / 2)) - view.left;
     return { x, y, w, h };
   };
   for (const [i, a] of ids.entries())

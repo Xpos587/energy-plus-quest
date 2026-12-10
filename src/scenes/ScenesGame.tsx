@@ -441,6 +441,7 @@ function ScenesSession({
             {onArtwork && !playing && (
               <CarrierTapHint
                 selectedId={pending?.id}
+                align={scene.id === "crane" ? "start" : undefined}
                 text={tapHintText(scene.id, focusedChoice && (scene.id === "crane" ? craneCaptions[focusedChoice as keyof typeof craneCaptions] : places?.[focusedChoice]?.[0]))}
               />
             )}
