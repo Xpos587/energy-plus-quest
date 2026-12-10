@@ -1,4 +1,5 @@
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
+import { useArtworkLoading } from "../../components/useArtworkLoading";
 import { imageAsset } from "../../game/imageAssets";
 import { lastmileChoiceArtwork } from "./expandedArtwork";
 import styles from "./LastmileMotion.module.css";
@@ -25,12 +26,7 @@ export function LastmileMotion() {
     height: `${(h / height) * 100}%`,
   });
   const sprite = (id: "floes" | "barge" | "rover" | "pipe-carrier") => (
-    <img
-      src={imageAsset(motion[id].image)}
-      style={place(motion[id])}
-      alt=""
-      draggable={false}
-    />
+    <SpriteImage source={imageAsset(motion[id].image)} style={place(motion[id])} />
   );
   return (
     <div
@@ -43,13 +39,32 @@ export function LastmileMotion() {
       {sprite("rover")}
       {sprite("pipe-carrier")}
       <div className={styles.rotor} style={place(motion.rotor)}>
-        <img
-          src={imageAsset(motion.rotor.image)}
+        <SpriteImage
+          source={imageAsset(motion.rotor.image)}
           style={{ width: `${motion.rotor.frames * 100}%` }}
-          alt=""
-          draggable={false}
         />
       </div>
     </div>
+  );
+}
+
+/** Teo 10.12: a failed sprite showed Chrome's broken-image icon flickering with the rotor steps.
+ * Decorative layers stay hidden until decoded and retry once; the plate underneath remains. */
+function SpriteImage({ source, style }: { source: string; style: CSSProperties }) {
+  const { ref, src, status, onLoad, onError, retry } = useArtworkLoading(source);
+  const retried = src.includes("artwork-retry");
+  useEffect(() => {
+    if (status === "error" && !retried) retry();
+  }, [status, retried, retry]);
+  return (
+    <img
+      ref={ref}
+      src={src}
+      style={status === "ready" ? style : { ...style, visibility: "hidden" }}
+      onLoad={onLoad}
+      onError={onError}
+      alt=""
+      draggable={false}
+    />
   );
 }
