@@ -40,7 +40,7 @@ const diamond = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 export function sharePage(rank: string, pageUrl: string, assets: SharePageAssets) {
   const image = `${pageUrl}card.jpg`;
   const title = `${certificateLead} «${rank}»`;
-  const description = "Сертификат игры «Доставляем радость» от «Энергии+» и «Газпромнефть‑Снабжения». Пройдите игру сами и узнайте, какой вы логист.";
+  const previewTitle = `Сертификат: ${rank}`;
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -48,12 +48,10 @@ export function sharePage(rank: string, pageUrl: string, assets: SharePageAssets
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>${escape(title)}</title>
-<meta name="description" content="${escape(description)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Доставляем радость — Энергия+">
 <meta property="og:url" content="${escape(pageUrl)}">
-<meta property="og:title" content="${escape(title)}">
-<meta property="og:description" content="${escape(description)}">
+<meta property="og:title" content="${escape(previewTitle)}">
 <meta property="og:image" content="${escape(image)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

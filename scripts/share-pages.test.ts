@@ -16,7 +16,9 @@ test("share page is the sender's certificate in third person with absolute previ
   const assets = { art: "data:image/webp;base64,A", brand: "data:image/svg+xml;base64,B", regular: "data:font/woff2;base64,C", bold: "data:font/woff2;base64,D" };
   const html = sharePage("Логистический гик", "https://example.test/game/r/student-energy/", assets);
   expect(html).toContain('<meta property="og:image" content="https://example.test/game/r/student-energy/card.jpg">');
-  expect(html).toContain('<meta property="og:title" content="Участник игры «Доставляем радость» получил звание «Логистический гик»">');
+  expect(html).toContain('<meta property="og:title" content="Сертификат: Логистический гик">');
+  // The message already has the invitation, and the card already names the game.
+  expect(html).not.toMatch(/<meta (?:name|property)="(?:og:)?description"/);
   const certificate = html.match(/<article class="certificate">([\s\S]*)<\/article>/)![1];
   expect(certificate).toContain("<h1>Сертификат</h1>");
   expect(certificate).toContain('<p class="lead">Участник игры «Доставляем радость» получил звание</p>');
