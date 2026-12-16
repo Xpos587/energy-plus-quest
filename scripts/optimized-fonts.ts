@@ -7,8 +7,8 @@ import { promisify } from "node:util";
 import type { Plugin, ResolvedConfig } from "vite";
 
 const run = promisify(execFile);
-const fontNames = ["regular", "medium", "bold"].map(
-  (weight) => `normalidad-proxy-${weight}.woff2`,
+const fontNames = ["light", "regular", "medium"].map(
+  (weight) => `normalidad-compact-${weight}.woff2`,
 );
 const sourceExtension = /\.(?:tsx?|jsx?|json|css|html)$/;
 const script = fileURLToPath(new URL("./subset-fonts.py", import.meta.url));
@@ -119,7 +119,7 @@ export function optimizedFonts(): Plugin {
     },
     transform(code, id) {
       if (!enabled || !id.split("?")[0].endsWith(".css")) return;
-      return code.replace(/url\(\s*(["']?)(\/fonts\/normalidad-proxy-(?:regular|medium|bold)\.woff2)\1\s*\)/g,
+      return code.replace(/url\(\s*(["']?)(\/fonts\/normalidad-compact-(?:light|regular|medium)\.woff2)\1\s*\)/g,
         (match, _quote, url: string) => {
           const asset = urls.get(url);
           return asset ? `url("${asset}")` : match;

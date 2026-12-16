@@ -10,7 +10,7 @@ test('?start opens the cover for a returning player and cleans the address', asy
     localStorage.setItem(`${scope}:intro-seen`, 'true');
   });
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Кто ты?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Кто вы?' })).toBeVisible();
   await page.goto('/?start');
   await expect(page.getByText('Привезите подарок на Крайний Север и узнайте, какой вы логист!')).toBeVisible();
   expect(new URL(page.url()).search).toBe('');

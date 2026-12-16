@@ -1,24 +1,24 @@
 @font-face {
-  font-family: "Roboto Condensed";
-  src: url("/fonts/normalidad-proxy-regular.woff2") format("woff2");
+  font-family: "Normalidad Compact";
+  src: url("/fonts/normalidad-compact-light.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Normalidad Compact";
+  src: url("/fonts/normalidad-compact-regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Roboto Condensed";
-  src: url("/fonts/normalidad-proxy-medium.woff2") format("woff2");
+  font-family: "Normalidad Compact";
+  src: url("/fonts/normalidad-compact-medium.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Roboto Condensed";
-  src: url("/fonts/normalidad-proxy-bold.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
   font-display: swap;
 }
 
@@ -27,25 +27,28 @@
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
   --safe-area-left: env(safe-area-inset-left, 0px);
   --safe-area-right: env(safe-area-inset-right, 0px);
-  /* Canonical brand colors plus explicitly derived prototype surfaces. */
+  /* Energy+ visual guide: primary colors, then surfaces and readable controls. */
   --orange: #ff5500;
-  --blue: #003ca6;
-  --navy: #041327;
+  --blue: #2e73f0;
+  --graphite: #353535;
+  --media-paper: #e3dfd5;
+  --muted-text: #636366;
+  --navy: var(--graphite);
   --white: #ffffff;
   --line: #6b3f26;
-  --mist: #edf3f8;
+  --mist: #e4e5e9;
   --pale-blue: #dfeafb;
-  --paper: #f8fbfd;
-  --font-brand: "Normalidad Compact", "Roboto Condensed", Verdana, sans-serif;
+  --paper: #fff;
+  --font-brand: "Normalidad Compact", Arial, sans-serif;
   --header-height: 72px;
-  --action-primary: #075d9b;
-  --action-primary-hover: #004b80;
+  --action-primary: var(--blue);
+  --action-primary-hover: #2058bf;
   /* Secondary actions are outlined: a pale fill alone vanishes on the pale
      sky and mist surfaces they sit on. */
   --action-secondary: #ffffff;
-  --action-secondary-hover: #eef5fa;
-  --action-secondary-border: #4d86b1;
-  --action-secondary-text: #075d9b;
+  --action-secondary-hover: #f1f6ff;
+  --action-secondary-border: #2869db;
+  --action-secondary-text: var(--action-secondary-border);
   --action-icon-gap: 8px;
   --type-body: 20px; /* Teo 04.12: one body size for every text screen. */
   --type-title: clamp(26px, 2vw, 34px);
@@ -53,8 +56,8 @@
   --type-choice: clamp(18px, 1.35vw, 22px);
   --type-action: clamp(18px, 1.2vw, 20px);
   --type-support: clamp(14px, 0.9vw, 16px);
-  --type-body-leading: 1.4;
-  --type-title-leading: 1.15;
+  --type-body-leading: 1.25;
+  --type-title-leading: 1.2;
   --type-control-leading: 1.25;
   --action-font-size: var(--type-action);
   --action-bottom-inset: calc(20px + var(--safe-area-bottom));
@@ -63,8 +66,8 @@
   font-family: var(--font-brand);
   font-size: 16px;
   line-height: 1.5;
-  color: #041327;
-  background: #041327;
+  color: var(--graphite);
+  background: var(--media-paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -82,7 +85,7 @@ html {
   touch-action: pan-x pan-y;
   min-width: 320px;
   min-height: 100%;
-  background: #041327;
+  background: var(--media-paper);
 }
 
 body {
@@ -91,6 +94,9 @@ body {
   min-height: 100dvh;
   margin: 0;
 }
+
+/* The guide uses Compact Medium for headings, Regular for leads, Light for reading. */
+h1, h2, h3, strong, b { font-weight: 500; }
 
 button,
 input,
@@ -114,7 +120,7 @@ button {
 
 ::selection {
   color: #ffffff;
-  background: #003ca6;
+  background: var(--blue);
 }
 
 @media (max-width: 350px), (max-height: 500px) {

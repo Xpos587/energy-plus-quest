@@ -13,7 +13,7 @@ for (const viewport of [
     await openCarrier(page, "professional", "alva", "boat");
 
     const task = page.getByRole("region", { name: "Задание сцены" });
-    await expect(task).toContainText("Наш подарок — в начале пути. Давайте найдем подходящего перевозчика, который доставит его в далекие Лабытнанги. Для этого выберите одну из фур на карте.");
+    await expect(task).toContainText("Наш подарок — в начале пути. Давайте найдем подходящего перевозчика, который доставит его в далекий город Лабытнанги. Для этого выберите одну из фур на карте.");
     await expect(task.getByRole("button", { name: "Задание", exact: true })).toHaveCount(0);
     await expect(task.locator("[data-scene-choice]")).toHaveCount(0);
     const navigation = task.locator("[data-choice-navigation]");

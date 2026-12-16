@@ -5,8 +5,8 @@
   box-sizing: border-box;
   padding: clamp(16px, 3vw, 40px);
   padding-bottom: max(16px, var(--action-bottom-inset));
-  background: #e9f4fa;
-  color: #123750;
+  background: var(--media-paper);
+  color: var(--graphite);
 }
 .brand { display: flex; flex: none; align-items: center; }
 .composition {
@@ -23,9 +23,9 @@
 .art { width: 100%; max-width: min(680px, 64dvh); justify-self: center; overflow: hidden; border-radius: 18px; }
 .art picture, .art img { display: block; width: 100%; }
 .art img { height: auto; aspect-ratio: 1; object-fit: contain; }
-.copy h1 { margin: 0 0 22px; color: #07629c; font-size: clamp(32px, 3.2vw, 62px); line-height: 1.08; }
+.copy h1 { margin: 0 0 22px; color: var(--graphite); font-size: clamp(32px, 3.2vw, 62px); line-height: 1.08; }
 .copy h1:focus { outline: none; }
-.copy p { margin: 0 0 28px; max-width: 53ch; text-wrap: pretty; /* Notion: keep the complete text, wrap rather than clip. */ font-size: var(--type-body); line-height: 1.4; }
+.copy p { font-weight: 300; margin: 0 0 28px; max-width: 53ch; text-wrap: pretty; /* Notion: keep the complete text, wrap rather than clip. */ font-size: var(--type-body); line-height: 1.4; }
 .copy button {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   min-height: 52px; padding: 14px 22px; border: 0; border-radius: 10px;

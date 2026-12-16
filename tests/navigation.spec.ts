@@ -18,7 +18,7 @@ test("returning through every Back button leaves both profile cards clickable", 
     await pickCarrier(page, "crew");
     await page.locator("[data-choice-confirm]").click();
     await page
-      .getByRole("button", { name: "Назад к машинам", exact: true })
+      .getByRole("button", { name: "Изменить выбор", exact: true })
       .click();
     await expect(page.locator("[data-carrier-map]")).toBeVisible();
     await page.getByRole("button", { name: "Назад, к выбору подарка", exact: true }).click();
@@ -27,7 +27,7 @@ test("returning through every Back button leaves both profile cards clickable", 
     }
     await expect(
       page.getByRole("heading", {
-        name: "Кто ты?",
+        name: "Кто вы?",
         exact: true,
       }),
     ).toBeVisible();

@@ -76,7 +76,7 @@ export const paceFraction = (id: MapCarrierId) => {
  * heads read as a smiley). (left, cy) = chip's left edge and centre line. */
 function crewBadge(c: CanvasRenderingContext2D, left: number, cy: number, color: string) {
   const h = 18, pad = 6, gap = 3, iw = 10;
-  c.font = '700 12px "Roboto Condensed", Arial, sans-serif';
+  c.font = '700 12px "Normalidad Compact", Arial, sans-serif';
   const tw = c.measureText("×2").width;
   const w = pad + iw + gap + tw + pad;
   c.lineWidth = 1.5;
@@ -212,7 +212,7 @@ export function autoPin(
   const r = 15;
   const cy = -r - 6;
   const twinkle = t === undefined ? 0 : glow(c, cy, r, color, t, 4.2);
-  c.font = '600 13px "Roboto Condensed", Arial, sans-serif';
+  c.font = '600 13px "Normalidad Compact", Arial, sans-serif';
   const label = "Подобрать фуру автоматически";
   const tw = c.measureText(label).width;
   const h = 24;
@@ -275,7 +275,7 @@ export function depotPill(
   c.save();
   c.translate(x, y - bob * s);
   c.scale(s, s);
-  c.font = '700 13px "Roboto Condensed", Arial, sans-serif';
+  c.font = '700 13px "Normalidad Compact", Arial, sans-serif';
   const label = "СКЛАД";
   const tw = c.measureText(label).width;
   const h = 26;

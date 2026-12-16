@@ -44,10 +44,11 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 /** Render the share artifact independently of responsive screen layout. */
 export async function exportCertificate(copy: LogistCopy, artwork: string) {
-  await document.fonts.ready;
+  const family = getComputedStyle(document.body).fontFamily;
   const [image, brand] = await Promise.all([
     loadImage(artwork),
     loadImage(`${import.meta.env.BASE_URL}brand/quest-brand-lockup.svg`),
+    ...[300, 400, 500].map(weight => document.fonts.load(`${weight} 38px ${family}`, "Доставляем радость")),
   ]);
   /* Story format (R15): Telegram, VK and MAX stories take a 9:16 picture. */
   const W = 1080;
@@ -57,14 +58,14 @@ export async function exportCertificate(copy: LogistCopy, artwork: string) {
   canvas.height = H;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Не удалось подготовить картинку.");
-  ctx.fillStyle = "#fffdf7";
+  ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = "#07629c";
+  ctx.strokeStyle = "#2e73f0";
   ctx.lineWidth = 4;
   ctx.strokeRect(28, 28, W - 56, H - 56);
   ctx.lineWidth = 1;
   ctx.strokeRect(40, 40, W - 80, H - 80);
-  ctx.fillStyle = "#ff6500";
+  ctx.fillStyle = "#ff5500";
   for (const [x, y] of [
     [28, 28],
     [W - 28, 28],
@@ -83,11 +84,10 @@ export async function exportCertificate(copy: LogistCopy, artwork: string) {
   const artSize = 640;
   const artTop = 100 + brandHeight + 60;
   ctx.drawImage(image, (W - artSize) / 2, artTop, artSize, artSize);
-  const family = getComputedStyle(document.body).fontFamily;
   let y = artTop + artSize + 70;
   ctx.textAlign = "center";
   ctx.textBaseline = "top";
-  ctx.fillStyle = "#123750";
+  ctx.fillStyle = "#353535";
   const wrap = (text: string, size: number, weight: number) => {
     ctx.font = `${weight} ${size}px ${family}`;
     const lines: string[] = [];
@@ -107,12 +107,12 @@ export async function exportCertificate(copy: LogistCopy, artwork: string) {
     y += 28;
   };
   const [title, ...paragraphs] = certificateCopy(copy);
-  ctx.fillStyle = "#07629c";
-  wrap(title, 64, 700);
-  ctx.fillStyle = "#123750";
-  for (const paragraph of paragraphs) wrap(paragraph, 38, 400);
+  ctx.fillStyle = "#2e73f0";
+  wrap(title, 64, 500);
+  ctx.fillStyle = "#353535";
+  for (const paragraph of paragraphs) wrap(paragraph, 38, 300);
   ctx.font = `400 30px ${family}`;
-  ctx.fillStyle = "#44667d";
+  ctx.fillStyle = "#636366";
   /* The public address, not the dev/preview host the picture was rendered on. */
   const footer = __PUBLIC_URL__.replace(/^https?:\/\//u, "").replace(/\/$/u, "");
   ctx.fillText(footer, W / 2, H - 120);

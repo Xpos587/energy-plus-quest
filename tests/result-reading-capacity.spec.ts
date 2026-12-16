@@ -36,7 +36,7 @@ for (const [width, height] of [[1440, 900], [1280, 720], [390, 844], [320, 568]]
     await openCarrier(page, 'professional', 'khor', 'socks');
     for (const choice of ['old4', 'near', 'crew', 'express'] as const) {
       await pickCarrier(page, choice);
-      await page.locator('[data-choice-confirm]').click();
+      if (choice !== 'express') await page.locator('[data-choice-confirm]').click();
       const expected = await page.evaluate(async choice => {
         const contentURL = '/src/game/content.ts';
         const outcomeURL = '/src/game/outcomeText.ts';
@@ -65,7 +65,7 @@ for (const [width, height] of [[1440, 900], [1280, 720], [390, 844], [320, 568]]
       }, scene);
       for (const { id, expected } of options) {
         await page.locator(`[data-hotspot="${id}"]`).click();
-        await page.locator('[data-choice-confirm]').click();
+        if (scene !== 'compact') await page.locator('[data-choice-confirm]').click();
         await inspect(`${scene}:${id}`, expected);
         await page.getByRole('button', { name: 'Изменить выбор', exact: true }).click();
       }

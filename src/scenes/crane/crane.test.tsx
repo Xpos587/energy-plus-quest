@@ -28,9 +28,11 @@ const cases = [
 describe("craneScene source contract", () => {
   it("mentions the unmanned truck and keeps Ivan awaiting player orders", () => {
     expect(craneScene.intro(context)).toEqual(
-      ["Ваш подарок уже на причале — его вместе с другими грузами привезли со склада в порт на беспилотном тягаче.", ...["62451EC9", "6F7BE91B", "4C1A9E27"].map((id) => source(id))],
+      ["Ваш подарок уже на причале — его вместе с другими грузами привезли со склада в порт на беспилотном тягаче.", source("62451EC9"), source("6F7BE91B"), "Баржа скоро уйдет, до нужного крана далеко, а подарок еще на причале. Иван ждет ваших распоряжений."],
     );
+    expect(craneScene.intro(context).at(-1)).toContain("Баржа скоро уйдет");
     expect(craneScene.intro(context).at(-1)).toContain("Иван ждет ваших распоряжений");
+    expect(craneScene.options(context).find((item) => item.id === "remote")!.result.join(" ")).toContain("погрузил подарок за считаные минуты");
   });
   for (const parcel of Object.keys(
     parcelNames,
@@ -52,7 +54,7 @@ describe("craneScene source contract", () => {
             efficiency: score[2],
           });
           expect(option.result).toEqual(
-            paragraphs.map((p) => p === "77362BA7" ? "Оказывается, так тоже можно — Ивану не пришлось подниматься на кран." : source(p).replaceAll("(подарок)", parcelNames[parcel].accusative)),
+            paragraphs.map((p) => p === "77362BA7" ? "Оказывается, так тоже можно — Ивану не пришлось подниматься на кран." : p === "5A05E1F5" ? "Иван с комфортом расположился в специальном кресле, включил систему удаленного управления и погрузил подарок за считаные минуты." : source(p)),
           );
           for (const text of option.result) expect(text).not.toMatch(/\(.+?\)/);
         });

@@ -17,13 +17,15 @@ async function fixture() {
   roots.push(root);
   await mkdir(path.join(root, "src"));
   await mkdir(path.join(root, "public/fonts"), { recursive: true });
-  for (const weight of ["regular", "medium", "bold"]) {
-    const name = `normalidad-proxy-${weight}.woff2`;
-    await copyFile(fileURLToPath(new URL(`../public/fonts/${name}`, import.meta.url)), path.join(root, "public/fonts", name));
+  for (const [weight, fixtureWeight] of Object.entries({ light: "regular", regular: "medium", medium: "bold" })) {
+    const name = `normalidad-compact-${weight}.woff2`;
+    // Use the OFL fixture, not private client fonts, to test the subsetter in CI.
+    const source = new URL(`../public/fonts/normalidad-proxy-${fixtureWeight}.woff2`, import.meta.url);
+    await copyFile(fileURLToPath(source), path.join(root, "public/fonts", name));
   }
   await writeFile(path.join(root, "index.html"), '<script type="module" src="/src/main.js"></script>');
   await writeFile(path.join(root, "src/main.js"), 'import "./index.css"; console.log("Шрифт");');
-  await writeFile(path.join(root, "src/index.css"), ["regular", "medium", "bold"].map((weight) => `@font-face { font-family: "Fixture-${weight}"; src: url("/fonts/normalidad-proxy-${weight}.woff2") format("woff2"); font-display: swap; }`).join("\n"));
+  await writeFile(path.join(root, "src/index.css"), ["light", "regular", "medium"].map((weight) => `@font-face { font-family: "Fixture-${weight}"; src: url("/fonts/normalidad-compact-${weight}.woff2") format("woff2"); font-display: swap; }`).join("\n"));
   return root;
 }
 
@@ -42,14 +44,14 @@ async function runBuild(root: string, singleFile = false) {
 
 test("font subsets keep Cyrillic, source symbols and unchanged originals; changing copy invalidates hashed URLs", async () => {
   const root = await fixture();
-  const original = await readFile(path.join(root, "public/fonts/normalidad-proxy-regular.woff2"));
+  const original = await readFile(path.join(root, "public/fonts/normalidad-compact-regular.woff2"));
   const first = await runBuild(root);
   expect(first.assets).toHaveLength(3);
   expect(first.style).not.toContain("/fonts/");
   expect(first.style).not.toContain("__VITE_ASSET__");
   expect(first.style).toContain("font-display:swap");
   for (const asset of first.assets) {
-    expect(asset.fileName).toMatch(/^assets\/optimized-normalidad-proxy-(regular|medium|bold)-[\w-]+\.woff2$/);
+    expect(asset.fileName).toMatch(/^assets\/optimized-normalidad-compact-(light|regular|medium)-[\w-]+\.woff2$/);
     expect(first.style).toContain(path.basename(asset.fileName));
     expect(Buffer.byteLength(asset.source)).toBeLessThan(original.length);
   }
@@ -61,7 +63,7 @@ test("font subsets keep Cyrillic, source symbols and unchanged originals; changi
   const receipt = JSON.parse(await readFile(path.join(root, ".tmp-work/optimized-fonts.json"), "utf8"));
   expect(receipt.fonts[0].codepoints).toContain("Ω".codePointAt(0));
   expect(second.assets[0].fileName).not.toBe(first.assets[0].fileName);
-  expect(await readFile(path.join(root, "public/fonts/normalidad-proxy-regular.woff2"))).toEqual(original);
+  expect(await readFile(path.join(root, "public/fonts/normalidad-compact-regular.woff2"))).toEqual(original);
 }, 60_000);
 
 test("nested and single-file CSS URLs resolve to emitted files", async () => {
@@ -88,7 +90,7 @@ test("development CSS uses original fonts and broad alphabets cover future copy"
   const server = await createServer({ root, configFile: false, logLevel: "silent", plugins: [optimizedFonts()] });
   try {
     const css = await server.transformRequest("/src/index.css");
-    expect(css?.code).toContain("/fonts/normalidad-proxy-regular.woff2");
+    expect(css?.code).toContain("/fonts/normalidad-compact-regular.woff2");
     expect(css?.code).not.toContain("optimized-normalidad");
   } finally { await server.close(); }
 });

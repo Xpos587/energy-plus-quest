@@ -1143,7 +1143,7 @@ function drawSign(
   c.textAlign = "center";
   c.textBaseline = "middle";
   const size = Math.min(h * 0.78, w * 0.24);
-  c.font = `700 ${size}px "Roboto Condensed", Arial, sans-serif`;
+  c.font = `700 ${size}px "Normalidad Compact", Arial, sans-serif`;
   if ("letterSpacing" in c)
     (c as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing =
       `${size * 0.08}px`;

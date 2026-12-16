@@ -14,7 +14,7 @@
   border-radius: 22px;
   background: #fff;
   box-shadow: 0 1px 0 #075d9b14, 0 8px 22px #075d9b2e;
-  color: #10324f;
+  color: var(--graphite);
   font-size: 15px;
   font-weight: 700;
   line-height: 1.25;
@@ -40,7 +40,7 @@
   height: 32px;
   border-radius: 50%;
   background: #fff1e8;
-  color: #ff6a13;
+  color: var(--orange);
 }
 .tapIcon svg {
   position: relative;
@@ -52,7 +52,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border: 2px solid #ff6a13;
+  border: 2px solid var(--orange);
   border-radius: 50%;
   opacity: 0;
 }
@@ -113,6 +113,8 @@
    Start-aligned, the chip leaves the top right to the pins. */
 @media (max-width: 560px) {
   .tapHint[data-align="start"] {
+    max-width:min(236px,calc(100% - 24px));
+    font-size:13px;
     left: 12px;
     transform: none;
     animation-name: chipInStart;

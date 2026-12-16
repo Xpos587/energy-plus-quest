@@ -13,7 +13,7 @@ test("compile-check mode never generates share images or starts font tooling", a
 test("share page is the sender's certificate in third person with absolute preview tags", () => {
   expect(rankName("Вы — логистический гик!")).toBe("Логистический гик");
   expect(rankName("Вы — логист будущего.")).toBe("Логист будущего");
-  const assets = { art: "data:image/webp;base64,A", brand: "data:image/svg+xml;base64,B", regular: "data:font/woff2;base64,C", bold: "data:font/woff2;base64,D" };
+  const assets = { art: "data:image/webp;base64,A", brand: "data:image/svg+xml;base64,B", regular: "data:font/woff2;base64,C", medium: "data:font/woff2;base64,D" };
   const html = sharePage("Логистический гик", "https://example.test/game/r/student-energy/", assets);
   expect(html).toContain('<meta property="og:image" content="https://example.test/game/r/student-energy/card.jpg">');
   expect(html).toContain('<meta property="og:title" content="Сертификат: Логистический гик">');
@@ -24,6 +24,7 @@ test("share page is the sender's certificate in third person with absolute previ
   expect(certificate).toContain('<p class="lead">Участник игры «Доставляем радость» получил звание</p>');
   expect(certificate).toContain('<p class="rank">Логистический гик</p>');
   expect(certificate).toContain(`src="${assets.art}"`);
+  for (const font of [assets.regular, assets.medium]) expect(html).toContain(`src:url(${font})`);
   expect(certificate).not.toMatch(/<a\b|<button\b/);
   /* One quiet CTA, outside the certificate. */
   expect(html.match(/<a\b[^>]*>[^<]*<\/a>/g)).toEqual(['<a class="cta" href="../../?start">Пройти игру самому</a>']);

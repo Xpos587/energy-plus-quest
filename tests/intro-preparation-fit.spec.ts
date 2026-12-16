@@ -29,6 +29,7 @@ async function fits(page: Page) {
 }
 for (const [width, height] of [
   [320, 568],
+  [375, 667],
   [390, 844],
   [844, 390],
   [1440, 900],
@@ -42,7 +43,16 @@ for (const [width, height] of [
     await fits(page);
     await page.locator("[data-intro-enter]").click();
     await fits(page);
-    await page.locator("[data-intro-next]").click();
+    const route = page.getByRole("list", { name: "Этапы доставки в игре" });
+    const stops = route.getByRole("listitem");
+    await expect(stops).toHaveCount(5);
+    const lead = (await page.locator('[data-page="0"] p').boundingBox())!;
+    const first = (await stops.first().boundingBox())!;
+    const last = (await stops.last().boundingBox())!;
+    const next = page.locator("[data-intro-next]");
+    expect(first.y).toBeGreaterThanOrEqual(lead.y + lead.height);
+    expect(last.y + last.height).toBeLessThanOrEqual((await next.boundingBox())!.y);
+    await next.click();
     await fits(page);
     await page.getByRole("button", { name: "Назад", exact: true }).click();
     await expect(page.locator("[data-intro-next]")).toBeVisible();

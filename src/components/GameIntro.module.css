@@ -1,5 +1,5 @@
 /* ===== Shell ===== */
-.intro{--ink:#041327;--text:#173851;--muted:#4a6a82;--blue:#075d9b;--sky:#d9edf6;--line:#b9d8ea;min-height:100dvh;color:#06466d;background:var(--sky);font-family:var(--font-brand);display:flex;flex-direction:column}
+.intro{--ink:var(--graphite);--text:var(--graphite);--muted:var(--muted-text);--sky:var(--media-paper);--line:#bbbdbc;min-height:100dvh;color:var(--graphite);background:var(--sky);font-family:var(--font-brand);display:flex;flex-direction:column}
 .intro button{cursor:pointer}
 .intro button:focus-visible{outline:3px solid #ff5500;outline-offset:5px}
 .brand{position:relative;z-index:3;flex:none;display:flex;align-items:center;gap:22px;padding:22px 3.5vw;background:var(--sky)}
@@ -7,40 +7,47 @@
 
 .primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 28px;border:0;border-radius:12px;min-height:60px;font-family:inherit;font-size:var(--type-action);line-height:var(--type-control-leading);font-weight:700;transition:background-color .15s ease,transform .15s ease}
 .primary{background:var(--blue);color:#fff;min-width:210px}
-.primary:hover{background:#004b80}
+.primary:hover{background:var(--action-primary-hover)}
 .secondary{background:var(--action-secondary);color:var(--action-secondary-text);box-shadow:inset 0 0 0 1.5px var(--action-secondary-border)}
 .secondary:hover{background:var(--action-secondary-hover)}
 .primary:active,.secondary:active{transform:scale(.98)}
 .primary svg,.secondary svg{flex:none;width:24px;height:24px}
 
 /* ===== Cover (unchanged composition) ===== */
-.cover{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(180deg,#d9edf6 0%,#d9edf6 40%,#cde6f2 100%);isolation:isolate}
+.cover{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--sky);isolation:isolate}
 .coverPicture{display:contents}
+/* The settlement only exists in the extended cover. Both layers share one crop. */
+@media (min-width:701px) and (orientation:landscape){
+  .coverPicture{display:block;position:absolute;inset:0 -1px -1px 0;z-index:-2;mask-image:linear-gradient(to bottom,transparent,#000 8%)}
+  .coverPicture .coverArt{inset:0;width:100%;height:100%;mask-image:none;z-index:auto}
+  .coverPicture::after{content:"";position:absolute;inset:0;background:url("./intro-settlement.svg") 50% 72%/cover no-repeat;pointer-events:none}
+}
 .coverArt{position:absolute;inset:0 -1px -1px 0;width:calc(100% + 1px);height:calc(100% + 1px);object-fit:cover;object-position:50% 72%;display:block;z-index:-2;mask-image:linear-gradient(to bottom,transparent 0%,#000 8%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 8%)}
-.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#d9edf6 0%,#d9edf6e8 22%,#d9edf677 40%,transparent 65%);pointer-events:none}
+.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#e3dfd5 0%,#e3dfd5e8 22%,#e3dfd577 40%,transparent 65%);pointer-events:none}
 .copy{width:min(53%,740px);padding:clamp(44px,7vh,76px) 0 100px 5.5vw}
-.cover h1{font-size:clamp(72px,7.4vw,120px);font-weight:700;line-height:.94;letter-spacing:-.03em;margin:0 0 28px;color:var(--blue)}
+.cover h1{font-size:clamp(54px,7.4vw,120px);font-weight:500;line-height:1;letter-spacing:-.015em;margin:0 0 28px;color:var(--graphite)}
 .promise{max-width:440px;font-size:var(--type-body);line-height:var(--type-body-leading);margin:0 0 32px;color:var(--text)}
 @media (min-width:701px){
   .copy{position:relative;isolation:isolate;display:grid;grid-template-columns:fit-content(100%);align-content:start}
   .copy h1{grid-area:1/1}.copy .promise{grid-area:2/1}.copy .primary{grid-area:3/1;justify-self:start}
-  .copy::before{content:"";grid-area:1/1/3/2;margin:-48px -110px -40px -90px;z-index:-1;background:radial-gradient(ellipse farthest-side at 35% 45%,#d9edf6 0%,#d9edf6 60%,#d9edf6e0 72%,#d9edf680 86%,#d9edf600 100%);pointer-events:none}
+  .copy::before{content:"";grid-area:1/1/3/2;margin:-48px -110px -40px -90px;z-index:-1;background:radial-gradient(ellipse farthest-side at 35% 45%,#e3dfd5 0%,#e3dfd5 60%,#e3dfd5e0 72%,#e3dfd580 86%,#e3dfd500 100%);pointer-events:none}
 }
 @media (min-width:1700px){.copy{padding-top:8vh}}
 @media (max-width:700px){
   .brand{gap:14px;padding:16px}
+  .intro{height:100dvh;min-height:0}
   .cover{display:flex;flex-direction:column}
   .copy{width:100%;padding:36px 24px 6px}
-  .copy h1{font-size:clamp(48px,13.8vw,76px);line-height:1;margin-bottom:22px}
+  .copy h1{font-size:clamp(40px,13vw,76px);line-height:1;margin-bottom:22px}
   .promise{max-width:350px;margin-bottom:24px}
   .primary{min-height:56px;min-width:184px;padding:14px 24px}
-  .coverArt{order:1;position:relative;width:100%;height:clamp(290px,43dvh,420px);object-fit:cover;object-position:42% center;right:0;bottom:0;flex:1;min-height:290px;margin-top:12px;mask-image:linear-gradient(to bottom,transparent,#000 8%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%)}
+  .coverArt{order:1;position:relative;width:100%;height:clamp(290px,43dvh,420px);object-fit:cover;object-position:42% center;right:0;bottom:0;flex:1;min-height:0;margin-top:12px;mask-image:linear-gradient(to bottom,transparent,#000 8%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 8%)}
   .cover::after{display:none}
 }
 @media (max-width:360px){
   .brand{gap:10px;padding:12px}
   .copy{padding:28px 20px 4px}.copy h1{font-size:48px;margin-bottom:18px}.promise{margin-bottom:20px}
-  .coverArt{height:260px;min-height:260px}.primary{min-height:52px}
+  .coverArt{height:260px}.primary{min-height:52px}
 }
 @media (min-width:701px) and (max-width:1000px) and (orientation:portrait){
   .cover{display:flex;flex-direction:column}
@@ -54,14 +61,14 @@
 @keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* ===== Briefings ===== */
-.lesson{position:relative;isolation:isolate;flex:1;display:flex;min-height:0;padding:clamp(20px,4vh,44px) clamp(20px,5vw,72px) clamp(16px,3vh,32px);background:linear-gradient(180deg,#d9edf6 0%,#e6f2f9 100%);overflow:hidden}
+.lesson{position:relative;isolation:isolate;flex:1;display:flex;min-height:0;padding:clamp(20px,4vh,44px) clamp(20px,5vw,72px) clamp(16px,3vh,32px);background:linear-gradient(180deg,#e3dfd5 0%,#ffffff 100%);overflow:hidden}
 .lessonInner{flex:1;display:flex;flex-direction:column;width:100%;max-width:1240px;min-height:0;margin:0 auto}
 .page{flex:1;display:flex;flex-direction:column;min-height:0;outline:none}
-.lesson h1{margin:0 0 clamp(14px,2.4vh,24px);font-size:var(--type-feature-title);line-height:var(--type-title-leading);letter-spacing:-.02em;color:var(--blue)}
+.lesson h1{margin:0 0 clamp(14px,2.4vh,24px);font-size:var(--type-feature-title);line-height:var(--type-title-leading);letter-spacing:-.02em;color:var(--graphite)}
 .lesson p{margin:0}
 
 /* Page 0 — story + the journey the player is about to make. */
-.lead{max-width:58ch;margin:0;font-size:var(--type-body);line-height:var(--type-body-leading);font-weight:600;color:var(--ink)}
+.lead{max-width:100%;margin:0;font-size:var(--type-body);line-height:var(--type-body-leading);font-weight:400;color:var(--ink)}
 .route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;margin:auto 0;padding:0;list-style:none;--route-pad:clamp(20px,4vh,48px);--stop:clamp(96px,10vw,148px);--link-gap:14px}
 /* Variant B1 «тихая линия» (18.11): one axis per stage — photo circle, name, scene title; a thin line with a chevron between circles. */
 .stop{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
@@ -69,9 +76,9 @@
 .stopArt img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .stopArt b{position:absolute;left:4%;top:4%;display:grid;place-items:center;width:clamp(28px,2.6vw,40px);height:clamp(28px,2.6vw,40px);border-radius:50%;background:var(--blue);color:#fff;font-size:clamp(14px,1.3vw,20px);line-height:1;box-shadow:0 0 0 clamp(3px,.3vw,4px) #fff}
 .stopLink{position:absolute;top:calc(var(--stop) / 2 - 1.5px);left:calc(50% + var(--stop) / 2 + var(--link-gap));width:calc(100% - var(--stop) - 2 * var(--link-gap));border-top:3px solid #9cc3dd}
-.stopLink::after{content:"";position:absolute;left:50%;top:-15.5px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003ca6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 2px 6px #075d9b33}
+.stopLink::after{content:"";position:absolute;left:50%;top:-15.5px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e73f0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 2px 6px #075d9b33}
 .stop:last-child .stopLink{display:none}
-.stopCaption{margin-top:clamp(8px,1.6vh,16px);max-width:12em;font-size:clamp(19px,1.85vw,30px);line-height:1.12;font-weight:700;color:var(--blue);text-wrap:balance}
+.stopCaption{margin-top:clamp(8px,1.6vh,16px);max-width:12em;font-size:clamp(18px,1.65vw,26px);line-height:1.2;font-weight:500;color:var(--graphite);text-wrap:balance}
 
 
 /* Navigation */
@@ -89,11 +96,13 @@
 /* Phones: the route becomes a vertical timeline. */
 @media (max-width:700px){
   .lesson{padding:16px 20px 12px}
-  .lead{line-height:1.35}
+  .lead{line-height:1.25}
   /* The five stages are the screen: a vertical line of big stage objects. */
   /* The timeline owns the height left under the lead: stops spread evenly, no dead band. */
   /* Phones: each remaining caption centres on its stage illustration. */
-  .route{--stop:clamp(52px,18vw,76px);--link-gap:clamp(16px,2.7vh,24px);flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:var(--link-gap);margin-top:12px;padding:0}
+  .route{container-type:size;--link-gap:clamp(14px,2.3dvh,22px);flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:var(--link-gap);margin-top:18px;padding:0}
+  /* Share the remaining height between five illustrations and four gaps. */
+  .route .stop{--stop:min(18vw,76px,calc(20cqh - .8 * var(--link-gap)));flex:none}
   .stop{display:grid;grid-template-columns:var(--stop) minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px;align-content:center;text-align:left}
   .stopArt{grid-row:1/3;padding:4px;box-shadow:0 6px 14px #075d9b33}
   .stopArt b{left:-4px;top:-4px;width:26px;height:26px;font-size:13px;box-shadow:0 0 0 3px #fff}
@@ -109,13 +118,13 @@
 @media (max-width:360px) and (max-height:650px){
   .intro{height:100dvh;min-height:0}
   .brand{padding:8px 12px}
-  .copy{padding:18px 18px 0}.copy h1{font-size:44px;margin-bottom:10px}.promise{line-height:1.25;margin-bottom:12px}
+  .copy{padding:18px 18px 0}.copy h1{font-size:40px;margin-bottom:10px}.promise{line-height:1.25;margin-bottom:12px}
   .cover .primary{min-height:44px;padding:8px 14px;font-size:15px}
   .coverArt{min-height:0;height:auto;margin-top:0}
   .lesson{padding:8px 12px}
   .lesson h1{font-size:26px;margin-bottom:8px}
   .lead{line-height:1.3}
-  .route{--stop:50px;--link-gap:10px;margin-top:8px}
+  .route{--link-gap:8px;margin-top:14px}
   .stopLink::after{display:none}
   .lessonActions{margin-top:8px}
   .lessonActions>button{min-height:44px;padding:6px 8px;font-size:15px}
@@ -145,11 +154,12 @@
 }
 /* 320×568: the timeline stays vertical, only the icon and the label shrink. */
 @media (max-width:700px) and (max-height:700px){
-  .route{--stop:50px;--link-gap:12px}
+  .route{--link-gap:8px}
   .stopLink::after{display:none}
   .stop{column-gap:14px}
-  .stopCaption{font-size:17px}
-  .lead{line-height:1.3}
+  .stopCaption{font-size:16px}
+  .stopArt b{width:20px;height:20px;font-size:12px;box-shadow:0 0 0 2px #fff}
+  .lead{line-height:1.2}
 }
 
 /* ===== Page 1 — the waybill arrives as a letter =====
@@ -158,7 +168,7 @@
    the legend and the form stay quiet beneath it. */
 .letter{position:relative;flex:none;width:100%;max-width:1080px;margin:auto;display:flex;flex-direction:column;gap:clamp(14px,2.6vh,28px);padding:clamp(26px,4.4vh,52px) clamp(24px,4.4vw,64px) clamp(20px,3.4vh,40px);border-radius:6px;background:#fff;box-shadow:0 1px 0 var(--line),0 28px 60px -22px #075d9b40;color:var(--text)}
 /* Air-mail edge in the brand orange and blue: the one cue that this is post. */
-.letter::before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(-45deg,#ff5500 0 10px,#fff 10px 15px,#003ca6 15px 25px,#fff 25px 30px)}
+.letter::before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(-45deg,#ff5500 0 10px,#fff 10px 15px,var(--blue) 15px 25px,#fff 25px 30px)}
 .letterHead{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-bottom:clamp(14px,2.4vh,24px);border-bottom:1px solid #e1ecf3}
 .hiddenTitle{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .letterHead .invitation{margin:0;align-self:center}
@@ -271,8 +281,8 @@
 @keyframes stampDown{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
 @media (min-width:1001px){
   .lessonInner{max-width:1400px}
-  .lesson h1{font-size:clamp(40px,4.4vw,72px);line-height:1;letter-spacing:-.03em}
-  .lead{max-width:46ch;line-height:1.3}
+  .lesson h1{font-size:clamp(40px,4.4vw,72px);line-height:1.1;letter-spacing:-.015em}
+  .lead{max-width:clamp(560px,50%,740px);line-height:1.2}
 }
 /* Waybill: one column, read top to bottom: where → what to do → what scores → next step */
 @media (min-width:701px) and (min-height:501px){

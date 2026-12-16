@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3166" height="2225" viewBox="0 0 3166 2225">
+  <title>Ветроуказатель, погрузчик и стена склада</title>
+  <!-- Transparent detail layer for the northern settlement on the landscape cover. -->
+  <defs>
+    <linearGradient id="sand" x2="1" y2="1">
+      <stop stop-color="#f6dfb4"/><stop offset="1" stop-color="#ecd1a2"/>
+    </linearGradient>
+    <linearGradient id="ground" x2="0" y2="1">
+      <stop stop-color="#f5deb6"/><stop offset="1" stop-color="#edd2a7"/>
+    </linearGradient>
+    <g id="wheel" stroke="#514b48" stroke-width="1.6">
+      <ellipse cx="-2" rx="6" ry="10" fill="#343d43"/>
+      <ellipse rx="5.6" ry="9.8" fill="#424957"/>
+      <ellipse cx="1" rx="3.2" ry="5.8" fill="#a4afaf"/>
+      <ellipse cx="1" rx="1" ry="2.5" fill="#676d77" stroke="none"/>
+    </g>
+  </defs>
+  <g transform="translate(1600 480)">
+    <!-- Wall footing, bare gravel and the shadow cast by the warehouse. -->
+    <path fill="url(#sand)" d="M751 356l44-35 25 12-29 39-23 13z"/>
+    <path fill="#ad9576" opacity=".61" d="M751 355l43-37 33 4-41 46-22-2z"/>
+    <path d="M746 355l46-38v17l-39 33z" fill="#888487" stroke="#685f58" stroke-width="1.7"/>
+    <path d="M751 355l40-33" stroke="#afa9a3" stroke-width="2"/>
+    <!-- The windsock is open on the mast side and narrows downwind. -->
+    <path fill="url(#sand)" d="M398 181l26-5 50 6 16 24-12 27-70 2z"/>
+    <path d="M418 230l37-5 29 3-4 3-28-1z" fill="#c6a579"/>
+    <path stroke="#685b55" stroke-width="3" stroke-linecap="round" d="M418 190v39m-6 1h12"/>
+    <path stroke="#a59279" stroke-width="1" d="M417 190v37"/>
+    <path d="M417 190l10-9v18z" fill="none" stroke="#775844" stroke-width="1.6"/>
+    <path d="M427 181q18 1 43 15l-2 8q-28-7-41-5z" fill="#df693c" stroke="#985438" stroke-width="1.6"/>
+    <path d="M433 182l8 2q-4 7-3 15l-7-1q-1-8 2-16m16 5 7 3q-3 4-3 10l-7-1q0-6 3-12" fill="#fff3d4"/>
+    <ellipse cx="427" cy="190" rx="3.5" ry="9" fill="#994937" stroke="#f28d57" stroke-width="1.6"/>
+    <!-- Yard truck facing south-west, with a glazed cab and two lowered forks. -->
+    <path fill="url(#ground)" d="M315 409l33-20 1-13 30-22 32-19 18 42 13 14-66 44-25-3-7-11-6 12-18 1z"/>
+    <path d="M353 372l34-26v-31l21-14v33l-43 35" fill="#939ba1" stroke="#706b64" stroke-width="1.8"/>
+    <path d="M390 320l14-10v18l-14 10z" fill="#81898c" stroke="#696765"/>
+    <path fill="#b49976" opacity=".68" d="M330 426l61-43 36 7-44 36-26 3z"/>
+    <g stroke="#574d44" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+      <use href="#wheel" x="354" y="401"/>
+      <path d="M350 387l31-25 26 5v21l-33 25-24-5z" fill="#d88e37"/>
+      <path d="M375 390l32-23v20l-32 25z" fill="#be742d"/>
+      <path d="M351 387l30-25 26 5-32 24z" fill="#ffd172"/>
+      <path d="M355 387v-21l17-12 19 3v23l-16 12z" fill="#50616a"/>
+      <path d="M374 369l17-12v22l-17 12z" fill="#748d99"/>
+      <path d="M357 369l14 2v13l-14-2z" fill="#a4b9bd" stroke="none"/>
+      <path d="M353 366l17-13 23 3-19 13z" fill="#f2bd61"/>
+      <path d="M380 370l7-5m-8 11 8-6" stroke="#bed0ce" stroke-width="1.3"/>
+      <path d="M354 386l18 3v8l-18-3z" fill="#f5b954"/>
+      <use href="#wheel" x="377" y="410"/>
+      <use href="#wheel" x="402" y="390"/>
+      <path d="M349 376v33l17 3v-33z" fill="none" stroke="#3f4b52" stroke-width="3.2"/>
+      <path d="M349 409l-19 13m36-10-19 13" stroke="#4c5153" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

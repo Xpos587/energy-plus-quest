@@ -4,11 +4,21 @@
   width: 340px;
   max-width: 100%;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .large {
   flex-basis: 484px;
   width: 484px;
+}
+
+.stacked { display: none; }
+
+/* The 34.49 / 484 Energy+ mark must be at least 20 CSS px tall. */
+@container (width < 282px) {
+  .lockup:has(.stacked) > img { display: none !important; }
+  .stacked { display: grid; width: 106px; justify-items: center; gap: 4px; }
+  .stacked img { display: block; height: auto; }
 }
 
 @media (max-width: 700px) {
@@ -17,10 +27,9 @@
 }
 
 @media (max-width: 360px) {
-  .lockup { flex-basis: 260px; width: 260px; }
   .large { flex-basis: 290px; width: 290px; }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
-  .lockup { flex-basis: 280px; width: 280px; }
+  .lockup { flex-basis: 284px; width: 284px; }
 }

@@ -27,6 +27,8 @@ describe("inventoryScene", () => {
     const names = parcelNames[parcel];
     const resolve = (text: string) =>
       text
+        .replaceAll("(коробку)", parcel === "boat" ? "лодку" : "коробку")
+        .replaceAll("(Коробку)", parcel === "boat" ? "Лодку" : "Коробку")
         .replaceAll("(сюрприза)", names.genitive)
         .replaceAll("(сюрприз)", names.accusative)
         .replaceAll("(Подарок)", names.accusative[0].toUpperCase() + names.accusative.slice(1))
@@ -40,7 +42,7 @@ describe("inventoryScene", () => {
           parcel === "camera" ? "в конце" : "в середине",
         );
     it(`${parcel}: exact introduction`, () =>
-      expect(inventoryScene.intro(context)).toEqual([scenarioParagraph("769F13F3")]));
+      expect(inventoryScene.intro(context)).toEqual(["Ваш подарок наконец приехал на склад в Лабытнанги. Здесь он проведет пару дней, а потом отправится на барже дальше на Север. Давайте решим, где его разместить."]));
     for (const [id, label, results, scoreId, scores] of branches) {
       it(`${parcel}: ${id} exact copy, provenance, score and art`, () => {
         const option = inventoryScene.options(context).find((o) => o.id === id);

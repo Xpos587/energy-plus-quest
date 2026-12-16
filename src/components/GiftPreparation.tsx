@@ -39,7 +39,7 @@ export function GiftPreparation({ state, onAction, onBackToIntro }: Props) {
         : parcels;
   const title =
     state.step === "profile"
-      ? "Кто ты?"
+      ? "Кто вы?"
       : state.step === "recipient"
         ? "Кому отправим подарок?"
         : `Что отправим ${state.recipient ? recipientDative[state.recipient] : "в подарок"}?`;

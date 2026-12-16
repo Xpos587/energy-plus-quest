@@ -120,6 +120,7 @@ test("final card and actions fit narrow and landscape screens", async ({
 }) => {
   for (const viewport of [
     { width: 320, height: 568 },
+    { width: 375, height: 667 },
     { width: 844, height: 390 },
   ]) {
     await page.setViewportSize(viewport);
@@ -131,6 +132,8 @@ test("final card and actions fit narrow and landscape screens", async ({
     expect(overflow).toBeLessThanOrEqual(1);
     await expect(
       page.getByRole("button", { name: "Поделиться", exact: true }),
-    ).toBeInViewport();
+    ).toBeInViewport({ ratio: 1 });
+    const totals = page.locator("[data-certificate-totals]");
+    expect(await totals.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
   }
 });

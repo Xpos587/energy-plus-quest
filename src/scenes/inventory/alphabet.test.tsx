@@ -19,6 +19,11 @@ describe("warehouse alphabet follows gift names and starts at receiving", () => 
         recipient: "alva",
         profile: "student",
       } as const;
+      const options = inventoryScene.options(context);
+      const entrance = options.find((item) => item.id === "entrance")!;
+      const wms = options.find((item) => item.id === "wms")!;
+      expect(entrance.label).toContain(parcel === "boat" ? "Разместить лодку" : "Разместить коробку");
+      expect(wms.result.join(" ")).toContain(parcel === "boat" ? "Лодку быстро погрузили" : "Коробку быстро погрузили");
       const host = document.createElement("div");
       host.innerHTML = renderToStaticMarkup(
         <inventoryScene.Art

@@ -70,6 +70,25 @@ jobs:
             type=raw,value=latest
             type=sha
 
+      - name: Restore private Normalidad web fonts
+        # Split on full base64 groups so each chunk stays below the Actions limit.
+        env:
+          LIGHT_B64: ${{ secrets.QUEST_FONT_LIGHT_1 }}${{ secrets.QUEST_FONT_LIGHT_2 }}${{ secrets.QUEST_FONT_LIGHT_3 }}
+          REGULAR_B64: ${{ secrets.QUEST_FONT_REGULAR_1 }}${{ secrets.QUEST_FONT_REGULAR_2 }}${{ secrets.QUEST_FONT_REGULAR_3 }}
+          MEDIUM_B64: ${{ secrets.QUEST_FONT_MEDIUM_1 }}${{ secrets.QUEST_FONT_MEDIUM_2 }}${{ secrets.QUEST_FONT_MEDIUM_3 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$LIGHT_B64" | base64 --decode > public/fonts/normalidad-compact-light.woff2
+          printf '%s' "$REGULAR_B64" | base64 --decode > public/fonts/normalidad-compact-regular.woff2
+          printf '%s' "$MEDIUM_B64" | base64 --decode > public/fonts/normalidad-compact-medium.woff2
+          sha256sum --check <<'FONT_SUMS'
+          97357f53d56eb182beef57afed8e7f49921f34f1ce8a7778d2ab682346559a90  public/fonts/normalidad-compact-light.woff2
+          3bdd4808e3947cc0715a7b436138dee0ee263595ccb12737ce2d1f6600d0f7f8  public/fonts/normalidad-compact-medium.woff2
+          2931b69eac2dc19becc19843b2a93d8e7c8ff08f916bbba875db3e30953f43ea  public/fonts/normalidad-compact-regular.woff2
+          FONT_SUMS
+
       - name: Build and push
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:

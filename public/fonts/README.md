@@ -1,14 +1,24 @@
-# Prototype typography
+# Game typography
 
-All font assets required by the interface are included in this archive and
-loaded locally by the application. No external font service is required.
+The game uses the Normalidad Compact web fonts from the Energy+ visual guide
+(page 28, web archive). Supply these three private build inputs in this directory
+before starting Vite or building a release. Copy the original WOFF2 files without
+converting them; do not commit the fonts, archive or purchase documents.
 
-The `normalidad-proxy-*.woff2` files contain Roboto Condensed (regular, medium
-and bold), licensed under the bundled `OFL-Roboto.txt`. They are the existing
-prototype/cutscene font, not copies of the commercial Normalidad family.
-CSS names the bundled font accurately; Verdana remains the system fallback.
+| Original | Local name |
+| --- | --- |
+| Normalidad Compact-Light-Web.woff2 | normalidad-compact-light.woff2 |
+| Normalidad Compact-Regular-Web.woff2 | normalidad-compact-regular.woff2 |
+| Normalidad Compact-Medium-Web.woff2 | normalidad-compact-medium.woff2 |
 
-`roboto-condensed-semibold.woff2` is the weight-600 instance of Google Fonts'
-[Roboto Condensed variable font](https://github.com/google/fonts/tree/main/ofl/robotocondensed),
-used as `Quest Choice` for the approved Figma choice labels. It uses the same
-bundled OFL license. This avoids substituting weight 700 for SemiBold.
+The [game stylesheet](../../src/index.css) maps the faces to 300, 400 and 500.
+Arial is a fallback only. The [build plugin](../../scripts/optimized-fonts.ts)
+subsets the three faces. The [share renderer](../../scripts/share-pages.ts)
+uses the same web sources for JPEGs and embeds subsets in standalone HTML.
+
+The public media archive still contains Roboto Condensed under the original
+normalidad-proxy names for tooling and tests only. [OFL-Roboto.txt](OFL-Roboto.txt)
+applies to Roboto Condensed, not to Normalidad. Public media hydration does not
+supply the private fonts; provision them separately on a clean build host.
+The [deployment workflow](../../.github/workflows/deploy.yml) joins three base64
+chunks per weight from repository secrets and verifies each file before building.

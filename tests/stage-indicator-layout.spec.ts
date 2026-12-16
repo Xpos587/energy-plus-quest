@@ -18,6 +18,19 @@ async function checkProgress(header: Locator, step: number) {
       .querySelector('i[data-leg="current"]')!
       .getBoundingClientRect();
     return {
+      energyHeight: [
+        ...el.querySelectorAll<HTMLImageElement>("[data-brand-lockup] img"),
+      ]
+        .map(
+          (img) =>
+            img.getBoundingClientRect().height *
+            (img.src.endsWith("quest-brand-lockup.svg")
+              ? 34.49 / 65.94
+              : img.src.endsWith("energy-plus-logo.svg")
+                ? 1
+                : 0),
+        )
+        .reduce((a, b) => Math.max(a, b), 0),
       top: current.top - h.top,
       bottom: h.bottom - current.bottom,
       logoGap:
@@ -39,6 +52,7 @@ async function checkProgress(header: Locator, step: number) {
   expect(geometry.top).toBeGreaterThanOrEqual(3.9);
   expect(geometry.bottom).toBeGreaterThanOrEqual(3.9);
   expect(Math.abs(geometry.top - geometry.bottom)).toBeLessThanOrEqual(1);
+  expect(geometry.energyHeight).toBeGreaterThanOrEqual(20);
   expect(geometry.logoGap).toBeGreaterThanOrEqual(8);
   expect(geometry.right).toBeGreaterThanOrEqual(8);
   for (const circle of geometry.circles) {
@@ -66,7 +80,7 @@ for (const [index, [scene, choice]] of [
       const next = page.getByRole("button", {
         name: /^(Далее|К выбору|К сцене)$/,
       });
-      if (scene !== "compact") await expect(next).toBeVisible();
+      await expect(page.locator("[data-scene-header]")).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       for (let n = 0; n < 30 && (await next.isVisible()); n++)
         await next.click();
@@ -76,7 +90,7 @@ for (const [index, [scene, choice]] of [
       );
     }
     await page.evaluate(() => document.fonts.ready);
-    const header = page.locator("[data-scene-briefing] > div:first-child");
+    const header = page.locator("[data-scene-header]");
     await header
       .locator("img")
       .evaluateAll((imgs) =>
@@ -86,7 +100,7 @@ for (const [index, [scene, choice]] of [
     const { width, height } = page.viewportSize()!;
     const portraitCompact = width <= 900 && height >= width;
     expect((await header.boundingBox())!.height).toBe(
-      portraitCompact ? 48 : 56,
+      portraitCompact || (height <= 500 && width > height) ? 48 : 64,
     );
     await checkProgress(header, index + 1);
 
@@ -96,7 +110,7 @@ for (const [index, [scene, choice]] of [
       await page.locator(`[data-hotspot="${choice}"]`).focus();
       await page.keyboard.press("Enter");
     }
-    if (scene !== "lastmile" && scene !== "carrier")
+    if (scene !== "compact" && scene !== "carrier")
       await page.locator("[data-choice-confirm]").click();
     const resultHeader = page.locator("[data-header-result]");
     await expect(resultHeader).toBeVisible({ timeout: 15_000 });

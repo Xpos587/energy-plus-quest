@@ -46,7 +46,7 @@ const compactHeadings: Record<ParcelId, Record<string, string>> = {
     "place-1": "Не рассчитали нагрузку",
     "place-2": "Лодка разбила посуду",
     "place-3": "Лодка не поместилась в нишу",
-    "place-4": "Лодку закрепили стоя",
+    "place-4": "Поставили на корму",
     auto: "Вы сэкономили время",
   },
 };

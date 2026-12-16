@@ -1,4 +1,3 @@
-import { parcelNames } from "../names";
 import { scenarioParagraph as source } from "../../game/scenarioDocument";
 import type { SceneContext, SceneDefinition } from "../types";
 import { CraneArt } from "./CraneArt";
@@ -28,14 +27,19 @@ const choices = [
   },
 ] as const;
 
-export function craneOptions(context: SceneContext) {
-  const gift = parcelNames[context.parcel];
+const craneCopy: Record<string, string> = {
+  "53B56B9E": "Ваш подарок уже на причале — его вместе с другими грузами привезли со склада в порт на беспилотном тягаче.",
+  "4C1A9E27": "Баржа скоро уйдет, до нужного крана далеко, а подарок еще на причале. Иван ждет ваших распоряжений.",
+  "77362BA7": "Оказывается, так тоже можно — Ивану не пришлось подниматься на кран.",
+  "5A05E1F5": "Иван с комфортом расположился в специальном кресле, включил систему удаленного управления и погрузил подарок за считаные минуты.",
+};
+const text = (id: string) => craneCopy[id] ?? source(id);
+
+export function craneOptions(_context: SceneContext) {
   return choices.map((choice) => ({
     id: choice.id,
     label: source(choice.label),
-    result: choice.result.map((id) => (id === "77362BA7"
-      ? "Оказывается, так тоже можно — Ивану не пришлось подниматься на кран."
-      : source(id)).replaceAll("(подарок)", gift.accusative)),
+    result: choice.result.map(text),
     score: { ...choice.score },
     sourceIds: [choice.label, ...choice.result, choice.scoreId],
   }));
@@ -46,9 +50,7 @@ export const craneScene: SceneDefinition = {
   number: 4,
   title: source("726CB289", "structure").replace("Сцена 4. ", ""),
   product: source("4F0A1B91", "structure").replace("Целевой продукт: ", ""),
-  intro: () => craneIntroSourceIds.map((id, index) => index === 0
-    ? "Ваш подарок уже на причале — его вместе с другими грузами привезли со склада в порт на беспилотном тягаче."
-    : source(id)),
+  intro: () => craneIntroSourceIds.map(text),
   options: craneOptions,
   Art: CraneArt,
 };

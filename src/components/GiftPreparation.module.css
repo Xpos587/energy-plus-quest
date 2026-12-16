@@ -6,7 +6,7 @@
   display: grid;
   place-items: center;
   padding: 80px clamp(12px, 4vw, 48px) 20px;
-  background: #e8f0f2;
+  background: var(--media-paper);
   color: var(--navy);
 }
 .backdrop {
@@ -34,7 +34,7 @@
   grid-template-rows: auto auto minmax(0, 1fr);
   gap: 18px;
   padding: 24px;
-  background: #fffdfa;
+  background: var(--paper);
   border-radius: 28px;
   box-shadow: 0 16px 48px #12354d18;
 }
@@ -56,7 +56,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #315f80;
+  color: var(--graphite);
   font: inherit;
   font-size: var(--type-action);
   line-height: var(--type-control-leading);
@@ -148,25 +148,22 @@
   padding: 10px;
   font-size: var(--type-choice);
   line-height: var(--type-control-leading);
-  background: #fffdfa;
+  background: var(--paper);
   border-top: 1px solid #d7e1e7;
 }
 .option:focus-visible,
 .back:focus-visible {
-  outline: 3px solid #075a90;
+  outline: 3px solid var(--action-primary-hover);
   outline-offset: 3px;
 }
 .option:active {
-  border-color: #ff6200;
+  border-color: var(--orange);
   transform: translateY(2px);
 }
 @media (hover: hover) {
   .option:hover {
-    border-color: #ff6200;
+    border-color: var(--orange);
     transform: translateY(-3px);
-  }
-  .back:hover {
-    color: #075a90;
   }
 }
 @media (max-width: 640px) {

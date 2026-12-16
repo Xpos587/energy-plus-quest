@@ -68,7 +68,10 @@ export function logistProfileCopy(
   const type = logistType(profile, scores);
   const paragraphs = (profile === "student" ? student : professional)[type].map(
     (id) =>
-      scenarioParagraph(id)
+      (id === "42D17C78"
+        ? "В «Газпромнефть-Снабжении» знают, что энергия — в людях."
+        : scenarioParagraph(id)
+      )
         .replace("(название персонажа)", recipientDative[recipient])
         .replace(" (ссылка сайт/страницу HH)", ""),
   );

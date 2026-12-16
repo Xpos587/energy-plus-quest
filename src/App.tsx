@@ -215,7 +215,7 @@ function CarrierScreen({
   // The client's wording: the criteria live in the question itself, plain
   // text, no goal chips (the map shows reliability: smoke and shake).
   // Egor 25.11: one line on the card, no separate «Задание».
-  const taskQuestion = "Наш подарок — в начале пути. Давайте найдем подходящего перевозчика, который доставит его в далекие Лабытнанги. Для этого выберите одну из фур на карте.";
+  const taskQuestion = "Наш подарок — в начале пути. Давайте найдем подходящего перевозчика, который доставит его в далекий город Лабытнанги. Для этого выберите одну из фур на карте.";
   const panel = useRef<HTMLElement>(null);
   const choiceTrigger = useRef<HTMLElement | null>(null);
   useEffect(() => {
