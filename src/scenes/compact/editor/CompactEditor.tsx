@@ -645,7 +645,7 @@ export function CompactEditor() {
             >
               <option value="boat">Лодка</option>
               <option value="camera">Фотоаппарат</option>
-              <option value="socks">Носки</option>
+              <option value="socks">Лукошко с ягодами</option>
             </select>
           </label>
           <label>

@@ -78,7 +78,8 @@ export async function stageStatic(source, destination, nginxConfig) {
   // silently omit one when its runtime URL becomes dynamically constructed.
   const endings = [
     ...["alva", "khor", "arseniy"].flatMap(recipient =>
-      ["socks", "boat", "camera"].map(parcel => `scene-art/resolution-v2/${recipient}-${parcel}.webp`)),
+      ["boat", "camera"].map(parcel => `scene-art/resolution-v2/${recipient}-${parcel}.webp`)),
+    ...["alva", "khor", "arseniy"].map(recipient => `scene-art/berries-v1/${recipient}.webp`),
     ...["student", "professional"].flatMap(profile =>
       ["energy", "empathy", "efficiency", ...(profile === "student" ? ["future"] : [])]
         .map(type => `scene-art/certificates-v1/${profile}-${type}.webp`)),

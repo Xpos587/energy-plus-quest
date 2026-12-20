@@ -67,6 +67,8 @@ export function ResultCopy({ paragraphs, title, titleTabIndex, children, navigat
   useLayoutEffect(() => {
     onDisplayedBeatChange?.(displayedBeat);
   }, [displayedBeat, onDisplayedBeatChange]);
+  // Only bind prepositions in visible text. Keep accessible names and titles unchanged.
+  const nextText = navigation?.nextLabel.replace(/(?<!\S)(в|к|на) /giu, "$1\u00a0");
   const atEnd = continuous || activePage >= pages.length - 1;
   const advance = () => {
     if (!atEnd) setPosition(pages.slice(0, activePage + 1).reduce((length, part) => length + part.length, 0));
@@ -95,8 +97,8 @@ export function ResultCopy({ paragraphs, title, titleTabIndex, children, navigat
             <button className={styles.back} type="button" aria-label={navigation.backLabel} title={navigation.backLabel} onClick={navigation.onBack}>
               <span>{navigation.backLabel === "Пройти сцены заново" ? "Заново" : navigation.backLabel === "Назад к машинам" ? "К машинам" : navigation.backLabel}</span>
               {navigation.backLabel === "Пройти сцены заново"
-                ? <RotateCcw aria-hidden="true" size={24} />
-                : <ArrowLeft aria-hidden="true" size={24} />}
+                ? <RotateCcw className="action-icon" aria-hidden="true" size={24} />
+                : <ArrowLeft className="action-icon" aria-hidden="true" size={24} />}
             </button>
             <div className={styles.resultFeedback} data-result-feedback>
               <ScoreDelta scores={navigation.scores} />
@@ -104,10 +106,10 @@ export function ResultCopy({ paragraphs, title, titleTabIndex, children, navigat
             {!atEnd || navigation.onNext ? (
               <button className={styles.next} type="button" aria-label={atEnd ? navigation.nextLabel : "Читать дальше"} title={atEnd ? navigation.nextLabel : "Читать дальше"} onClick={advance}>
                 {/* Reserve both labels so pagination cannot change its own available height. */}
-                <span className={styles.actionLabel} data-next-label={navigation.nextLabel} data-reading-label="Читать дальше">
-                  <span>{atEnd ? navigation.nextLabel : "Читать дальше"}</span>
+                <span className={styles.actionLabel} data-next-label={nextText} data-reading-label="Читать дальше">
+                  <span>{atEnd ? nextText : "Читать дальше"}</span>
                 </span>
-                <ArrowRight aria-hidden="true" size={24} />
+                <ArrowRight className="action-icon" aria-hidden="true" size={24} />
               </button>
             ) : <span className={styles.done} aria-hidden="true"><Check size={24} /></span>}
           </footer>

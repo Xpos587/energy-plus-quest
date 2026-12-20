@@ -48,7 +48,7 @@ test("parcel and recipient names stay grammatical in the next decision", async (
 }) => {
   for (const [recipient, parcel, expected] of [
     ["alva", "camera", "фотоаппарат"],
-    ["khor", "socks", "вязаные носки"],
+    ["khor", "socks", "лукошко с ягодами"],
     ["arseniy", "boat", "лодку"],
   ] as const) {
     await openCarrier(page, "professional", recipient, parcel);

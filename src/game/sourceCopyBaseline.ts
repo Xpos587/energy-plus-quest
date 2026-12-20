@@ -1,3 +1,4 @@
+import { basketTitle } from "./berryCopy";
 import { scenarioParagraph } from "./scenarioDocument";
 // Canonical Markdown player copy; visual and mechanic blocks are rejected.
 // Only grammatical placeholders and paragraph edges change.
@@ -12,7 +13,7 @@ const prompt = intro.slice(intro.lastIndexOf(". ") + 2);
 export const sourceCopy = {
   profileHeading: "Кто отправится в путь?", profiles: ["Студент", "Профессиональный логист"],
   recipientHeading: "Выберите получателя", recipients: ["Майма", "Хабт", "Арсений"],
-  parcelHeading: "Что будет в посылке?", parcels: ["Фотоаппарат", "Вязаные носки", "Лодка"],
+  parcelHeading: "Что будет в посылке?", parcels: ["Фотоаппарат", basketTitle, "Лодка"],
   carrierPrompt: prompt, carrierBriefing: intro.slice(0, -prompt.length).trim(),
   carrierAutoSelect: scenarioParagraph("3B38D1EB", "mixed").replace(/^Кнопка «|»$/g, ""),
   outcomes: {

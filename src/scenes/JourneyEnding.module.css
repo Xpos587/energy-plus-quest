@@ -8,6 +8,7 @@
   background: var(--media-paper);
   color: var(--graphite);
 }
+.ending:has(> .composition) { background: var(--white); }
 .brand { display: flex; flex: none; align-items: center; }
 .composition {
   flex: 1;
@@ -23,7 +24,7 @@
 .art { width: 100%; max-width: min(680px, 64dvh); justify-self: center; overflow: hidden; border-radius: 18px; }
 .art picture, .art img { display: block; width: 100%; }
 .art img { height: auto; aspect-ratio: 1; object-fit: contain; }
-.copy h1 { margin: 0 0 22px; color: var(--graphite); font-size: clamp(32px, 3.2vw, 62px); line-height: 1.08; }
+.copy h1 { text-wrap: balance; margin: 0 0 22px; color: var(--graphite); font-size: clamp(32px, 3.2vw, 62px); line-height: 1.08; }
 .copy h1:focus { outline: none; }
 .copy p { font-weight: 300; margin: 0 0 28px; max-width: 53ch; text-wrap: pretty; /* Notion: keep the complete text, wrap rather than clip. */ font-size: var(--type-body); line-height: 1.4; }
 .copy button {

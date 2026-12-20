@@ -43,7 +43,7 @@ it("shows scene 2 condition with its choice, separates later conditions and reme
     await click(host.querySelector('[data-hotspot="place-1"]'));
     for (let i = 0; i < 40 && find("Читать дальше"); i++)
       await click(find("Читать дальше"));
-    await click(find("Поехали в Лабытнанги!"));
+    await click(find("Поехали в Лабытнанги!"));
     expect(host.querySelector("[data-scene]")?.getAttribute("data-scene")).toBe(
       "inventory",
     );

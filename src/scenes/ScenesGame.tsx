@@ -316,7 +316,9 @@ function ScenesSession({
     : scene.id === "inventory"
       ? (intro[0].split(/(?<=\.)\s+/u).at(-1) ?? title)
       // Teo 04.12: the last mile asks in these words, after its story.
-      : scene.id === "lastmile" ? "Какой транспорт выбрать для доставки подарка?" : "Как погрузить подарок на баржу?";
+      : scene.id === "lastmile"
+        ? context.parcel === "socks" ? "Какой транспорт выбрать для доставки ягод?" : "Какой транспорт выбрать для доставки подарка?"
+        : "Как погрузить подарок на баржу?";
   const resultParagraphs =
     selected?.result.map((paragraph) =>
       scene.id === "inventory"

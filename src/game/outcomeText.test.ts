@@ -16,8 +16,8 @@ describe("final October scenario copy and approved onboarding labels", () => {
       interpolateOutcome(
         "Ваш (подарок) доехал до цели без остановок.",
         "Майма",
-        "вязаные носки",
-      ),
+        "ягоды",
+      ).replaceAll(" ", " "),
     ).toBe("Ваш подарок доехал до цели без остановок.");
   });
   it("preserves the original briefing and inflects the delivery placeholder", () => {
@@ -25,11 +25,11 @@ describe("final October scenario copy and approved onboarding labels", () => {
     expect(carrierQuestion).toBe(sourceCopy.carrierPrompt);
     for (const [gift, expected] of [
       ["фотоаппарат", "фотоаппарата"],
-      ["вязаные носки", "вязаных носков"],
+      ["ягоды", "ягод"],
       ["лодку", "лодки"],
     ])
       expect(
-        interpolateOutcome("с доставкой {parcelGenitive}", "Майма", gift),
+        interpolateOutcome("с доставкой {parcelGenitive}", "Майма", gift).replaceAll(" ", " "),
       ).toBe(`с доставкой ${expected}`);
   });
   it("keeps short recipient names and approved choice labels", () => {
@@ -57,7 +57,7 @@ describe("final October scenario copy and approved onboarding labels", () => {
             recipient.title,
             parcel.accusativeTitle,
           );
-          expect(result).toBe(
+          expect(result.replaceAll(" ", " ")).toBe(
             expected.body
               .replaceAll("(подарок)", "подарок")
               .replaceAll("{recipientDative}", ({ Майма: "Майме", Хабт: "Хабту", Арсений: "Арсению" } as Record<string, string>)[recipient.title])

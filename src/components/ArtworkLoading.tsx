@@ -32,7 +32,7 @@ export function ArtworkLoading({
       </span>
       {status === "error" && (
         <button type="button" onClick={onRetry}>
-          <RotateCcw size={18} aria-hidden="true" />
+          <RotateCcw className="action-icon" size={18} aria-hidden="true" />
           Повторить
         </button>
       )}

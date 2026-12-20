@@ -100,7 +100,8 @@ test("ships every ending image referenced by the real screen sources and rejects
   const root = await mkdtemp(join(tmpdir(), "quest-stage-endings-"));
   const source = join(root, "build");
   const families = {
-    "resolution-v2": ["alva", "khor", "arseniy"].flatMap(recipient => ["socks", "boat", "camera"].map(parcel => `${recipient}-${parcel}`)),
+    "resolution-v2": ["alva", "khor", "arseniy"].flatMap(recipient => ["boat", "camera"].map(parcel => `${recipient}-${parcel}`)),
+    "berries-v1": ["alva", "khor", "arseniy"],
     "certificates-v1": ["student-energy", "student-empathy", "student-efficiency", "student-future", "professional-energy", "professional-empathy", "professional-efficiency"],
   };
   try {

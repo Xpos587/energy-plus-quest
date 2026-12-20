@@ -36,10 +36,10 @@ describe("inventoryScene", () => {
         .replaceAll("(подарок)", names.accusative)
         .replaceAll("(подарке)", names.prepositional)
         .replaceAll("(подарка)", names.genitive)
-        .replaceAll("(буква)", { camera: "Ф", socks: "Н", boat: "Л" }[parcel])
+        .replaceAll("(буква)", { camera: "Ф", socks: "Я", boat: "Л" }[parcel])
         .replace(
           "в середине/в конце (в зависимости от первой буквы слова названия подарка – Н, Л, Ф)",
-          parcel === "camera" ? "в конце" : "в середине",
+          parcel !== "boat" ? "в конце" : "в середине",
         );
     it(`${parcel}: exact introduction`, () =>
       expect(inventoryScene.intro(context)).toEqual(["Ваш подарок наконец приехал на склад в Лабытнанги. Здесь он проведет пару дней, а потом отправится на барже дальше на Север. Давайте решим, где его разместить."]));
@@ -47,8 +47,8 @@ describe("inventoryScene", () => {
       it(`${parcel}: ${id} exact copy, provenance, score and art`, () => {
         const option = inventoryScene.options(context).find((o) => o.id === id);
         if (!option) throw new Error(`Missing warehouse option: ${id}`);
-        expect(option.label).toBe(resolve(inventoryRewrites[label] ?? scenarioParagraph(label)));
-        expect(option.result.join(" ")).toBe(results.map((p) => resolve(inventoryRewrites[p] ?? scenarioParagraph(p))).join(" "));
+        expect(option.label.replaceAll(" ", " ")).toBe(resolve(inventoryRewrites[label] ?? scenarioParagraph(label)));
+        expect(option.result.join(" ").replaceAll(" ", " ")).toBe(results.map((p) => resolve(inventoryRewrites[p] ?? scenarioParagraph(p))).join(" ").replaceAll(" ", " "));
         expect(option.sourceIds).toEqual([label, ...results, scoreId]);
         expect(option.score).toEqual({
           energy: scores[0],

@@ -161,7 +161,7 @@ test("edge-to-edge outcomes stay filled when switching phone and desktop", async
   );
   await page.setViewportSize({ width: 440, height: 956 });
   await page.goto("/");
-  for (const name of ["Профессионал", "Хор", "Вязаные носки", "№3"]) {
+  for (const name of ["Профессионал", "Хор", "Лукошко с ягодами", "№3"]) {
     await page.getByRole("button", { name, exact: true }).click();
   }
   for (const [width, height] of [

@@ -6,8 +6,7 @@ import cameraArtwork from "../../design/scene-01/assets/current/choices/camera.w
 import cameraTallArtwork from "../../design/scene-01/assets/current/choices/camera-tall.webp";
 import khorArtwork from "../../design/scene-01/assets/current/choices/khor.webp";
 import professionalArtwork from "../../design/scene-01/assets/current/choices/professional.webp";
-import socksArtwork from "../../design/scene-01/assets/current/choices/socks.webp";
-import socksTallArtwork from "../../design/scene-01/assets/current/choices/socks-tall.webp";
+import basketArtwork from "../../design/berries-2026-12-19/choice.webp";
 import studentArtwork from "../../design/scene-01/assets/current/choices/student.webp";
 import studentCard from "../../design/preparation-outpaint-2026-10-11/student.webp";
 import professionalCard from "../../design/preparation-outpaint-2026-10-11/professional.webp";
@@ -15,7 +14,6 @@ import alvaCard from "../../design/preparation-outpaint-2026-10-11/alva.webp";
 import khorCard from "../../design/preparation-outpaint-2026-10-11/khor.webp";
 import arseniyCard from "../../design/preparation-outpaint-2026-10-11/arseniy.webp";
 import cameraCard from "../../design/preparation-outpaint-2026-10-11/camera.webp";
-import socksCard from "../../design/preparation-outpaint-2026-10-11/socks.webp";
 import boatCard from "../../design/preparation-outpaint-2026-10-11/boat.webp";
 import type { CarrierId } from "./types";
 import { imageAsset } from "./imageAssets";
@@ -38,14 +36,13 @@ export const choiceArtwork: Record<string, string> = {
   khor: khorArtwork,
   arseniy: arseniyArtwork,
   camera: cameraArtwork,
-  socks: socksArtwork,
+  socks: basketArtwork,
   boat: boatArtwork,
 };
 
 export const choiceCardArtwork: Record<string, string> = {
   ...choiceArtwork,
   camera: cameraTallArtwork,
-  socks: socksTallArtwork,
   boat: boatTallArtwork,
 };
 
@@ -53,7 +50,7 @@ export const choiceCardArtwork: Record<string, string> = {
 export const preparationCardArtwork: Record<string, string> = {
   student: studentCard, professional: professionalCard,
   alva: alvaCard, khor: khorCard, arseniy: arseniyCard,
-  camera: cameraCard, socks: socksCard, boat: boatCard,
+  camera: cameraCard, socks: basketArtwork, boat: boatCard,
 };
 
 export const outcomeArtwork: Record<

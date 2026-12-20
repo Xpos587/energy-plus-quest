@@ -1648,7 +1648,8 @@
   box-sizing: border-box;
   grid-column: auto;
   grid-row: 1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* «Эффективность» needs more room on 320px screens; keep equal columns when they fit. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(min(110px, 39%), 1fr);
   align-items: center;
   width: 100%;
   min-width: 0;

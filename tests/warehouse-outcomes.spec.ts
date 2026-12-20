@@ -31,7 +31,7 @@ const branches = [
 for (const width of [320, 390]) {
   for (const [parcel, letter, range] of [
     ["camera", "Ф", "Ф–Э"],
-    ["socks", "Н", "Н–У"],
+    ["socks", "Я", "Ю–Я"],
     ["boat", "Л", "Л–М"],
   ]) {
     test(`${width}px ${parcel}: all warehouse results keep scenario copy, image and score on mobile`, async ({
@@ -77,9 +77,9 @@ for (const width of [320, 390]) {
         await image.evaluate((img: HTMLImageElement) => img.decode());
         await expect(image).toHaveAttribute(
           "src",
-          new RegExp(`/${key.replace("inventory-", "outcome-")}\\.webp$`),
+          key === "inventory-alphabet-socks" ? /berries-v1\/alphabet\.webp$/ : new RegExp(`/${key.replace("inventory-", "outcome-")}\\.webp$`),
         );
-        const resultText = await readResult(page);
+        const resultText = (await readResult(page)).replaceAll(" ", " ");
         expect(resultText).toContain(branch.copy);
         if (branch.id === "keeper") {
           expect(resultText).toContain("не рассказал");

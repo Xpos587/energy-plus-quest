@@ -46,12 +46,12 @@ function TerminalStand({ x, y }: { x: number; y: number }) {
 }
 
 // The boat keeps the same width as in the loaded truck (cut from its art).
-// Camera and socks are side-view sprites drawn for the floor, with their own
+// Camera and basket are side-view sprites drawn for the floor, with their own
 // contact shadow, so they rest on the ground instead of floating.
 const waitingGift: Record<ParcelId, { source: string; size: [number, number]; crop?: string; path?: string }> = {
   boat: { source: imageAsset('compact-art/boat-zone1-axle-v53.png'), crop: '82 434 500 130', size: [380, 99], path: 'M12 67Q12 30 55 21L125 7 162 12 353 28 406 31 423 12 466 8 482 19 485 35 497 49 498 79 473 101 426 114 124 117 67 114 39 100 19 84Z' },
   camera: { source: imageAsset('compact-art/waiting-camera-v1.png'), size: [88, 45] },
-  socks: { source: imageAsset('compact-art/waiting-socks-v1.png'), size: [80, 42] },
+  socks: { source: imageAsset('scene-art/berries-v1/waiting.webp'), size: [72, 64] },
 };
 
 export function CargoBay({

@@ -18,7 +18,7 @@ const cardName: Record<string, string> = {
   khor: "Оленю Хабту",
   arseniy: "Вахтовику Арсению",
   ...Object.fromEntries(
-    parcels.map((p) => [p.id, p.accusativeTitle[0].toUpperCase() + p.accusativeTitle.slice(1)]),
+    parcels.map((p) => [p.id, p.id === "socks" ? p.title : p.accusativeTitle[0].toUpperCase() + p.accusativeTitle.slice(1)]),
   ),
 };
 
@@ -36,7 +36,9 @@ export function GiftPreparation({ state, onAction, onBackToIntro }: Props) {
       ? profiles
       : state.step === "recipient"
         ? recipients
-        : parcels;
+        : state.recipient === "khor"
+          ? [...parcels].sort((a, b) => Number(b.id === "socks") - Number(a.id === "socks"))
+          : parcels;
   const title =
     state.step === "profile"
       ? "Кто вы?"
@@ -85,7 +87,7 @@ export function GiftPreparation({ state, onAction, onBackToIntro }: Props) {
                   : onAction({ type: "BACK" })
               }
             >
-              <ArrowLeft size={20} strokeWidth={2} aria-hidden="true" />
+              <ArrowLeft className="action-icon" size={20} strokeWidth={2} aria-hidden="true" />
               Назад
             </button>
           )}

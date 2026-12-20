@@ -3,7 +3,7 @@ import { openInventory } from "./inventory-fixture";
 
 for (const [parcel, letter] of [
   ["camera", "Ф"],
-  ["socks", "Н"],
+  ["socks", "Я"],
   ["boat", "Л"],
 ] as const) {
   test(`${parcel}: alphabet marker, sign and result refer to the same gift`, async ({
@@ -37,7 +37,7 @@ for (const [parcel, letter] of [
     await result.evaluate((element: HTMLImageElement) => element.decode());
     await expect(result).toHaveAttribute(
       "src",
-      new RegExp(`outcome-alphabet-${parcel}.webp$`),
+      parcel === "socks" ? /berries-v1\/alphabet\.webp$/ : new RegExp(`outcome-alphabet-${parcel}.webp$`),
     );
     await expect(result).toHaveAttribute("alt", /по алфавиту/);
   });

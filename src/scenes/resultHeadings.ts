@@ -30,10 +30,10 @@ export const carrierHeadings: Record<string, string> = {
 const compactHeadings: Record<ParcelId, Record<string, string>> = {
   socks: {
     "place-1": "Веселый полет",
-    "place-2": "Носки заняли слишком много места",
+    "place-2": "Дорогие ягоды",
     "place-3": "Оптимальная загрузка",
     "place-4": "Недогруз!",
-    auto: "Быстро и компактно!",
+    auto: "Быстро и компактно!",
   },
   camera: {
     "place-1": "Дзынь!",

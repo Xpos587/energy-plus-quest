@@ -63,7 +63,7 @@ it.each(branches)(
       }
       expect(
         host.querySelector("[data-resolution-art]")?.getAttribute("src"),
-      ).toContain(`${recipient}-${parcel}`);
+      ).toContain(parcel === "socks" ? `berries-v1/${recipient}.webp` : `${recipient}-${parcel}`);
       await act(async () =>
         root.render(
           <ScenesGame key="reload" persistenceKey={key} context={context} />,
@@ -71,7 +71,7 @@ it.each(branches)(
       );
       expect(
         host.querySelector("[data-resolution-art]")?.getAttribute("src"),
-      ).toContain(`${recipient}-${parcel}`);
+      ).toContain(parcel === "socks" ? `berries-v1/${recipient}.webp` : `${recipient}-${parcel}`);
     } finally {
       await act(async () => root.unmount());
       host.remove();

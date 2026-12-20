@@ -1,3 +1,4 @@
+import { compactResultArtwork } from "./resultArtwork";
 import { imageAsset } from "../../game/imageAssets";
 import type { ParcelId } from "../../game/types";
 
@@ -5,15 +6,15 @@ const assets: Record<ParcelId, Record<string, readonly [string, string]>> = {
   socks: {
     "place-1": [
       "socks-scatter",
-      "Незакрепленные носки перемещаются при перевозке",
+      "Лукошко опрокинулось, часть ягод рассыпалась по кузову",
     ],
-    "place-2": ["socks-dishes", "Носки закреплены на ящике с посудой"],
-    "place-3": ["socks-niche", "Носки компактно закреплены между коробками"],
+    "place-2": ["socks-dishes", "Лукошко закреплено на ящике с посудой"],
+    "place-3": ["socks-niche", "Лукошко со сложенной ручкой закреплено в нише над коробками"],
     "place-4": [
       "socks-space",
-      "Маленький подарок занимает большое грузовое место",
+      "Над лукошком у кабины осталось много свободного места",
     ],
-    auto: ["socks-niche", "Носки компактно закреплены между коробками"],
+    auto: ["socks-niche", "Лукошко со сложенной ручкой закреплено в нише над коробками"],
   },
   camera: {
     "place-1": ["camera-dishes-broken", "Упавший фотоаппарат повредил тарелку"],
@@ -54,7 +55,9 @@ const assets: Record<ParcelId, Record<string, readonly [string, string]>> = {
 
 export function compactArtwork(parcel: ParcelId, selectedId: string) {
   const entry = assets[parcel][selectedId];
-  return entry
-    ? { src: imageAsset(`compact-art/outcomes/${entry[0]}.png`), alt: entry[1] }
-    : undefined;
+  if (!entry) return undefined;
+  const src = parcel === "socks"
+    ? compactResultArtwork[`${parcel}:${selectedId}`]
+    : imageAsset(`compact-art/outcomes/${entry[0]}.png`);
+  return { src, alt: entry[1] };
 }

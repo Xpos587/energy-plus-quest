@@ -58,17 +58,18 @@ for (const parcel of ['camera', 'socks']) test(`${parcel} place two uses boxed g
  await target.click();
  await expect(page.locator('[data-world-scene="compact"]')).toHaveAttribute('data-placement','2');
 
- await expect(page.locator(`[data-cargo-view] > image:not([filter])[href*="${parcel}-zone2-v"]`)).toHaveCount(1);
+ const artwork = parcel === "socks" ? "berries-v1/place-2.webp" : "camera-zone2-v";
+ await expect(page.locator(`[data-cargo-view] > image:not([filter])[href*="${artwork}"]`)).toHaveCount(1);
  await expect(page.getByRole('button',{name:/^(Поехали в Лабытнанги!|Читать дальше)$/})).toBeInViewport({ratio:1});
- const framing = await page.locator('[data-world-plane]').evaluate(el => {
+ const framing = await page.locator('[data-world-plane]').evaluate((el, width) => {
    const r=el.getBoundingClientRect();
-   return {boxedCameraWidth:r.width*132/1368,boxedCameraHeight:r.height*75/1149};
- });
+   return {boxWidth:r.width*width/1368,boxHeight:r.height*75/1149};
+ }, parcel === "socks" ? 120 : 132);
  console.log(`${info.project.name} ${parcel} box: ${JSON.stringify(framing)}`);
  await page.screenshot({path:`.tmp-work/compact-header/${info.project.name}-${parcel}2.png`});
  await page.getByRole('button',{name:'Изменить выбор',exact:true}).click();
  await expect(page.locator('[data-camera-detail]')).toHaveCount(0);
- await expect(page.locator(`[data-cargo-view] > image[href*="${parcel}-zone2-v"]`)).toHaveCount(0);
+ await expect(page.locator(`[data-cargo-view] > image[href*="${artwork}"]`)).toHaveCount(0);
  for (const id of ['place-1','place-2','place-3','place-4'])
    await expect(page.locator(`[data-hotspot="${id}"]`)).toBeInViewport({ratio:1});
 

@@ -165,7 +165,7 @@ export function GameIntro({
                   type="button"
                   onClick={() => turnPage(page - 1)}
                 >
-                  <ArrowLeft size={24} aria-hidden="true" />
+                  <ArrowLeft className="action-icon" size={24} aria-hidden="true" />
                   <span>Назад</span>
                 </button>
                 <span
@@ -185,7 +185,7 @@ export function GameIntro({
                     onClick={() => turnPage(1)}
                   >
                     Правила игры{" "}
-                    <ArrowRight size={24} aria-hidden="true" />
+                    <ArrowRight className="action-icon" size={24} aria-hidden="true" />
                   </button>
                 ) : (
                   <button
@@ -194,7 +194,7 @@ export function GameIntro({
                     type="button"
                     onClick={onStart}
                   >
-                    Выбрать героя <ArrowRight size={24} aria-hidden="true" />
+                    Выбрать героя <ArrowRight className="action-icon" size={24} aria-hidden="true" />
                   </button>
                 )}
               </nav>

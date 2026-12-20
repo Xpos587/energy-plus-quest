@@ -111,7 +111,7 @@ export function ChoiceInspection({
           disabled={confirming}
           onClick={onCancel}
         >
-          <ArrowLeft size={18} aria-hidden="true" />
+          <ArrowLeft className="action-icon" size={18} aria-hidden="true" />
           {cancelLabel}
         </button>
         <button
@@ -122,7 +122,7 @@ export function ChoiceInspection({
           aria-busy={confirming || undefined}
           onClick={onConfirm}
         >
-          <Check size={18} aria-hidden="true" />
+          <Check className="action-icon" size={18} aria-hidden="true" />
           Подтвердить выбор
         </button>
       </div>

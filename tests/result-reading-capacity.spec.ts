@@ -43,7 +43,7 @@ for (const [width, height] of [[1440, 900], [1280, 720], [390, 844], [320, 568]]
         const { carriers } = await import(contentURL);
         const { interpolateOutcome } = await import(outcomeURL);
         const carrier = carriers.find((c: { id: string }) => c.id === choice);
-        return interpolateOutcome([carrier.resultTitle, carrier.resultBody].filter(Boolean).join(' '), 'Хабт', 'вязаные носки');
+        return interpolateOutcome([carrier.resultTitle, carrier.resultBody].filter(Boolean).join(' '), 'Хабт', 'ягоды');
       }, choice);
       await inspect(`carrier:${choice}`, expected);
       await page.getByRole('button', { name: 'Изменить выбор', exact: true }).click();

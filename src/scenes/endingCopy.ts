@@ -1,3 +1,4 @@
+import { berryCopy } from "../game/berryCopy";
 import { scenarioParagraph } from "../game/scenarioDocument";
 import type { ParcelId, ProfileId, RecipientId, Scores } from "../game/types";
 
@@ -18,7 +19,12 @@ export function endingHeading(recipient: RecipientId) {
   );
 }
 export function endingGiftCopy(parcel: ParcelId, recipient: RecipientId) {
-  const ids = { socks: "4624DDDD", camera: "0F6040AE", boat: "7A9DFB12" };
+  if (parcel === "socks") return berryCopy(parcel, {
+    alva: "Сегодня на ужин в ненецкой семье — густой ягодный суп!",
+    khor: "В Арктике растет брусника, но с наступлением холодов ягод в тундре уже не найдешь. Так что для северного оленя ваш подарок — настоящий деликатес!",
+    arseniy: "Ягоды напомнили ему о бабушке и о даче, где он проводил каждое лето в детстве.",
+  }[recipient]);
+  const ids = { camera: "0F6040AE", boat: "7A9DFB12" };
   return scenarioParagraph(ids[parcel], "mixed")
     .replace(/^- /, "")
     .replace(/ \(для [^)]+\)/, "")

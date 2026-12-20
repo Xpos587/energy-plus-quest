@@ -259,6 +259,7 @@
 }
 @media (max-width:360px){
   .lessonActions>.secondary{width:48px;padding:0;justify-content:center}
+  .lessonActions>.secondary svg{translate:none}
   .lessonActions>.secondary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 /* 320×568: the waybill must end above the start button (it overlapped by ~65px). */

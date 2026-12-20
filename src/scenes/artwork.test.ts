@@ -109,7 +109,7 @@ describe("current artwork for every delivery context", () => {
         "/scene-art/barge-v7/wide/plate.webp",
       );
       for (const option of ["entrance", "keeper", "wms", "alphabet"]) {
-        const path = `/scene-art/warehouse-results-v4/outcome-${option === "alphabet" ? `alphabet-${context.parcel}` : option}.webp`;
+        const path = option === "alphabet" && parcel === "socks" ? "/scene-art/berries-v1/alphabet.webp" : `/scene-art/warehouse-results-v4/outcome-${option === "alphabet" ? `alphabet-${context.parcel}` : option}.webp`;
         expect(sceneOutcomeImage("inventory", option, context)).toBe(path);
         expect(existsSync(`public${path}`), path).toBe(true);
       }

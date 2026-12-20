@@ -1,4 +1,5 @@
 import { scenarioParagraph as source } from "../../game/scenarioDocument";
+import { berryCopy } from "../../game/berryCopy";
 import { parcelNames, recipientNames } from "../names";
 import type { SceneContext, SceneDefinition, SceneOption } from "../types";
 import { LastmileArt } from "./LastmileArt";
@@ -26,8 +27,8 @@ export const lastmileScene: SceneDefinition = {
  id:"lastmile", number:5, title:"Последние препятствия",
  product:"технологичные транспортные средства, которые использует «Снабжение»",
  intro:({recipient,parcel})=>[
-  source("6B6E0ADA").replace("(имя персонажа)",recipientNames[recipient].dative),
+  berryCopy(parcel, source("6B6E0ADA").replace("(имя персонажа)",recipientNames[recipient].dative)),
   source("4A484891"),source("5214BC84"),
-  source("51C60484").replace("(название подарка)",parcelNames[parcel].genitive).replace("(имени персонажа)",recipientNames[recipient].dative),
+  berryCopy(parcel, source("51C60484").replace("(название подарка)",parcelNames[parcel].genitive).replace("(имени персонажа)",recipientNames[recipient].dative)),
  ], options:lastmileOptions, Art:LastmileArt,
 };

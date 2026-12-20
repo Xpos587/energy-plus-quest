@@ -59,16 +59,16 @@ describe("compactScene source contract", () => {
   for (const parcel of Object.keys(cases) as ParcelId[]) {
     it(`${parcel}: inflects the placeholders and keeps one ask in the question`, () => {
       const [story, question] = compactScene.intro(context(parcel));
-      expect(story).toContain(`разместить ${parcel === "socks" ? "носки" : parcelNames[parcel].accusative} в кузове`);
-      expect(question).toBe("Выберите лучшее из оставшихся мест.");
+      expect(story.replaceAll(" ", " ")).toContain(`разместить ${parcel === "socks" ? "лукошко с ягодами" : parcelNames[parcel].accusative} в кузове`);
+      expect(question.replaceAll(" ", " ")).toBe("Выберите лучшее из оставшихся мест.");
     });
     cases[parcel].forEach(([paragraphs, scores, values], index) => {
       it(`${parcel} / ${ids[index]}: exact paragraphs, score and provenance`, () => {
         const option = compactScene.options(context(parcel))[index];
         expect(option.id).toBe(ids[index]);
         expect(option.label).toBe(copy(labels[index], "structure"));
-        expect(option.result).toEqual(
-          paragraphs.flatMap((p) => copy(p).replace("(персонаж)", "Майма").split("\n\n")),
+        expect(option.result.map(line => line.replaceAll(" ", " "))).toEqual(
+          paragraphs.flatMap((p) => copy(p).replace("(персонаж)", "Майма").replace("(персонажу)", "Майме").split("\n\n")),
         );
         expect(option.score).toEqual({
           energy: values[0],
@@ -84,13 +84,13 @@ describe("compactScene source contract", () => {
       });
     });
   }
-  it("resolves every recipient in nominative and does not branch on profile", () => {
+  it("resolves the spill recipient in dative and does not branch on profile", () => {
     for (const recipient of ["alva", "khor", "arseniy"] as const) {
       const ctx = { ...context("socks"), recipient };
-      expect(compactScene.options(ctx)[2].result).toEqual([
-        copy("5763185A").replace(
-          "(персонаж)",
-          recipientNames[recipient].nominative,
+      expect(compactScene.options(ctx)[0].result.map(line => line.replaceAll(" ", " "))).toEqual([
+        copy("16DAA849").replace(
+          "(персонажу)",
+          recipientNames[recipient].dative,
         ),
       ]);
       expect(compactScene.options({ ...ctx, profile: "professional" })).toEqual(

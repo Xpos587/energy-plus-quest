@@ -71,7 +71,7 @@ export function JourneyEnding({
             </p>
             <button type="button" onClick={() => setShowProfile(true)}>
               Узнать, какой вы логист
-              <ArrowRight size={20} aria-hidden="true" />
+              <ArrowRight className="action-icon" size={20} aria-hidden="true" />
             </button>
           </div>
         </section>

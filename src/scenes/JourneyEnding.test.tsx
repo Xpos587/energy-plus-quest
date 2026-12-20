@@ -23,7 +23,8 @@ it.each(["alva", "khor", "arseniy"] as const)(
         const art = host.querySelector<HTMLImageElement>(
           "[data-resolution-art]",
         );
-        expect(art?.getAttribute("src")).toContain(`${recipient}-${parcel}`);
+        expect(art?.getAttribute("src")).toContain(parcel === "socks" ? `berries-v1/${recipient}.webp` : `${recipient}-${parcel}`);
+        if (parcel === "socks" && recipient === "khor") expect(host.textContent).toContain("но с наступлением");
         expect(art?.alt).toBeTruthy();
         expect(host.textContent).toContain("Миссия выполнена");
         expect(host.textContent).not.toContain("(для");

@@ -276,7 +276,7 @@ export function IllustratedCityMap({
             viewport.current?.focus({ preventScroll: true });
           }}
         >
-          <RotateCcw size={18} aria-hidden="true" /> Вернуть карту
+          <RotateCcw className="action-icon" size={18} aria-hidden="true" /> Вернуть карту
         </button>
       )}
       <section

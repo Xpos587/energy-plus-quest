@@ -14,6 +14,17 @@ it("keeps authored paragraph whitespace available while compact paragraphs fit t
   expect(pages.join("")).toBe(text);
 });
 
+it.each([[false, false], [true, true]])("keeps nonbreaking groups intact through word fill and rebalancing (%s, %s)", (fill, words) => {
+  const text = "Брусника, но с наступлением холодов ягод в тундре не найдешь.";
+  expect(splitTextPages(text, 17, undefined, true).join("|")).toContain("но с наступлением");
+  for (let width = 17; width <= 45; width++) {
+    const pages = splitTextPages(text, width, page => page.trim().length <= width, fill, words);
+    expect(pages.join("")).toBe(text);
+    expect(pages.some(page => page.includes("но с наступлением"))).toBe(true);
+    for (const page of pages.slice(0, -1)) expect(page).toMatch(/ $/u);
+  }
+});
+
 it("keeps authored beats on separate pages by default", () => {
   const beats = [
     "Подарок прибыл на причал. ",

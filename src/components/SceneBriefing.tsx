@@ -346,7 +346,7 @@ export function SceneBriefing({
                 type="button"
                 onClick={onBack}
               >
-                <ArrowLeft size={18} aria-hidden="true" />
+                <ArrowLeft className="action-icon" size={18} aria-hidden="true" />
                 {backLabel}
               </button>
             )}
@@ -364,7 +364,7 @@ export function SceneBriefing({
                   setOpen(!visible);
                 }}
               >
-                <Info size={18} aria-hidden="true" />
+                <Info className="action-icon" size={18} aria-hidden="true" />
                 {conditionLabel}
               </button>
             )}
@@ -462,7 +462,7 @@ export function SceneBriefing({
                   current > 0 ? setPage(current - 1) : onBack?.()
                 }
               >
-                <ArrowLeft size={18} aria-hidden="true" />
+                <ArrowLeft className="action-icon" size={18} aria-hidden="true" />
                 {current > 0 ? "Предыдущая страница" : backLabel}
               </button>
             )}
@@ -474,7 +474,7 @@ export function SceneBriefing({
               }
             >
               {current < pages.length - 1 ? "Далее" : "К выбору"}
-              <ArrowRight size={18} aria-hidden="true" />
+              <ArrowRight className="action-icon" size={18} aria-hidden="true" />
             </button>
           </div>
         </section>

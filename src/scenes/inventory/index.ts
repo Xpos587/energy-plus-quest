@@ -1,3 +1,4 @@
+import { berryCopy } from "../../game/berryCopy";
 import { parcelNames } from "../names";
 import { scenarioParagraph } from "../../game/scenarioDocument";
 import type { SceneContext, SceneDefinition, SceneOption } from "../types";
@@ -53,7 +54,7 @@ export const inventoryRewrites: Record<string, string> = {
 export function inventoryOptions(context: SceneContext): SceneOption[] {
   const name = parcelNames[context.parcel];
   const resolve = (id: string) =>
-    (inventoryRewrites[id] ?? scenarioParagraph(id))
+    berryCopy(context.parcel, (inventoryRewrites[id] ?? scenarioParagraph(id))
       .replaceAll("(коробку)", context.parcel === "boat" ? "лодку" : "коробку")
       .replaceAll("(Коробку)", context.parcel === "boat" ? "Лодку" : "Коробку")
       .replaceAll("(сюрприза)", name.genitive)
@@ -67,7 +68,7 @@ export function inventoryOptions(context: SceneContext): SceneOption[] {
       .replace(
         "в середине/в конце (в зависимости от первой буквы слова названия подарка – Н, Л, Ф)",
         inventoryAlphabet[context.parcel].resultPosition,
-      );
+      ));
   return branches.map(({ id, label, results, scoreId, score }) => ({
     id,
     label: resolve(label),

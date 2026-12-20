@@ -12,7 +12,7 @@ export const warehouseShelfRanges = [
 
 export const inventoryAlphabet = {
   camera: { letter: "Ф", resultPosition: "в конце", x: warehouseShelfRanges[4].x, y: warehouseShelfRanges[4].y },
-  socks: { letter: "Н", resultPosition: "в середине", x: warehouseShelfRanges[3].x, y: warehouseShelfRanges[3].y },
+  socks: { letter: "Я", resultPosition: "в конце", x: warehouseShelfRanges[5].x, y: warehouseShelfRanges[5].y },
   boat: { letter: "Л", resultPosition: "в середине", x: warehouseShelfRanges[2].x, y: warehouseShelfRanges[2].y },
 } as const satisfies Record<
   SceneContext["parcel"],

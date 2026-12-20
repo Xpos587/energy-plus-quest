@@ -31,7 +31,7 @@ export function warehouseZone(id: WarehouseChoice, context: SceneContext) {
         context.parcel === "camera"
           ? "272,199 294,204 294,331 272,324"
           : context.parcel === "socks"
-            ? "413,246 439,253 439,352 413,345"
+            ? "674,297 717,297 709,359 668,359"
             : "451,254 478,261 478,365 451,358",
       labelX: gift.x,
       labelY: gift.y - 0.075,

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 for (const parcel of ['boat','camera','socks']) {
  test(`Compact automatic placement stays stable and waits for decoded ${parcel} artwork`, async ({page}) => {
-  await page.route(/compact-art\/(boat-zone4-v29|camera-zone3-packed-v40|socks-zone3-secured-v43)\.png/,async route=>{await new Promise(resolve=>setTimeout(resolve,450));await route.continue();});
+  await page.route(/(?:compact-art\/(?:boat-zone4-supported-v53|camera-zone3-packed-v54)\.png|berries-v1\/place-3\.webp)/,async route=>{await new Promise(resolve=>setTimeout(resolve,450));await route.continue();});
   await page.goto('/');await page.evaluate(parcel=>{localStorage.clear();const scope='quest-auto-transition';localStorage.setItem('energy-quest-save-v1',JSON.stringify({version:1,scope,state:{step:'outcome',profile:'student',recipient:'arseniy',parcel,carrier:'express',scores:{energy:0,empathy:0,efficiency:0}}}));localStorage.setItem(`${scope}:remaining`,'true');localStorage.setItem(`${scope}:intro-seen`,'true');localStorage.setItem(`${scope}:scenes`,JSON.stringify({progress:{sceneIndex:0,phase:'choice',finished:false,answers:{}}}));},parcel);await page.reload();
   while(await page.locator('[data-scene-briefing][data-reading="true"]').count()) await page.getByRole('button',{name:/^(Далее|К выбору)$/}).click();
   const art=page.locator('[data-world-scene="compact"]');await expect(art.locator('image').last()).toBeVisible();await expect(page.getByText('Загружаем иллюстрацию',{exact:false})).toHaveCount(0);
@@ -13,7 +13,7 @@ for (const parcel of ['boat','camera','socks']) {
   await expect(page.locator('[data-layout="result"]')).toBeVisible();
   await expect(page.locator('[data-choice-inspection]')).toHaveCount(0);
   await expect(art).toBeInViewport({ ratio: 0.9 });
-  await expect(art.locator('image').last()).toHaveAttribute('href',new RegExp(`${parcel}-zone[34]`));
+  await expect(art.locator('image').last()).toHaveAttribute('href',parcel === "socks" ? /berries-v1\/place-3\.webp/ : new RegExp(`${parcel}-zone[34]`));
   await page.waitForTimeout(500);expect(await page.evaluate(()=>(window as any).illustrationFlash)).toBe(false);
   await page.getByRole('button',{name:'Изменить выбор',exact:true}).click();await expect(page.locator('[data-hotspot="auto"]')).toBeVisible();const revised=await art.boundingBox();expect({x:revised!.x,y:revised!.y,width:revised!.width}).toEqual({x:original!.x,y:original!.y,width:original!.width});
  });

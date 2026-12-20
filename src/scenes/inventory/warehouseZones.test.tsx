@@ -22,7 +22,7 @@ describe("warehouse storage geography", () => {
 
   for (const [parcel, range] of [
     ["camera", "Ф–Э"],
-    ["socks", "Н–У"],
+    ["socks", "Ю–Я"],
     ["boat", "Л–М"],
   ] as const) {
     it(`${parcel}: highlights the shelf containing the gift's letter`, () => {

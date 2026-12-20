@@ -6,6 +6,9 @@ export function splitReadingParagraphs(text: string): string[] {
   return text.split(/(\n[\t ]*\n(?:[\t ]*\n)*)/u);
 }
 
+// A page boundary must respect the same nonbreaking spaces as a line boundary.
+const pageWord = /[^ \t\r\n]+[ \t\r\n]*|[ \t\r\n]+/gu;
+
 /** Prefer sentences, optionally fill by words; joined pages recover the source. */
 export function splitTextPages(
   text: string,
@@ -19,7 +22,7 @@ export function splitTextPages(
   const accepts = (value: string, pageIndex = pages.length) =>
     fits ? fits(value, pageIndex) : value.length <= limit;
   const segments = fillSpace && (!fits || fillWords)
-    ? Array.from(text.matchAll(/\S+\s*|\s+/gu), match => ({ segment: match[0] }))
+    ? Array.from(text.matchAll(pageWord), match => ({ segment: match[0] }))
     : new Intl.Segmenter("ru", { granularity: "sentence" }).segment(text);
   for (const { segment } of segments) {
     if (
@@ -30,7 +33,7 @@ export function splitTextPages(
       page = "";
     }
     if (fits && !accepts(segment)) {
-      const words = segment.match(/\S+\s*|\s+/gu) ?? [];
+      const words = segment.match(pageWord) ?? [];
       // Find the longest fitting prefix instead of laying out every word.
       for (let start = 0; start < words.length;) {
         let lo = start + 1;
@@ -69,7 +72,7 @@ export function splitTextPages(
         offset += segment.length;
         sentenceEnds.add(offset);
       }
-      const splits = Array.from(combined.matchAll(/\s+(?=\S)/gu), m => m.index + m[0].length);
+      const splits = Array.from(combined.matchAll(/[ \t\r\n]+(?=\S)/gu), m => m.index + m[0].length);
       const score = (at: number) => Math.abs(2 * at - combined.length) + (sentenceEnds.has(at) ? 0 : combined.length);
       // Same stable preference as a full scan; stop measuring at its first fit.
       const best = splits.sort((a, b) => score(a) - score(b)).find(at => {

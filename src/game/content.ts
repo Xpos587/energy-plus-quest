@@ -1,3 +1,4 @@
+import { basketTitle } from "./berryCopy";
 import { sourceCopy } from "./sourceCopyBaseline";
 import type {
   CarrierChoice,
@@ -43,9 +44,9 @@ export const parcels: ParcelChoice[] = [
   },
   {
     id: "socks",
-    accusativeTitle: "вязаные носки",
-    genitiveTitle: "вязаных носков",
-    title: "Вязаные носки",
+    accusativeTitle: "ягоды",
+    genitiveTitle: "ягод",
+    title: basketTitle,
   },
   {
     id: "boat",

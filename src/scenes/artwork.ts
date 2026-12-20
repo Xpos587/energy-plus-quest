@@ -22,6 +22,8 @@ export function sceneOutcomeImage(
   if (scene === "inventory") {
     // Results restyled into the common game style (design/scene-03/results-style.md).
     // Plaques read left to right: receiving (А–Б) to dispatch (Ю–Я).
+    if (selectedId === "alphabet" && context.parcel === "socks")
+      return imageAsset("scene-art/berries-v1/alphabet.webp");
     const variant = selectedId === "alphabet" ? `alphabet-${context.parcel}` : selectedId;
     return imageAsset(`scene-art/warehouse-results-v4/outcome-${variant}.webp`);
   }

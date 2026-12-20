@@ -9,6 +9,7 @@ import {
 } from "./CargoBay";
 import styles from "./CompactSectors.module.css";
 import { compactScene } from "./index";
+import { compactArtwork } from "./artwork";
 import { compactResultArtwork, compactResultFrames } from "./resultArtwork";
 import { layoutRegions } from "./layout";
 import { useCompactLayout } from "./editor/useCompactLayout";
@@ -130,6 +131,9 @@ export function CompactArt({
         ? Number(manual[1])
         : undefined;
   const options = compactScene.options(context);
+  const description = showResult && context.parcel === "socks" && selectedId
+    ? compactArtwork(context.parcel, selectedId)?.alt
+    : undefined;
   const locked = showResult || !onSelect;
   if (showResult && context.parcel === "boat" && selectedId === "place-3") {
     const art = failedLoadingArt[context.carrier ?? "near"];
@@ -161,7 +165,7 @@ export function CompactArt({
       className={styles.stage}
       tabIndex={showResult || !onSelect ? undefined : 0}
       data-fixed-choice={!showResult || undefined}
-      aria-label={`${compactScene.title}. Боковой разрез кузова. Задние двери слева, кабина справа. Подарок: ${parcelNames[context.parcel].nominative}.`}
+      aria-label={description ?? `${compactScene.title}. Боковой разрез кузова. Задние двери слева, кабина справа. Подарок: ${parcelNames[context.parcel].nominative}.`}
       data-world-scene="compact"
       data-fixed-result={showResult || undefined}
       data-camera-detail={cameraDetail || undefined}

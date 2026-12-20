@@ -113,7 +113,7 @@ test("gift handover keeps every recipient and present readable without offscreen
         await expect(action).toBeVisible();
         await expect(page.locator("[data-resolution-art]")).toHaveAttribute(
           "src",
-          new RegExp(`${recipient}-${parcel}`),
+          new RegExp(parcel === "socks" ? `berries-v1/${recipient}` : `${recipient}-${parcel}`),
         );
         await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
         const box = await action.boundingBox();

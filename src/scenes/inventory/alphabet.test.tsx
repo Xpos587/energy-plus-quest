@@ -7,7 +7,7 @@ import { inventoryScene } from "./index";
 
 const expectations = [
   ["camera", "Ф"],
-  ["socks", "Н"],
+  ["socks", "Я"],
   ["boat", "Л"],
 ] as const;
 
@@ -39,7 +39,7 @@ describe("warehouse alphabet follows gift names and starts at receiving", () => 
       expect(parseFloat(marker.style.top)).toBeCloseTo(warehouseCallouts(parcel).alphabet.y * 100);
       expect(marker.querySelector("span")?.textContent).toBe("2");
       expect(marker.title).toBe(`Стеллаж «${letter}»`);
-      expect(marker.getAttribute("aria-label")).toContain("по первым буквам");
+      expect(marker.getAttribute("aria-label")?.replaceAll(" ", " ")).toContain("по первым буквам");
       for (const [id, point] of Object.entries(warehouseCallouts(parcel)).filter(([id]) => id !== "alphabet")) {
         const unchanged = host.querySelector<HTMLElement>(
           `[data-hotspot="${id}"]`,
@@ -50,8 +50,8 @@ describe("warehouse alphabet follows gift names and starts at receiving", () => 
       const option = inventoryScene
         .options(context)
         .find((option) => option.id === "alphabet")!;
-      expect(option.label).toContain(`стеллаж «${letter}»`);
-      expect(option.result.join(" ")).toContain("оказались в разных концах склада");
+      expect(option.label.replaceAll(" ", " ")).toContain(`стеллаж «${letter}»`);
+      expect(option.result.join(" ").replaceAll(" ", " ")).toContain("оказались в разных концах склада");
       expect(option.result).toHaveLength(2);
       expect(option.score).toEqual({ energy: -3, empathy: 0, efficiency: -1 });
       host.innerHTML = renderToStaticMarkup(
@@ -62,7 +62,7 @@ describe("warehouse alphabet follows gift names and starts at receiving", () => 
         />,
       );
       expect(host.querySelector("img")?.getAttribute("src")).toBe(
-        `/scene-art/warehouse-results-v4/outcome-alphabet-${context.parcel}.webp`,
+        parcel === "socks" ? "/scene-art/berries-v1/alphabet.webp" : `/scene-art/warehouse-results-v4/outcome-alphabet-${context.parcel}.webp`,
       );
       expect(host.querySelector("img")?.alt).toContain("закрытой коробке");
       expect(host.querySelector("img")?.alt).not.toContain(`буквой ${letter}`);

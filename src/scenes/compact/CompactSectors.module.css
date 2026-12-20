@@ -214,6 +214,13 @@
   aspect-ratio: var(--canvas-aspect);
   transform: none;
 }
+/* On narrow results the full-size badge otherwise covers the tipped basket
+   or its handle. Move the label only, not the loading targets. */
+@container (max-width: 560px) {
+  .stage:is([data-outcome="socks-1"], [data-outcome="socks-2"]) .number {
+    translate: 0 -90%;
+  }
+}
 /* The result keeps only the chosen place marked, so the gift is found at a glance. */
 .stage[data-fixed-result] .marker:not([aria-pressed="true"]),
 .stage[data-fixed-result] .space:not([data-active="true"]) { display: none; }

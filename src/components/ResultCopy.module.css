@@ -65,7 +65,7 @@
 /* Readability invariants outrank scene-specific fixed-height layouts. Enlarged
    text grows the scrollable sheet rather than collapsing prose under actions. */
 .reader .narrativeRow { display: contents !important; }
-.actionLabel { display: grid !important; }
+.actionLabel { display: grid !important; align-items: center; }
 .actionLabel > span, .actionLabel::before, .actionLabel::after { grid-area: 1 / 1; }
 .actionLabel::before { content: attr(data-next-label); visibility: hidden; }
 .actionLabel::after { content: attr(data-reading-label); visibility: hidden; }

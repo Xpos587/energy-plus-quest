@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "Xpos587/energy-plus-quest",
-  "release": "media-2026-12-01-current",
+  "release": "media-2026-12-20-berries",
   "archives": [
     {
       "name": "media-01-32eb00d20ba4.tar.gz",
@@ -6914,6 +6914,64 @@
           "path": "public/scene-art/lastmile-family-v1/revision-19/robot-parcel-bow.webp",
           "bytes": 449058,
           "sha256": "f1412083fb2bf5cf0c1c11e3d6e83a9ddbf6c887f1f10c947c9892d345111759"
+        }
+      ]
+    },
+    {
+      "name": "berries-80969ae3818b.tar.gz",
+      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-12-20-berries/berries-80969ae3818b.tar.gz",
+      "bytes": 2523959,
+      "sha256": "80969ae3818b38d13180fe0f87b0d544075ed75321d2827f23381dcb05b34bec",
+      "files": [
+        {
+          "path": "design/berries-2026-12-19/choice.webp",
+          "bytes": 281902,
+          "sha256": "875574dd9de0b56a18e3123b304b67dc9a4ca4d3839dd7cc186a2df33258735b"
+        },
+        {
+          "path": "public/scene-art/berries-v1/alphabet.webp",
+          "bytes": 283818,
+          "sha256": "40248175ccf2fcafd0935a1afbe23fd680d7f7160635c03fc0383c99fe3845dd"
+        },
+        {
+          "path": "public/scene-art/berries-v1/alva.webp",
+          "bytes": 357422,
+          "sha256": "1bda314c4ffa23eb188c48e0405a5a5c3e871e893ed617b733f8e926002f5484"
+        },
+        {
+          "path": "public/scene-art/berries-v1/arseniy.webp",
+          "bytes": 298400,
+          "sha256": "15698c9a08030ef86c934ff0e974d2ecbaee26dad3bcad083c0750d72a897b5a"
+        },
+        {
+          "path": "public/scene-art/berries-v1/khor.webp",
+          "bytes": 459670,
+          "sha256": "b4d0659f9bb7ccdde52019aff5fb638356e55429bb9b2d48a72036b685b49e3b"
+        },
+        {
+          "path": "public/scene-art/berries-v1/place-1.webp",
+          "bytes": 200806,
+          "sha256": "b0ecb4772019041d73b1395b2502e9946736589020651b17204caca2a0e73083"
+        },
+        {
+          "path": "public/scene-art/berries-v1/place-2.webp",
+          "bytes": 199760,
+          "sha256": "a2365d4ed14fa374e02bfbf57b4ec6ac9319ad48e0f5fb85a77b7ed1a3c45491"
+        },
+        {
+          "path": "public/scene-art/berries-v1/place-3.webp",
+          "bytes": 199950,
+          "sha256": "4937e349d7425cb46291c22e1d1ee4591c2a5395ee807228b3e73764b144d782"
+        },
+        {
+          "path": "public/scene-art/berries-v1/place-4.webp",
+          "bytes": 198748,
+          "sha256": "52d05a6665ef76a2c1f736130b24d235fdc02401e52318cc01f111ae3312765c"
+        },
+        {
+          "path": "public/scene-art/berries-v1/waiting.webp",
+          "bytes": 41568,
+          "sha256": "b053d8636dd4b3e0e856de1104d0948ccc906b92427ebb023cec65a689295489"
         }
       ]
     }
