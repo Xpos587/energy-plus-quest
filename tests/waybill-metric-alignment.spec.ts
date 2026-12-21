@@ -19,8 +19,8 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
         range.selectNodeContents(el.lastChild!);
         return { name: range.toString(), text: range.getBoundingClientRect().toJSON(), iconY: icon.y + icon.height / 2 };
       });
-      expect(Math.abs(text.y + text.height / 2 - iconY), name).toBeLessThanOrEqual(1);
-      // A Range includes the font's blank leading. Measure the painted letters on the white sheet.
+      // Range includes blank leading and descender space even for «Эмпатия».
+      // Only the painted letters should line up with the circle.
       const inkRows = [];
       for (let y = Math.floor(text.top); y < Math.ceil(text.bottom); y++) {
         const start = (y * info.width + Math.floor(text.left)) * info.channels;

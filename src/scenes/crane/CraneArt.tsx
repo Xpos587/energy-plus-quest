@@ -546,7 +546,7 @@ export function CraneArt({ context, selectedId, onSelect, showResult, playing, o
 function QuayPin({ id, number, below }: { id: string; number: number; below: boolean }) {
   return (
     <span className={styles.pin} data-quay-pin={id} data-below={below || undefined} aria-hidden="true">
-      <span className={styles.pinChip}>{number}</span>
+      <span className={styles.pinChip}><span className="choice-digit">{number}</span></span>
     </span>
   );
 }

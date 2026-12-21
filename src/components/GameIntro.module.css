@@ -191,9 +191,14 @@
 .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin:0;padding:0;list-style:none}
 .metrics li{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 16px 16px;border-radius:12px;background:var(--metric-tint);box-shadow:inset 0 3px 0 var(--metric)}
 .metrics strong{display:flex;align-items:center;gap:10px;font-size:var(--type-title);line-height:1.35;font-weight:700;color:var(--metric)}
-/* The proxy font's р/ф descend below the baseline; «Эмпатия» has no descender. */
-.metrics [data-metric="empathy"]{--icon-optical-y:-1.5px}
-.metricIcon{translate:0 var(--icon-optical-y,.4px);flex:none;box-sizing:content-box;width:22px;height:22px;padding:7px;border-radius:50%;color:var(--metric);background:var(--metric-tint)}
+/* Align the main body of the word with the circle. Only р and ф extend
+   below the baseline; count part of their tails towards the visual centre. */
+.metricTitle{font:inherit;text-box:trim-both cap alphabetic;translate:0 var(--descent,0px)}
+.metrics li:is([data-metric="energy"],[data-metric="efficiency"]){--descent:-.08em}
+@supports not (text-box:trim-both cap alphabetic){
+  .metricTitle{translate:0 calc(.08em + var(--descent,0px))}
+}
+.metricIcon{flex:none;box-sizing:content-box;width:22px;height:22px;padding:7px;border-radius:50%;color:var(--metric);background:var(--metric-tint)}
 .metrics span{font-size:var(--type-choice);line-height:var(--type-control-leading);font-weight:500;color:var(--ink)}
 .metrics small{font-size:var(--type-support);line-height:1.35;color:var(--muted)}
 

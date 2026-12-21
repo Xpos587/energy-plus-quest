@@ -3758,6 +3758,7 @@
   color: var(--graphite); font-size: 16px; font-weight: 500; line-height: 1.3;
 }
 .compactGoals li > span { display: block; min-width: 0; }
+.compactGoals li > svg { translate: 0 -.035em; }
 .compactGoals svg { flex: none; box-sizing: content-box; width: 16px; height: 16px; padding: 5px; border-radius: 50%; color: #fff; background: var(--metric); }
 .compactGoals small { display: none; }
 

@@ -154,6 +154,17 @@ button > .action-icon {
   :root { --type-body: 16px; --type-title: 25px; --type-feature-title: 30px; --type-choice: 18px; --type-action: 17px; --type-support: 15px; }
 }
 
+/* Centre the ink rather than the line box. Trim only the inner numeral,
+   never the marker that positions the pointer and receives taps. */
+.choice-digit,
+[data-metric] > span > strong {
+  text-box: trim-both cap alphabetic;
+}
+@supports not (text-box: trim-both cap alphabetic) {
+  .choice-digit,
+  [data-metric] > span > strong { translate: 0 .08em; }
+}
+
 /* Metric identity: the same hue marks a metric in the intro, goals, results and certificate.
    Sign colours of score deltas stay separate (gain blue, loss orange). */
 [data-metric="energy"] { --metric: #c94a00; --metric-tint: #fff0e5; }

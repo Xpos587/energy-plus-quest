@@ -222,7 +222,7 @@ export function LogistCertificate({
             setShareOpen(true);
           }}
         >
-          <Share2 size={21} aria-hidden="true" />
+          <Share2 className="action-icon" size={21} aria-hidden="true" />
           Поделиться
         </button>
         <nav className={styles.secondaryActions} aria-label="Продолжить игру">

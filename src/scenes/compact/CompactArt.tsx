@@ -252,7 +252,7 @@ export function CompactArt({
               width: badge.size,
               height: badge.size,
               fontSize: badge.size * 15 / 24,
-            }}>{space.number}</span>
+            }}><span className="choice-digit">{space.number}</span></span>
             {space.id === "auto" && (
               // Plain words: the player meets the Compact brand only in the result.
               <span className={styles.terminalCaption}>

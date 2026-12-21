@@ -62,7 +62,7 @@ export function SceneChoices<Id extends string>({
               data-badge-shape={badgeShape}
               aria-hidden="true"
             >
-              <span>{index + 1}</span>
+              <span className="choice-digit">{index + 1}</span>
             </span>
           )}
           <span>{label}{detail && <small className={styles.detail} data-choice-detail>{detail}</small>}</span>

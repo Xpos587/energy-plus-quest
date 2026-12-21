@@ -39,10 +39,6 @@
   line-height: 1;
 }
 
-.number > span {
-  transform: translate(0.625px, -0.125px);
-}
-
 .choice > span:last-child {
   min-width: 0;
   overflow-wrap: normal;

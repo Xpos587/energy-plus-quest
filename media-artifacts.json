@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "Xpos587/energy-plus-quest",
-  "release": "media-2026-12-20-berries",
+  "release": "media-2026-12-21-berries",
   "archives": [
     {
       "name": "media-01-32eb00d20ba4.tar.gz",
@@ -6918,10 +6918,10 @@
       ]
     },
     {
-      "name": "berries-80969ae3818b.tar.gz",
-      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-12-20-berries/berries-80969ae3818b.tar.gz",
-      "bytes": 2523959,
-      "sha256": "80969ae3818b38d13180fe0f87b0d544075ed75321d2827f23381dcb05b34bec",
+      "name": "berries-89c8334f8191.tar.gz",
+      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-12-21-berries/berries-89c8334f8191.tar.gz",
+      "bytes": 2498571,
+      "sha256": "89c8334f8191f46e06abe81e8afc73004d8b1ee703e41c9d0a05f5f7f933be75",
       "files": [
         {
           "path": "design/berries-2026-12-19/choice.webp",
@@ -6950,23 +6950,23 @@
         },
         {
           "path": "public/scene-art/berries-v1/place-1.webp",
-          "bytes": 200806,
-          "sha256": "b0ecb4772019041d73b1395b2502e9946736589020651b17204caca2a0e73083"
+          "bytes": 190820,
+          "sha256": "4ead1f7a1bb19bd7503d89c398fd073e37f41320c392efe0795b233148dc3d78"
         },
         {
           "path": "public/scene-art/berries-v1/place-2.webp",
-          "bytes": 199760,
-          "sha256": "a2365d4ed14fa374e02bfbf57b4ec6ac9319ad48e0f5fb85a77b7ed1a3c45491"
+          "bytes": 194352,
+          "sha256": "4cde35cafdaf48f1568dd6bdb0894d3b8aa22a7fdd85a8e4a6f834501116193b"
         },
         {
           "path": "public/scene-art/berries-v1/place-3.webp",
-          "bytes": 199950,
-          "sha256": "4937e349d7425cb46291c22e1d1ee4591c2a5395ee807228b3e73764b144d782"
+          "bytes": 194866,
+          "sha256": "623d0452983c028e554efad56907d9c76737d84bc8e61f9e55ea94a3674e3869"
         },
         {
           "path": "public/scene-art/berries-v1/place-4.webp",
-          "bytes": 198748,
-          "sha256": "52d05a6665ef76a2c1f736130b24d235fdc02401e52318cc01f111ae3312765c"
+          "bytes": 193902,
+          "sha256": "b2d07a8b3c78ee7c0d9b0d578e17cafc81ee4bafc7321e25101677ae908408ea"
         },
         {
           "path": "public/scene-art/berries-v1/waiting.webp",

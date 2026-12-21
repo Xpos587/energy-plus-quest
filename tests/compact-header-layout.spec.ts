@@ -50,7 +50,7 @@ test('compact header and introduction form a useful choice screen',async({page},
  for(const choice of await choices.all()) await expect(choice).toBeInViewport({ratio:1});
 });
 
-for (const parcel of ['camera', 'socks']) test(`${parcel} place two uses boxed gift artwork`, async ({page},info) => {
+for (const parcel of ['camera', 'socks']) test(`${parcel} place two uses secured gift artwork`, async ({page},info) => {
  await page.goto(`/scenes.html?scene=compact&parcel=${parcel}&recipient=alva`);
  const next=page.getByRole('button',{name:/^(Далее|К выбору)$/});
  for(let n=0;n<20&&await next.isVisible();n++) await next.click();
@@ -65,7 +65,7 @@ for (const parcel of ['camera', 'socks']) test(`${parcel} place two uses boxed g
    const r=el.getBoundingClientRect();
    return {boxWidth:r.width*width/1368,boxHeight:r.height*75/1149};
  }, parcel === "socks" ? 120 : 132);
- console.log(`${info.project.name} ${parcel} box: ${JSON.stringify(framing)}`);
+ console.log(`${info.project.name} ${parcel} gift: ${JSON.stringify(framing)}`);
  await page.screenshot({path:`.tmp-work/compact-header/${info.project.name}-${parcel}2.png`});
  await page.getByRole('button',{name:'Изменить выбор',exact:true}).click();
  await expect(page.locator('[data-camera-detail]')).toHaveCount(0);

@@ -114,6 +114,15 @@
    the choice number; the 44 px target surrounds the disc, the tail tip touches the object's anchor. */
 .stage[data-world-scene="inventory"] .marker { margin-top: -21px; color: #075d9b; font-size: 15px; font-weight: 800; }
 .stage[data-world-scene="inventory"] .marker > span { display: block; }
+.stage[data-world-scene="inventory"] .marker:is([data-hotspot="alphabet"], [data-hotspot="keeper"]) {
+  margin-left: calc(var(--pin-shift) * 1px);
+  margin-top: calc(-21px - var(--pin-lift) * 1px);
+}
+/* Aim the tail at the original shelf or keeper, even when the discs separate. */
+.stage[data-world-scene="inventory"] .marker:is([data-hotspot="alphabet"], [data-hotspot="keeper"])::after {
+  left: calc(50% - var(--pin-shift) * 1px);
+  border-top-width: calc(9px + var(--pin-lift) * 1px);
+}
 .stage[data-world-scene="inventory"] .marker::before { content: ""; inset: 7px; border: 2.5px solid currentColor; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgb(10 30 50 / 28%); }
 .stage[data-world-scene="inventory"] .marker::after { content: ""; position: absolute; left: 50%; top: calc(50% + 13px); z-index: -2; border: 5px solid transparent; border-top: 9px solid currentColor; border-bottom: 0; transform: translateX(-50%); }
 .stage[data-world-scene="inventory"] .marker[data-hotspot="wms"] { margin-top: 0; margin-left: -21px; }

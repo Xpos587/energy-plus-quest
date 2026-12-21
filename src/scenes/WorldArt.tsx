@@ -1,4 +1,4 @@
-import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import mapStyles from "../App.module.css";
 import { ArtworkLoading } from "../components/ArtworkLoading";
 import { useArtworkLoading } from "../components/useArtworkLoading";
@@ -179,6 +179,14 @@ export function WorldArt({
   const tapOffsets = composition ? lastmileTapOffsets(scale) : undefined;
   const planeWidth = view.width * scale;
   const planeHeight = planeWidth * view.height / view.width;
+  // The two rightmost shelf pins can converge on small warehouse drawings.
+  // Split the missing width between them; leave the computer pin fixed.
+  const pinSpread = inventoryCamera && planeWidth
+    ? Math.max(0, 45 - (callouts.keeper.x - callouts.alphabet.x) * planeWidth) / 2
+    : 0;
+  const shelfLift = inventoryCamera && planeHeight
+    ? Math.max(0, 45 - 21 - (callouts.wms.y - callouts.alphabet.y) * planeHeight)
+    : 0;
   const active = options.find((option) => option.id === selectedId);
   const markerId =
     scene === "compact"
@@ -288,7 +296,7 @@ export function WorldArt({
             }}
             aria-label={`Выбор №${options.indexOf(active) + 1}`}
           >
-            {options.indexOf(active) + 1}
+            <span className="choice-digit">{options.indexOf(active) + 1}</span>
           </span>
         )}
         {interactiveMarkers &&
@@ -310,7 +318,13 @@ export function WorldArt({
                 data-choice-id={point.id}
                 className={`${mapStyles.mapNumber} ${styles.marker}`}
                 title={scene === "lastmile" ? undefined : caption ?? choiceLabel(option.label)}
-                style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%`, marginLeft: tapOffsets?.[i] }}
+                style={{
+                  left: `${point.x * 100}%`,
+                  top: `${point.y * 100}%`,
+                  marginLeft: tapOffsets?.[i],
+                  "--pin-shift": point.id === "alphabet" ? -pinSpread : point.id === "keeper" ? pinSpread : 0,
+                  "--pin-lift": point.id === "alphabet" ? shelfLift : 0,
+                } as CSSProperties}
                 aria-label={[
                   `Вариант ${index + 1}`,
                   choiceLabel(option.label),
@@ -325,7 +339,7 @@ export function WorldArt({
                 disabled={showResult || !onSelect}
                 onClick={() => onSelect?.(point.id)}
               >
-                <span aria-hidden="true">{index + 1}</span>
+                <span className="choice-digit" aria-hidden="true">{index + 1}</span>
               </button>
             );
           })}

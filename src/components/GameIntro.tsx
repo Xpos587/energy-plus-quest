@@ -148,7 +148,7 @@ export function GameIntro({
                                   size={26}
                                   strokeWidth={2.2}
                                 />
-                                {title}
+                                <b className={styles.metricTitle}>{title}</b>
                               </strong>{" "}
                               <span>{text}</span>
                             </li>
