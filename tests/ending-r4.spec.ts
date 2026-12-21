@@ -44,6 +44,9 @@ test("result keeps a labelled share action and hides social/download until opene
   page,
 }) => {
   await page.reload();
+  for (const selector of ["[data-journey-ending]", "[data-logist-certificate]"]) {
+    await expect(page.locator(selector)).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  }
   await expect(
     page.getByRole("button", { name: "Поделиться", exact: true }),
   ).toBeVisible();
@@ -111,6 +114,7 @@ test("gift handover keeps every recipient and present readable without offscreen
           name: "Узнать, какой вы логист",
         });
         await expect(action).toBeVisible();
+        await expect(page.locator("[data-journey-ending]")).toHaveCSS("background-color", "rgb(255, 255, 255)");
         await expect(page.locator("[data-resolution-art]")).toHaveAttribute(
           "src",
           new RegExp(parcel === "socks" ? `berries-v1/${recipient}` : `${recipient}-${parcel}`),
