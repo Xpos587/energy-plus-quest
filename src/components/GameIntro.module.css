@@ -18,7 +18,8 @@
 .coverPicture{display:contents}
 /* The settlement only exists in the extended cover. Both layers share one crop. */
 @media (min-width:701px) and (orientation:landscape){
-  .coverPicture{display:block;position:absolute;inset:0 -1px -1px 0;z-index:-2;mask-image:linear-gradient(to bottom,transparent,#000 8%)}
+  /* Call 22.12: a longer, soft haze over the distant settlement instead of a hard 8% fade. */
+  .coverPicture{display:block;position:absolute;inset:0 -1px -1px 0;z-index:-2;mask-image:linear-gradient(to bottom,transparent 0%,#00000033 8%,#00000080 17%,#000000c2 26%,#000 38%)}
   .coverPicture .coverArt{inset:0;width:100%;height:100%;mask-image:none;z-index:auto}
 }
 .coverArt{position:absolute;inset:0 -1px -1px 0;width:calc(100% + 1px);height:calc(100% + 1px);object-fit:cover;object-position:50% 72%;display:block;z-index:-2;mask-image:linear-gradient(to bottom,transparent 0%,#000 8%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 8%)}
