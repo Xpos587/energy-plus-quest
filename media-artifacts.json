@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "Xpos587/energy-plus-quest",
-  "release": "media-2026-12-21-tundra",
+  "release": "media-2026-12-22-basket",
   "archives": [
     {
       "name": "media-01-32eb00d20ba4.tar.gz",
@@ -6918,15 +6918,15 @@
       ]
     },
     {
-      "name": "berries-0ba5f1bae3d2.tar.gz",
-      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-12-21-tundra/berries-0ba5f1bae3d2.tar.gz",
-      "bytes": 2661393,
-      "sha256": "0ba5f1bae3d2dbdd39eaabcfe07c0ad101efdff34fe06017cf40902f0317d59c",
+      "name": "berries-2a0fc10a2420.tar.gz",
+      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-12-22-basket/berries-2a0fc10a2420.tar.gz",
+      "bytes": 2672780,
+      "sha256": "2a0fc10a242099b9223863a788ff088315413d23a7fd7a17bbbfc1a3759d28d3",
       "files": [
         {
           "path": "design/berries-2026-12-19/choice.webp",
-          "bytes": 343154,
-          "sha256": "814a91dd8f8bfe83d926dca010592a46b660eab93b175bae629d2ddd8289ad50"
+          "bytes": 360542,
+          "sha256": "335dd5154d6cf0aa3b6b3b2e939148139f05029479071582009daaebb74cc3fb"
         },
         {
           "path": "public/scene-art/berries-v1/alphabet.webp",
@@ -6945,8 +6945,8 @@
         },
         {
           "path": "public/scene-art/berries-v1/khor.webp",
-          "bytes": 470198,
-          "sha256": "051fc7fdde16a15e6a5fed1765b6d2042c7ea66b1e361552d088b74771eb3b20"
+          "bytes": 464998,
+          "sha256": "0bfbc680f6ed3b3fc1504545d3f16f1a1f8ecce84ab96bcb040e783edc3189e3"
         },
         {
           "path": "public/scene-art/berries-v1/place-1.webp",
@@ -6970,8 +6970,8 @@
         },
         {
           "path": "public/scene-art/berries-v1/waiting.webp",
-          "bytes": 111734,
-          "sha256": "dee3dcdfbf9dd283138cf4aec5bae0892b629476c171d0177e8c3228e0741f7a"
+          "bytes": 110930,
+          "sha256": "ebdd726ddae117ca9129769967f3ecdf752959de70beef87b67920665003a0e9"
         }
       ]
     }
