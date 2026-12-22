@@ -32,4 +32,16 @@ test("portrait introduction shows the five route photos it downloads", async ({ 
     const img = image as HTMLImageElement;
     return img.complete && img.naturalWidth > 0;
   }).length)).toBe(5);
+
+  await page.setViewportSize({ width: 375, height: 711 });
+  await page.evaluate(() => document.fonts.ready);
+  const stops = await scenes.evaluateAll(images => images.map(image => {
+    const photo = image.getBoundingClientRect();
+    const badge = image.closest("li")!.querySelector("b")!.getBoundingClientRect();
+    return { size: photo.width, gap: photo.left - badge.right };
+  }));
+  for (const stop of stops) {
+    expect(stop.size).toBeGreaterThanOrEqual(46);
+    expect(stop.gap).toBeGreaterThanOrEqual(6);
+  }
 });

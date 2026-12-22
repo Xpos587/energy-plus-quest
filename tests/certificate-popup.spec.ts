@@ -121,6 +121,8 @@ test("final card and actions fit narrow and landscape screens", async ({
   for (const viewport of [
     { width: 320, height: 568 },
     { width: 375, height: 667 },
+    { width: 375, height: 711 },
+    { width: 393, height: 742 },
     { width: 844, height: 390 },
   ]) {
     await page.setViewportSize(viewport);
@@ -135,5 +137,21 @@ test("final card and actions fit narrow and landscape screens", async ({
     ).toBeInViewport({ ratio: 1 });
     const totals = page.locator("[data-certificate-totals]");
     expect(await totals.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    if (viewport.width > 700) continue;
+    const metrics = await totals.locator("[data-metric]").evaluateAll(tiles => tiles.map(tile => {
+      const rect = (selector: string) => tile.querySelector(selector)!.getBoundingClientRect();
+      const box = tile.getBoundingClientRect();
+      const label = rect("em");
+      return {
+        gap: rect("strong").left - rect("svg").right,
+        inset: Math.min(label.left - box.left, box.right - label.right),
+      };
+    }));
+    expect(metrics).toHaveLength(3);
+    for (const metric of metrics) {
+      expect(metric.gap).toBeGreaterThanOrEqual(0);
+      expect(metric.gap).toBeLessThanOrEqual(4);
+      expect(metric.inset).toBeGreaterThanOrEqual(7);
+    }
   }
 });

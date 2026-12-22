@@ -240,16 +240,23 @@
   }
 }
 @media (max-width: 700px) {
-  .totals > div { padding-inline: 2px; }
   .totals {
     gap: 6px;
     padding-top: 14px;
   }
+  .totals > div {
+    padding: 10px 8px;
+    gap: 4px;
+  }
+  .totals span { gap: 3px; }
+  .totals svg { width: 21px; height: 21px; }
   .totals strong {
-    font-size: 26px;
+    font-size: 24px;
+    font-variant-numeric: proportional-nums;
+    letter-spacing: -.04em;
   }
   .totals em {
-    font-size: 14px;
+    font-size: clamp(12px, 3.5vw, 14px);
   }
   .profile {
     max-width: 480px;
@@ -262,7 +269,7 @@
     border-radius: 16px;
   }
   .art {
-    max-width: 150px;
+    max-width: clamp(100px, 100dvh - 730px, 150px);
     border-radius: 12px;
   }
   .copy h1 {
@@ -298,38 +305,26 @@
   }
 }
 @media (max-width: 360px) {
-  .totals {
-    gap: 4px;
-  }
-  .totals span {
-    gap: 4px;
-  }
-  .totals svg {
-    width: 20px;
-    height: 20px;
-  }
-  .totals strong {
-    font-size: 24px;
-  }
-  .totals em {
-    font-size: 12px;
-  }
-}
-@media (max-width: 700px) and (max-height: 820px) {
-  .art { max-width: 108px; }
-  .copy p[data-company-cta] { margin-bottom: 10px; }
-  .totals { padding-top: 8px; }
+  .totals { gap: 4px; }
+  .totals svg { width: 19px; height: 19px; }
+  .totals strong { font-size: 22px; }
 }
 /* Put the portrait beside the title, not above the whole certificate. */
-@media (max-width: 700px) and (max-height: 740px) {
-  .certificate { grid-template-columns: 22% minmax(0, 1fr); column-gap: 10px; row-gap: 8px; }
+@media (max-width: 700px) and (max-height: 830px) {
+  .certificate { grid-template-columns: 24% minmax(0, 1fr); gap: 12px; }
   .copy { display: contents; }
   .copy h1 { font-size: clamp(20px, 5.8vw, 24px); margin: 0; text-align: left; }
   .copy :is(p, .totals) { grid-column: 1 / -1; margin: 0; }
-  .copy p, .copy p[data-company-cta] { margin-bottom: 0; line-height: 1.2; }
-  .totals > div { padding-block: 6px; }
+  .copy p, .copy p[data-company-cta] { margin-bottom: 0; }
+  .totals { padding-top: 12px; }
   .profile { padding-block: 4px; }
-  .resultActions { margin-top: 10px; }
+  .resultActions { margin-top: 12px; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .certificate { row-gap: 8px; }
+  .copy p { line-height: 1.2; }
+  .totals { padding-top: 8px; }
+  .totals > div { padding-block: 7px; }
 }
 @media (max-width: 360px) and (max-height: 650px) {
   .certificate { padding: 10px; gap: 6px; }
