@@ -31,7 +31,7 @@
   --orange: #ff5500;
   --blue: #2e73f0;
   --graphite: #353535;
-  --media-paper: #e3dfd5;
+  --media-paper: #ffffff; /* Teo 22.12: the game returns to white; graphite text and brand blue stay. */
   --muted-text: #636366;
   --navy: var(--graphite);
   --white: #ffffff;
@@ -167,6 +167,6 @@ button > .action-icon {
 
 /* Metric identity: the same hue marks a metric in the intro, goals, results and certificate.
    Sign colours of score deltas stay separate (gain blue, loss orange). */
-[data-metric="energy"] { --metric: #c94a00; --metric-tint: #fff0e5; }
+[data-metric="energy"] { --metric: #ff5500; --metric-tint: #fff0e8; }
 [data-metric="empathy"] { --metric: #8d3fa6; --metric-tint: #f5ecf8; }
-[data-metric="efficiency"] { --metric: #0a69a6; --metric-tint: #e5f1f9; }
+[data-metric="efficiency"] { --metric: #2e73f0; --metric-tint: #eaf1fe; }

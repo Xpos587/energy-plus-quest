@@ -20,19 +20,18 @@
 @media (min-width:701px) and (orientation:landscape){
   .coverPicture{display:block;position:absolute;inset:0 -1px -1px 0;z-index:-2;mask-image:linear-gradient(to bottom,transparent,#000 8%)}
   .coverPicture .coverArt{inset:0;width:100%;height:100%;mask-image:none;z-index:auto}
-  .coverPicture::after{content:"";position:absolute;inset:0;background:url("./intro-settlement.svg") 50% 72%/cover no-repeat;pointer-events:none}
 }
 .coverArt{position:absolute;inset:0 -1px -1px 0;width:calc(100% + 1px);height:calc(100% + 1px);object-fit:cover;object-position:50% 72%;display:block;z-index:-2;mask-image:linear-gradient(to bottom,transparent 0%,#000 8%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 8%)}
-.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#e3dfd5 0%,#e3dfd5e8 22%,#e3dfd577 40%,transparent 65%);pointer-events:none}
+.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffffff 0%,#ffffffe8 22%,#ffffff77 40%,transparent 65%);pointer-events:none}
 .copy{width:min(53%,740px);padding:clamp(44px,7vh,76px) 0 100px 5.5vw}
 .cover h1{font-size:clamp(54px,7.4vw,120px);font-weight:500;line-height:1;letter-spacing:-.015em;margin:0 0 28px;color:var(--graphite)}
 .promise{max-width:440px;font-size:var(--type-body);line-height:var(--type-body-leading);margin:0 0 32px;color:var(--text)}
 @media (min-width:701px){
   .copy{position:relative;isolation:isolate;display:grid;grid-template-columns:fit-content(100%);align-content:start}
   .copy h1{grid-area:1/1;position:relative}
-  .copy h1::before{content:"";position:absolute;z-index:-1;inset:-.55em -1.1em auto auto;width:3.8em;height:2.15em;background:radial-gradient(ellipse closest-side,#e3dfd5b3 0%,#e3dfd586 44%,transparent 100%);pointer-events:none}
+  .copy h1::before{content:"";position:absolute;z-index:-1;inset:-.55em -1.1em auto auto;width:3.8em;height:2.15em;background:radial-gradient(ellipse closest-side,#ffffffb3 0%,#ffffff86 44%,transparent 100%);pointer-events:none}
   .copy .promise{grid-area:2/1}.copy .primary{grid-area:3/1;justify-self:start}
-  .copy::before{content:"";grid-area:1/1/3/2;margin:-48px -110px -40px -90px;z-index:-1;background:radial-gradient(ellipse farthest-side at 35% 45%,#e3dfd5 0%,#e3dfd5 60%,#e3dfd5e0 72%,#e3dfd580 86%,#e3dfd500 100%);pointer-events:none}
+  .copy::before{content:"";grid-area:1/1/3/2;margin:-48px -110px -40px -90px;z-index:-1;background:radial-gradient(ellipse farthest-side at 35% 45%,#ffffff 0%,#ffffff 60%,#ffffffe0 72%,#ffffff80 86%,#ffffff00 100%);pointer-events:none}
 }
 @media (min-width:1700px){.copy{padding-top:8vh}}
 @media (max-width:700px){
@@ -63,7 +62,7 @@
 @keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* ===== Briefings ===== */
-.lesson{position:relative;isolation:isolate;flex:1;display:flex;min-height:0;padding:clamp(20px,4vh,44px) clamp(20px,5vw,72px) clamp(16px,3vh,32px);background:linear-gradient(180deg,#e3dfd5 0%,#ffffff 100%);overflow:hidden}
+.lesson{position:relative;isolation:isolate;flex:1;display:flex;min-height:0;padding:clamp(20px,4vh,44px) clamp(20px,5vw,72px) clamp(16px,3vh,32px);background:linear-gradient(180deg,#ffffff 0%,#ffffff 100%);overflow:hidden}
 .lessonInner{flex:1;display:flex;flex-direction:column;width:100%;max-width:1240px;min-height:0;margin:0 auto}
 .page{flex:1;display:flex;flex-direction:column;min-height:0;outline:none}
 .lesson h1{margin:0 0 clamp(14px,2.4vh,24px);font-size:var(--type-feature-title);line-height:var(--type-title-leading);letter-spacing:-.02em;color:var(--graphite)}

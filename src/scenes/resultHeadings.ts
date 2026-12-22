@@ -38,7 +38,7 @@ const compactHeadings: Record<ParcelId, Record<string, string>> = {
   camera: {
     "place-1": "Дзынь!",
     "place-2": "Место над фотоаппаратом пустует",
-    "place-3": "Компактно, но труднодоступно",
+    "place-3": "Как компактно!",
     "place-4": "А могли отвезти больше",
     auto: "Вы сэкономили место",
   },

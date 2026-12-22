@@ -61,7 +61,7 @@ export function sharePage(rank: string, pageUrl: string, assets: SharePageAssets
 @font-face{font-family:"Normalidad Compact";src:url(${assets.regular}) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Normalidad Compact";src:url(${assets.medium}) format("woff2");font-weight:500;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 24px;background:#e3dfd5;color:#353535;font-family:"Normalidad Compact",Arial,sans-serif;text-align:center}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 24px;background:#ffffff;color:#353535;font-family:"Normalidad Compact",Arial,sans-serif;text-align:center}
 main{width:min(1040px,100%);display:grid;justify-items:center;gap:32px}
 .certificate{position:relative;width:100%;display:grid;align-items:center;gap:clamp(24px,4vw,48px);padding:clamp(36px,5vw,64px) clamp(24px,5vw,64px);background:#ffffff;border:4px solid #2e73f0;box-shadow:inset 0 0 0 8px #ffffff,inset 0 0 0 9px #2e73f0,0 24px 64px rgb(18 55 80/.14)}
 .certificate::before{--d:clamp(22px,3vw,32px);content:"";position:absolute;inset:calc(var(--d)/-2 - 2px);pointer-events:none;background:${diamond} 0 0/var(--d) no-repeat,${diamond} 100% 0/var(--d) no-repeat,${diamond} 0 100%/var(--d) no-repeat,${diamond} 100% 100%/var(--d) no-repeat}
@@ -78,7 +78,7 @@ h1::after{margin-left:-.08em;transform:scaleX(-1)}
 .cta{display:inline-flex;align-items:center;min-height:48px;padding:12px 28px;border:1px solid #2e73f0;border-radius:10px;background:#fff;color:#353535;font-size:19px;font-weight:500;text-decoration:none}
 .cta:hover{background:#e4e5e9}
 /* Project policy (tests/interaction-decorations.spec.ts): focus ring without outline. */
-.cta:focus-visible{outline:none;box-shadow:0 0 0 3px #e3dfd5,0 0 0 6px #ff5500}
+.cta:focus-visible{outline:none;box-shadow:0 0 0 3px #ffffff,0 0 0 6px #ff5500}
 @media (max-width:480px){body{padding:20px 12px}.certificate{padding:30px 16px;gap:20px;grid-template-columns:minmax(0,1fr)}.text{min-width:0;width:100%;grid-template-columns:minmax(0,1fr)}.brand{width:clamp(282px,100%,400px)}h1{font-size:clamp(17px,5vw,22px)}h1::before,h1::after{width:5vw}.rank{font-size:clamp(24px,7vw,32px)}.cta{font-size:17px}}
 @media (min-width:760px){.certificate{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.art{order:-1}}
 </style>

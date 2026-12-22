@@ -40,7 +40,7 @@ const metrics = [
 ];
 
 const introWorld = sceneChoiceImage("lastmile");
-const introWorldTall = imageAsset("scene-art/lastmile-family-v1/revision-35/intro-tall.webp");
+const introWorldTall = imageAsset("scene-art/lastmile-family-v1/revision-36/intro-tall.webp");
 
 
 export function GameIntro({
