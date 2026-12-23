@@ -80,11 +80,12 @@ export function GameIntro({
             </picture>
             <div className={styles.copy}>
               <h1 id="intro-title">
-                {/* Fedya 23.12: the wide side bearing of «Д» indents the first line; pull it back so both stems align. */}
+                {/* Fedya, Grisha 23.12: the leg of «Д», the stem of «р», the text and the button share one left edge.
+                    Each line cancels its own glyph side bearing. */}
                 <span className={styles.titleLead}>Доставляем</span> <br />
-                радость
+                <span className={styles.titleTail}>радость</span>
               </h1>
-              <p className={styles.promise}>Привезите подарок на Крайний Север и узнайте, какой вы логист!</p>
+              <p className={styles.promise}>Привезите подарок на Крайний Север и узнайте, какой вы логист!</p>
               <button
                 className={styles.primary}
                 data-intro-enter

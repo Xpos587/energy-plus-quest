@@ -26,8 +26,8 @@
 .cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffffff 0%,#ffffffe8 22%,#ffffff77 40%,transparent 65%);pointer-events:none}
 .copy{width:min(53%,740px);padding:clamp(44px,7vh,76px) 0 100px 5.5vw}
 /* Fedya 23.12: a little smaller, so the title stops short of the picture haze. */
-.cover h1{font-size:clamp(50px,6.2vw,100px);font-weight:500;line-height:1;letter-spacing:-.015em;margin:0 0 28px;color:var(--blue)}
-.titleLead{display:inline-block;margin-left:-.04em}
+.cover h1{font-size:clamp(46px,5.4vw,88px);font-weight:500;line-height:1;letter-spacing:-.015em;margin:0 0 28px;color:var(--blue)}
+.titleLead,.titleTail{display:inline-block;margin-left:-.014em}.titleTail{margin-left:-.06em}
 .promise{max-width:440px;font-size:var(--type-body);line-height:var(--type-body-leading);margin:0 0 32px;color:var(--text)}
 @media (min-width:701px){
   .copy{position:relative;isolation:isolate;display:grid;grid-template-columns:fit-content(100%);align-content:start}
