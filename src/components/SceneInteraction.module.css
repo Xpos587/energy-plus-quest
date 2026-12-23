@@ -2194,6 +2194,10 @@
   .app[data-scene] .headerCard .sceneProgress { font-size: 12px; }
   .app[data-scene] .headerCard > :first-child { max-width: calc(100vw - 104px); gap: 8px; padding: 0; }
 }
+@media (max-width: 600px) and (orientation: portrait) {
+  .app[data-scene] .frame[data-interaction="inspect-confirm"] .headerCard { gap: 8px; }
+  .app[data-scene] .headerCard > :first-child { max-width: none; }
+}
 @media (max-height: 500px) and (orientation: landscape) {
   .app[data-scene] .frame[data-layout="result"] {
     grid-template-columns: minmax(0, 1fr) minmax(320px, 42%);

@@ -17,7 +17,7 @@ const outcomes: Record<ParcelId, readonly (readonly [readonly string[], readonly
   camera: [
     [["439C34AA"], ["5AEF4B53", "29298F70", "3A707ED3"], [-1, 0, -3]],
     [["41C1FFD6"], ["4A808C42", "40919FCF", "2DACAE41"], [2, 0, 1]],
-    [["4A2E0642"], ["62B2FDA6", "07B9A3D2", "77CE72F2"], [2, 1, 3]],
+    [["4A2E0642"], ["62B2FDA6", "07B9A3D2", "77CE72F2"], [2, 2, 3]],
     [["56E43720"], ["0C2399CD", "4CCFF269", "60939509"], [-3, -1, -3]],
     [["638A81E0"], ["53ACFC62", "2E5B1179", "76BA0893"], [1, 1, 4]],
   ],

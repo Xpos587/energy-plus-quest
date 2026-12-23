@@ -76,3 +76,19 @@
 @media (max-width: 600px) {
   [data-header-result] .indicator { display: none; }
 }
+
+/* 23.12 (Michael, Fedya): phone choice headers keep the logos in one row, as on
+ * every other screen (the one-row lockup needs 282 px for a 20 px Energy+ mark).
+ * The header keeps only the current stage picture; the route itself is on the
+ * scene. Below 340 px even that does not fit, as in the phone result header. */
+@media (max-width: 600px) and (orientation: portrait) {
+  [data-scene-header] .indicator > :not(i[data-leg="current"]) { display: none; }
+}
+@media (max-width: 339px) and (orientation: portrait) {
+  [data-scene-header] .indicator { display: none; }
+}
+@media (max-width: 339px) and (orientation: portrait) {
+  [data-scene-header] { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
+  /* The scene title stays in the accessibility tree; it is already visually hidden. */
+  [data-scene-header] > :not(:first-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

@@ -102,7 +102,23 @@ for (const [index, [scene, choice]] of [
     expect((await header.boundingBox())!.height).toBe(
       portraitCompact || (height <= 500 && width > height) ? 48 : 64,
     );
-    await checkProgress(header, index + 1);
+    // 23.12: phone portrait choice headers keep the logos in one row; the
+    // route shrinks to the current stage picture and disappears below 340 px.
+    if (width <= 600 && height >= width) {
+      const progress = header.locator("[data-scene-progress]");
+      const lockup = await header.locator("[data-brand-lockup]").boundingBox();
+      expect(lockup!.height).toBeLessThanOrEqual(40);
+      if (width < 340) await expect(progress).toBeHidden();
+      else {
+        await expect(progress).toHaveAttribute("aria-label", new RegExp(`^Этап ${index + 1} из 5:`));
+        await expect(progress.locator('i[data-leg="current"]')).toBeVisible();
+        await expect(progress.locator('i:not([data-leg="current"])')).toHaveCount(4);
+        for (const stop of await progress.locator('i:not([data-leg="current"])').all())
+          await expect(stop).toBeHidden();
+        const box = await progress.boundingBox();
+        expect(box!.x).toBeGreaterThanOrEqual(lockup!.x + lockup!.width + 8);
+      }
+    } else await checkProgress(header, index + 1);
 
     if (scene === "carrier") await pickCarrier(page, "express");
     else {

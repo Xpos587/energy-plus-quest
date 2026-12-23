@@ -25,7 +25,7 @@
 .coverArt{position:absolute;inset:0 -1px -1px 0;width:calc(100% + 1px);height:calc(100% + 1px);object-fit:cover;object-position:50% 72%;display:block;z-index:-2;mask-image:linear-gradient(to bottom,transparent 0%,#000 8%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 8%)}
 .cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffffff 0%,#ffffffe8 22%,#ffffff77 40%,transparent 65%);pointer-events:none}
 .copy{width:min(53%,740px);padding:clamp(44px,7vh,76px) 0 100px 5.5vw}
-.cover h1{font-size:clamp(54px,7.4vw,120px);font-weight:500;line-height:1;letter-spacing:-.015em;margin:0 0 28px;color:var(--graphite)}
+.cover h1{font-size:clamp(54px,7.4vw,120px);font-weight:500;line-height:1;letter-spacing:-.015em;margin:0 0 28px;color:var(--blue)}
 .promise{max-width:440px;font-size:var(--type-body);line-height:var(--type-body-leading);margin:0 0 32px;color:var(--text)}
 @media (min-width:701px){
   .copy{position:relative;isolation:isolate;display:grid;grid-template-columns:fit-content(100%);align-content:start}
