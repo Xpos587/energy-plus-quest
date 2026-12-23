@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "Xpos587/energy-plus-quest",
-  "release": "media-2026-12-22-basket",
+  "release": "media-2026-12-23-intro",
   "archives": [
     {
       "name": "media-01-32eb00d20ba4.tar.gz",
@@ -6972,6 +6972,19 @@
           "path": "public/scene-art/berries-v1/waiting.webp",
           "bytes": 110930,
           "sha256": "ebdd726ddae117ca9129769967f3ecdf752959de70beef87b67920665003a0e9"
+        }
+      ]
+    },
+    {
+      "name": "intro36-5fce1f7f755a.tar.gz",
+      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-12-23-intro/intro36-5fce1f7f755a.tar.gz",
+      "bytes": 662948,
+      "sha256": "5fce1f7f755a66f23787372037bd1adc87ca20a6c15bd58a4c2a30bd96bd7869",
+      "files": [
+        {
+          "path": "public/scene-art/lastmile-family-v1/revision-36/intro-tall.webp",
+          "bytes": 662628,
+          "sha256": "067678d1492ac4d35f9411a1abaa1fe20d4b2d6828ce6dab44bd0bd7d5e2805b"
         }
       ]
     }
