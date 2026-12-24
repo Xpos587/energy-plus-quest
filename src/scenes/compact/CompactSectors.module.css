@@ -257,3 +257,16 @@
   transform: translate(-50%, 0);
 }
 
+
+/* Energy+ checklist (24.12): at least 16px text on phones (320-640px). */
+@media (max-width: 640px) {
+  .terminalCaption b, .marker { font-size: 16px !important; }
+}
+/* 320px: the 16px caption no longer fits to the right of the terminal. */
+@media (max-width: 360px) {
+  .terminalCaption { left: calc(100% + 1px); padding-inline: 3px; letter-spacing: -.02em; }
+}
+/* 320px: the two-line caption needs 9px more than there is to the right of the terminal. */
+@media (max-width: 340px) {
+  .terminalCaption { left: calc(100% - 9px); }
+}

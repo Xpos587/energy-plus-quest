@@ -6,7 +6,7 @@ import { optimizedImages } from "./scripts/optimized-images.ts";
 import { optimizedFonts } from "./scripts/optimized-fonts.ts";
 import { gameCache } from "./scripts/game-cache.ts";
 import { frozenUiSources } from "./scripts/frozen-ui.ts";
-import { publicUrl, sharePages } from "./scripts/share-pages.ts";
+import { indexHead, publicUrl, sharePages } from "./scripts/share-pages.ts";
 import { devWatchOptions } from "./scripts/dev-watch.ts";
 
 // BUILD_SINGLEFILE=true — вся игра в одном index.html (js/css встроены инлайн).
@@ -25,10 +25,11 @@ export default defineConfig(({ mode }) => ({
         optimizedFonts(),
         gameCache(),
         sharePages(),
+        indexHead(),
         react(),
         viteSingleFile({ useRecommendedBuildConfig: false }),
       ]
-    : [frozenUiSources({source:process.env.FROZEN_UI_SOURCE_DIR,capture:process.env.FROZEN_UI_CAPTURE_DIR}), optimizedImages(), optimizedFonts(), gameCache(), sharePages(), react()],
+    : [frozenUiSources({source:process.env.FROZEN_UI_SOURCE_DIR,capture:process.env.FROZEN_UI_CAPTURE_DIR}), optimizedImages(), optimizedFonts(), gameCache(), sharePages(), indexHead(), react()],
   build: {
     // Compile checks are not release artifacts; never copy the full media tree.
     copyPublicDir: mode !== "test",

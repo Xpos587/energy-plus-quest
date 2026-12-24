@@ -1,4 +1,5 @@
 .lockup {
+  position: relative;
   display: block;
   flex: 0 1 340px;
   width: 340px;
@@ -14,9 +15,14 @@
 
 .stacked { display: none; }
 
+/* Invisible hit area over the Energy+ mark (x 16–196 of the 484-wide lockup). */
+.home { position: absolute; top: 0; bottom: 0; left: 3.3%; width: 37.2%; border-radius: 999px; }
+.lockup a:focus-visible { outline: none; box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #ff5500; }
+
 /* The 34.49 / 484 Energy+ mark must be at least 20 CSS px tall. */
 @container (width < 282px) {
   .lockup:has(.stacked) > img { display: none !important; }
+  .lockup:has(.stacked) > .home { display: none; }
   .stacked { display: grid; width: 106px; justify-items: center; gap: 4px; }
   .stacked img { display: block; height: auto; }
 }

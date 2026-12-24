@@ -90,3 +90,13 @@
   .reader .resultFeedback { order: 1; flex-basis: 100%; }
   .reader .footer button { flex: 1 1 14em; }
 }
+
+/* Energy+ checklist (24.12): at least 16px text on phones (320-640px). */
+@media (max-width: 640px) {
+  .footer [data-score-delta] em { font-size: 16px !important; }
+}
+/* Phones: equal thirds are narrower than «Эффективность» at 16px, so columns take their natural width. */
+@media (max-width: 640px) {
+  .footer [data-score-delta] { grid-template-columns: repeat(3, auto) !important; justify-content: space-between !important; column-gap: 0 !important; }
+  .footer [data-score-delta] em { letter-spacing: -.02em; overflow-wrap: normal !important; word-break: normal !important; }
+}

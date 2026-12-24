@@ -1350,3 +1350,8 @@ button:focus-visible {
 }
 .dialogPanel:has(.missionIntro) .choiceCard { height: clamp(140px, calc(100dvh - 390px), 400px); }
 @media (min-width: 901px) { .missionIntro { max-width: none; } }
+
+/* Energy+ checklist (24.12): at least 16px text on phones (320-640px). */
+@media (max-width: 640px) {
+  .deltaLabel, .mapNumber { font-size: 16px !important; }
+}

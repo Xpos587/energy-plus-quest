@@ -163,3 +163,8 @@ div.layer { overflow: hidden; }
   .pinChip { width: 30px; height: 30px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .pinChip { transition: none; } }
+
+/* Energy+ checklist (24.12): at least 16px text on phones (320-640px). */
+@media (max-width: 640px) {
+  .pinChip { font-size: 16px !important; }
+}

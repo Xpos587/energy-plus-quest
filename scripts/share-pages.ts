@@ -16,6 +16,54 @@ export const publicUrl = () => {
 };
 
 const run = promisify(execFile);
+
+/* Energy+ checklist (24.12): their Yandex.Metrika counter, as close to the start of <head> as possible. */
+export const metrikaCounter = `<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(88948211, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/88948211" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->`;
+/** Only the delivered e-plus.media build is indexable and counted; preview stands stay hidden and out of their statistics. */
+export const isDelivery = (url: string) => new URL(url).hostname === "e-plus.media";
+export const siteHead = (url: string) => isDelivery(url) ? metrikaCounter : '<meta name="robots" content="noindex, nofollow">';
+export const gameTitle = "Доставляем радость — Энергия+";
+export const gameDescription = "Доставляем радость — браузерная игра о современной логистике";
+
+/** Main page: counter/robots first in <head>, then Open Graph with absolute addresses (checklist: snippets on every page). */
+export function indexHead(): Plugin {
+  return {
+    name: "quest-index-head",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(html) {
+        const base = publicUrl();
+        const og = [
+          ["og:type", "website"], ["og:site_name", "Энергия+"], ["og:locale", "ru_RU"], ["og:url", base],
+          ["og:title", gameTitle], ["og:description", gameDescription], ["og:image", `${base}og-card.jpg`],
+          ["og:image:width", "1200"], ["og:image:height", "630"], ["og:image:alt", "Доставляем радость — игра о логистике на Крайнем Севере"],
+          ["vk:image", `${base}og-card.jpg`],
+        ].map(([key, value]) => `<meta property="${key}" content="${escape(value)}" />`);
+        og.push('<meta name="twitter:card" content="summary_large_image" />');
+        return html
+          .replace(/<head>/, `<head>\n${siteHead(base)}`)
+          .replace(/<\/title>/, `</title>\n    ${og.join("\n    ")}`);
+      },
+    },
+  };
+}
 /* Same scenario blocks as endingCopy.ts titles; types valid per profile as in logistType. */
 const titleIds = { future: "3AC343FF", energy: "70146CB8", empathy: "5A9BBBF0", efficiency: "2385D203" };
 export const shareCards = [
@@ -44,7 +92,7 @@ export function sharePage(rank: string, pageUrl: string, assets: SharePageAssets
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+${siteHead(pageUrl)}
 <title>${escape(title)}</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Доставляем радость — Энергия+">
@@ -56,7 +104,8 @@ export function sharePage(rank: string, pageUrl: string, assets: SharePageAssets
 <meta property="og:image:alt" content="${escape(`Сертификат: звание «${rank}»`)}">
 <meta property="vk:image" content="${escape(image)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../brand/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../../brand/eplus-favicon.ico" sizes="any">
+<link rel="icon" href="../../brand/eplus-favicon-32.png" sizes="32x32" type="image/png">
 <style>
 @font-face{font-family:"Normalidad Compact";src:url(${assets.regular}) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Normalidad Compact";src:url(${assets.medium}) format("woff2");font-weight:500;font-display:swap}
@@ -156,6 +205,20 @@ ${[[26, 26], [1174, 26], [26, 604], [1174, 604]].map(([x, y]) => `<rect x="${x -
 <defs><linearGradient id="l"><stop offset="0" stop-color="#2e73f0" stop-opacity="0"/><stop offset="1" stop-color="#2e73f0"/></linearGradient><linearGradient id="r"><stop offset="0" stop-color="#2e73f0"/><stop offset="1" stop-color="#2e73f0" stop-opacity="0"/></linearGradient></defs>
 ${hairline(0, false)}${hairline(capsSize.width + 2 * rule - 64, true)}
 </svg>`)).composite([{ input: caps, left: rule, top: 0 }]).png().toBuffer();
+        /* Main page preview: the cover world with the cover title, 1200×630 like the result cards. */
+        {
+          const world = path.join(config.publicDir, "scene-art/lastmile-family-v1/revision-15/intro-wide.webp");
+          const fade = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="f"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff" stop-opacity=".92"/><stop offset=".55" stop-color="#fff" stop-opacity=".45"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="630" fill="url(#f)"/></svg>');
+          const heading = await sharp({ text: { text: '<span foreground="#2e73f0" letter_spacing="-1500">Доставляем\nрадость</span>', font: "Normalidad Condensed Medium 96", fontfile: fonts.medium.ttf, width: 640, align: "left", rgba: true } }).png().toBuffer();
+          await sharp(world).resize(1200, 630, { fit: "cover", position: "left" })
+            .composite([
+              { input: fade, left: 0, top: 0 },
+              { input: brand, left: 64, top: 56 },
+              { input: heading, left: 60, top: 210 },
+            ])
+            .jpeg({ quality: 86, mozjpeg: true })
+            .toFile(path.join(output, "og-card.jpg"));
+        }
         for (const [index, card] of shareCards.entries()) {
           const rank = ranks[index];
           const pageUrl = new URL(`r/${card.id}/`, base).href;

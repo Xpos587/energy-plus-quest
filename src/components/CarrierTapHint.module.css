@@ -129,3 +129,8 @@
     transform: translateY(-8px);
   }
 }
+
+/* Energy+ checklist (24.12): at least 16px text on phones (320-640px). */
+@media (max-width: 640px) {
+  .tapHint { font-size: 16px !important; }
+}

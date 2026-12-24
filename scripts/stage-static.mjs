@@ -1,10 +1,35 @@
 import assert from "node:assert/strict";
-import { access, cp, mkdir, readFile, readdir } from "node:fs/promises";
+import { access, cp, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { availableParallelism } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseSync } from "rolldown/utils";
+import sharp from "sharp";
 
 const media = /\.(?:avif|webp|png|jpe?g|gif|svg|ico|mp4|webm|woff2?|ttf|otf|mp3|ogg|wav)$/i;
+const IMAGE_LIMIT = 500_000; // Energy+ checklist: images at most 500 KB.
+const raster = /\.(?:avif|webp|png|jpe?g)$/i;
+
+/** Re-encode a too heavy staged image with the highest quality that fits. Pixel size is kept, except for the
+ * retina city plates: they are only stretched by CSS, and at full size they do not fit at any sane quality. */
+async function capImage(file) {
+  if (!raster.test(file) || (await stat(file)).size <= IMAGE_LIMIT) return;
+  const input = await readFile(file);
+  const avif = /\.avif$/i.test(file);
+  assert(avif || /\.webp$/i.test(file), `Image over 500 KB cannot be recompressed: ${file}`);
+  const { width } = await sharp(input).metadata();
+  const scales = /scene1-v4[\/]plate-[a-z]+-v\d+@2x\.webp$/.test(file) ? [0.75] : [1];
+  for (const scale of scales) for (const quality of avif ? [58, 52, 46, 40, 34] : [86, 82, 78, 74, 68, 62, 54, 46, 38, 30]) {
+    const image = sharp(input).resize({ width: Math.round(width * scale) });
+    const output = await (avif ? image.avif({ quality, effort: 4 })
+      : image.webp({ quality, alphaQuality: quality < 46 ? 60 : 90, effort: 6, smartSubsample: true })).toBuffer();
+    if (output.length > IMAGE_LIMIT) continue;
+    console.log(`Recompressed q${quality} x${scale} ${Math.round(input.length / 1000)} -> ${Math.round(output.length / 1000)} KB ${file.split("/").slice(-3).join("/")}`);
+    return writeFile(file, output);
+  }
+  assert.fail(`Cannot fit into 500 KB: ${file}`);
+}
+
 async function files(root, prefix = "") {
   const entries = await readdir(join(root, prefix), { withFileTypes: true });
   return (await Promise.all(entries.map(entry => entry.isDirectory()
@@ -18,7 +43,8 @@ export async function stageStatic(source, destination, nginxConfig) {
   assert(destination !== source && !destination.startsWith(source + "/"), "Stage outside the build directory");
   const html = await readFile(join(source, "index.html"), "utf8");
   assert.match(html, /<script\b[^>]*type="module"[^>]*src="\.\/assets\/[^" ]+\.js"/, "Expected a standard minified multi-file build");
-  assert(!/(?:src|href)=["'](?:https?:)?\/\//i.test(html), "Remote entrypoint dependency");
+  // The Energy+ Yandex.Metrika counter is the one remote resource the customer requires.
+  assert(!/(?:src|href)=["'](?:https?:)?\/\/(?!mc\.yandex\.ru\/)/i.test(html), "Remote entrypoint dependency");
   const paths = await files(source);
   const codePaths = paths.filter(file => /^assets\/.*\.(?:js|css)$/.test(file));
   const texts = [html];
@@ -62,9 +88,9 @@ export async function stageStatic(source, destination, nginxConfig) {
     codePaths.includes(file) ||
     /^r\/[a-z]+-[a-z]+\/(?:index\.html|card\.jpg)$/.test(file) || // share previews, scripts/share-pages.ts
     /^fonts\/(?:OFL[^/]*\.txt|LICENSE[^/]*)$/.test(file) ||
-    // Lastmile adds format suffixes at runtime; retain its original fallback family.
-    // The barge scene builds `${format}/${sprite}.webp` paths at runtime; its result is the live quay, no stills.
-    (media.test(file) && (file.startsWith("scene-art/lastmile-family-v1/") || /^scene-art\/barge-v7\/(?:wide|desk|mid|tall)\//.test(file) || (!replaced.has(file) && referenced(file)))),
+    // Originals that have an optimized copy in assets/ are never requested: imageAsset() resolves to the copy.
+    // The barge scene derives some names at runtime (plate-tall), so keep its layers that have no copy.
+    (media.test(file) && !replaced.has(file) && (/^scene-art\/barge-v7\/(?:wide|desk|mid|tall)\//.test(file) || referenced(file))),
   );
   // The scene 1 city builds its plate/atlas URLs at runtime (wide/tall,
   // @2x). Fail even in --stage-only packaging if a variant would be omitted.
@@ -91,10 +117,14 @@ export async function stageStatic(source, destination, nginxConfig) {
       assert(selected.includes(replacements[file] ?? file), `Missing required ending artwork in staging selection: ${file}`);
   }
   await mkdir(destination, { recursive: true });
-  for (const file of selected) {
-    await mkdir(dirname(join(destination, file)), { recursive: true });
-    await cp(join(source, file), join(destination, file));
-  }
+  const queue = [...selected];
+  await Promise.all(Array.from({ length: availableParallelism() }, async () => {
+    for (let file = queue.shift(); file; file = queue.shift()) {
+      await mkdir(dirname(join(destination, file)), { recursive: true });
+      await cp(join(source, file), join(destination, file));
+      if (media.test(file)) await capImage(join(destination, file));
+    }
+  }));
   await cp(nginxConfig, join(destination, "nginx-joydelivery.conf"));
   console.log(`Staged ${selected.length} runtime/support files; excluded ${paths.length - selected.length} unused or replaced files.`);
 }

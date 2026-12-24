@@ -80,3 +80,16 @@ HTTP 301 с перенаправлением на
 The last screen has one target path: the words «Узнайте больше о компании» in the certificate text open https://supply.gazprom-neft.ru/ in a new tab. The home icon links to https://e-plus.media/.
 
 Share links (Telegram, VK, MAX, phone share sheet) point to a public result page `r/<profile>-<type>/` (7 pages, no player data). The build (`scripts/share-pages.ts`) writes each page with Open Graph tags and a 1200×630 `card.jpg`; chats show the card as the link preview, and the page button leads into the game. `og:url`/`og:image` must be absolute: the build uses `PUBLIC_URL` (default `https://e-plus.media/specprojects/joydelivery/`; the Dokploy image sets `https://energy-plus-quest.hypcat.net/`). Building on another address requires `PUBLIC_URL=<address ending in />`. Messengers cache previews: after a change, refresh Telegram via @WebpageBot and VK via the `pages.clearCache` API method.
+
+## Требования чек-листа «Энергии+» (24.12)
+
+- Только сборка с `PUBLIC_URL` на `e-plus.media` получает счётчик Яндекс.Метрики
+  88948211 в начале `<head>` и открыта для индексации; стенды остаются с
+  `noindex` и без счётчика (`scripts/share-pages.ts`). Это единственный внешний
+  ресурс в `index.html`.
+- Open Graph есть на главной (`og-card.jpg`) и на страницах результатов.
+- `scripts/stage-static.mjs` не кладёт в пакет оригиналы, заменённые
+  оптимизированными копиями, и пережимает всё тяжелее 500 000 байт
+  (retina-подложки города — дополнительно до 75% ширины).
+- Логотип «Энергии+» ведёт на `https://e-plus.media/` в новой вкладке.
+- На телефонах (до 640 px) весь текст не мельче 16 px. Десктопный минимум 22 px из чек-листа не применён: требует решения заказчика.

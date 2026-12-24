@@ -414,3 +414,18 @@
     background: var(--mist);
   }
 }
+
+/* Energy+ checklist (24.12): at least 16px text on phones (320-640px). */
+@media (max-width: 640px) {
+  .totals em { font-size: 16px !important; }
+}
+/* Phones: at 16px «Эффективность» needs a wider column than the other two metrics, and each label keeps 7px of its tile. */
+@media (max-width: 640px) {
+  .certificate .totals { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 4px; }
+  .certificate .totals > div { padding-inline: 7px; }
+}
+@media (max-width: 360px) {
+  .certificate { padding-inline: 8px; }
+  .certificate .totals { gap: 1px; margin-inline: -7px; }
+  .certificate .totals em { letter-spacing: -.045em; }
+}

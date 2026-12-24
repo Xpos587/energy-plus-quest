@@ -129,3 +129,8 @@
 .stage[data-world-scene="inventory"] .marker[data-hotspot="wms"]::after { left: calc(50% + 13px); top: 50%; border: 5px solid transparent; border-left: 9px solid currentColor; border-right: 0; transform: translateY(-50%); }
 .stage[data-world-scene="inventory"] .marker:is(:hover, [aria-pressed="true"], [data-focused="true"]) { color: var(--orange, #ff5500); }
 .stage[data-world-scene="inventory"] .marker:is(:hover, [aria-pressed="true"], [data-focused="true"])::before { background: #fff; }
+
+/* Energy+ checklist (24.12): at least 16px text on phones (320-640px). */
+@media (max-width: 640px) {
+  .stage .marker, .stage:is([data-world-scene="inventory"], [data-world-scene="lastmile"]) .marker { font-size: 16px !important; }
+}

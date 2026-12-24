@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "Xpos587/energy-plus-quest",
-  "release": "media-2026-12-23-intro",
+  "release": "media-2026-12-25-favicons",
   "archives": [
     {
       "name": "media-01-32eb00d20ba4.tar.gz",
@@ -6985,6 +6985,34 @@
           "path": "public/scene-art/lastmile-family-v1/revision-36/intro-tall.webp",
           "bytes": 662628,
           "sha256": "067678d1492ac4d35f9411a1abaa1fe20d4b2d6828ce6dab44bd0bd7d5e2805b"
+        }
+      ]
+    },
+    {
+      "name": "eplus-favicons-4389fba99df9.tar.gz",
+      "url": "https://github.com/Xpos587/energy-plus-quest/releases/download/media-2026-12-25-favicons/eplus-favicons-4389fba99df9.tar.gz",
+      "bytes": 21944,
+      "sha256": "4389fba99df93e8d448a440f6f7aa153fcec920f0f9ad5461cac8d91518e6d02",
+      "files": [
+        {
+          "path": "public/brand/eplus-apple-touch-icon.png",
+          "bytes": 7807,
+          "sha256": "a9ada214540c23fa90831d098af05bb4114c4e4a85d5191cc454be1bd5a9f0d7"
+        },
+        {
+          "path": "public/brand/eplus-favicon-32.png",
+          "bytes": 1628,
+          "sha256": "3fb8a4b0e0b122df461c5e0e5a79f092005f62bac7eec916fd8e43e6642e3792"
+        },
+        {
+          "path": "public/brand/eplus-favicon.ico",
+          "bytes": 15086,
+          "sha256": "0f51644f79127e61acab4093134eac5c5305887582c93c60c36fe34ea78a48ee"
+        },
+        {
+          "path": "public/brand/eplus-icon-192.png",
+          "bytes": 9619,
+          "sha256": "735b5ce2a453c8f67eba41d2af6ec324fe17ab193c4f463380767c45d969bc6b"
         }
       ]
     }
