@@ -66,3 +66,13 @@
   .copy p { line-height: 1.25; margin-bottom: 14px; max-width: none; }
   .copy button { min-height: 44px; padding: 8px 14px; font-size: 16px; }
 }
+
+/* Sideways phone: picture and text side by side, both within the screen height. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .ending { padding: 5px 16px 8px; }
+  .composition { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); max-width: none; padding-block: 4px; gap: 20px; align-content: center; }
+  .art { max-width: min(280px, calc(100dvh - 70px)); }
+  .copy h1 { font-size: clamp(20px, 7.5vh, 28px); margin-bottom: 6px; }
+  .copy p { font-size: 16px; line-height: 1.2; margin-bottom: 8px; }
+  .copy button { width: auto; min-height: 40px; padding: 6px 14px; font-size: 16px; }
+}

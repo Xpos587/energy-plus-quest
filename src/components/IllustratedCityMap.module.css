@@ -223,3 +223,13 @@
 @media (max-width: 640px) {
   .coach { font-size: 16px !important; }
 }
+
+/* Narrow map beside the panel: the two hints stack instead of leaving the screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .coach { flex-wrap: wrap; max-width: calc(100% - 16px); width: max-content; }
+}
+
+/* No room for gesture hints on a very low screen: they would cover the trucks. */
+@media (max-height: 340px) and (orientation: landscape) {
+  .coach { display: none; }
+}

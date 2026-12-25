@@ -114,3 +114,14 @@
   }
 }
 
+
+/* 320px: the warehouse result fills its frame instead of shrinking to a stamp. */
+@media (max-width: 360px) {
+  .figure[data-outcome-scene="inventory"], .figure[data-outcome-scene="inventory"] :is(picture, .image) { width: 100%; height: 100%; max-width: none; max-height: none; }
+  .figure[data-outcome-scene="inventory"] .image { object-fit: cover; }
+}
+
+/* 320px portrait: the warehouse picture fills its strip instead of shrinking to a stamp between white bars. */
+@media (max-width: 360px) and (orientation: portrait) {
+  .figure[data-outcome-scene="inventory"] .image { object-fit: cover !important; object-position: 50% 45% !important; }
+}

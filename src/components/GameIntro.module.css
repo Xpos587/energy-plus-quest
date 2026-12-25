@@ -341,3 +341,68 @@
 @media (max-width: 640px) {
   .stopArt b, .metricLead, .metrics span, .lessonActions > button, .cover .primary { font-size: 16px !important; }
 }
+
+/* Tester 25.12: a phone held sideways (812×250 with Safari's tab bar, 667×300 and alike). Nothing is squeezed
+   until it overlaps: the screens are compact, and whatever still does not fit scrolls. */
+@media (orientation:landscape) and (max-height:500px){
+  .intro{height:auto;min-height:100dvh}
+  .brand{padding:6px 16px;gap:12px}
+  .main,.page,.lesson,.cover{flex:1 0 auto}
+
+  .cover{display:block}
+  .coverPicture{display:block;position:absolute;inset:0;z-index:-2}
+  .coverPicture .coverArt{position:absolute;inset:0;width:100%;height:100%;margin:0;object-position:60% 70%}
+  .cover::after{display:block}
+  .copy{width:56%;padding:8px 0 10px 20px}
+  .cover h1{font-size:clamp(32px,12vh,52px);margin-bottom:8px}
+  .cover .promise{max-width:380px;font-size:16px;line-height:1.25;margin-bottom:10px}
+  .cover .primary{min-height:44px;padding:8px 20px}
+
+  .lesson{overflow:visible;padding:4px 16px 8px}
+  .lesson h1{font-size:22px;margin-bottom:4px}
+  .lead{font-size:16px;line-height:1.25}
+  .route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin:8px 0 0;padding:0;container-type:normal;--link-gap:6px}
+  .route .stop{--stop:clamp(48px,18vh,76px);display:flex;flex-direction:column;align-items:center;text-align:center}
+  .stopArt{padding:3px}
+  .stopArt b{left:0;top:0;transform:none;width:22px;height:22px;font-size:12px}
+  .stopLink{left:calc(50% + var(--stop) / 2 + var(--link-gap));top:calc(var(--stop) / 2 - 1.5px);width:calc(100% - var(--stop) - 2 * var(--link-gap));height:0;border-left:0;border-top:3px solid #9cc3dd}
+  .stopLink::after{display:none}
+  .stopCaption{margin-top:4px;max-width:12em;font-size:16px;line-height:1.15;text-wrap:balance}
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lessonActions{position:sticky;bottom:0;z-index:4;margin-top:8px;padding-block:4px max(4px,env(safe-area-inset-bottom));background:#fff}
+  .lessonActions>button{flex:0 0 auto;min-height:44px;padding:6px 16px;font-size:16px}
+  .steps{display:inline-flex}
+}
+
+/* Sideways phone: the haze covers the whole text column, and the two briefings fit in ~250px. */
+@media (orientation:landscape) and (max-height:500px){
+  .cover::after{background:linear-gradient(90deg,#fff 0%,#fff 40%,#ffffffee 54%,#ffffff99 66%,transparent 82%)}
+  .copy{position:relative}
+}
+@media (orientation:landscape) and (max-height:320px){
+  .brand{padding:3px 16px}
+  .lesson{padding:2px 16px 4px}
+  .lesson h1{font-size:19px;margin-bottom:2px}
+  .lead{line-height:1.15}
+  .route{margin-top:4px}
+  .route .stop{--stop:40px}
+  .stopCaption{margin-top:2px}
+  .lessonActions{margin-top:4px;padding-block:2px}
+  .lessonActions>button{min-height:38px;padding:4px 14px}
+  .letter{gap:4px;padding:8px 14px 6px}
+  .letterHead{padding-bottom:4px}
+  .stamp{display:none}
+  .invitation{line-height:1.2}
+  .scoring{gap:2px}
+  .metricLead{font-size:16px !important;line-height:1.2}
+  .metrics{gap:4px 8px}
+  .metrics li{padding:5px 8px;gap:2px}
+  .metrics strong{font-size:16px}
+  .metrics span{font-size:16px !important;line-height:1.15}
+  .metrics small{display:none}
+  .metricIcon{width:14px;height:14px;padding:3px}
+}
+
+@media (orientation:landscape) and (max-height:320px){
+  .stopArt b{left:-8px;top:-4px;width:18px;height:18px;font-size:11px}
+}

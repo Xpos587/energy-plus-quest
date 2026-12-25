@@ -100,3 +100,17 @@
   .footer [data-score-delta] { grid-template-columns: repeat(3, auto) !important; justify-content: space-between !important; column-gap: 0 !important; }
   .footer [data-score-delta] em { letter-spacing: -.02em; overflow-wrap: normal !important; word-break: normal !important; }
 }
+
+/* Sideways phone: the way forward stays on screen while the story scrolls above it. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .reader .footer { position: sticky; bottom: -12px; z-index: 2; padding: 4px 0 6px; gap: 4px 8px; background: #fff; }
+  .reader .footer button { min-height: 36px; padding-block: 4px; }
+  .footer [data-score-delta] strong { font-size: 18px !important; }
+  .reader .footer [data-score-delta] em { font-size: 12px !important; }
+}
+
+@media (max-height: 340px) and (orientation: landscape) {
+  .reader { gap: 2px; }
+  .reader .footer { padding: 2px 0 4px; }
+  .reader .footer button { min-height: 32px; }
+}

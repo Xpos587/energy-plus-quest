@@ -139,3 +139,20 @@
 @media (max-width: 640px) {
   .frame [data-choice-inspection] button, .frame [data-choice-navigation] button { font-size: 16px !important; }
 }
+
+/* Tester 25.12: a phone held sideways is lower than the old 320px floor. The scene takes exactly the screen;
+   the side panel scrolls on its own and fills its whole column. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app { min-height: 0; }
+  .frame { min-height: 0; }
+  .frame [data-scene-world] { min-height: 0; }
+  .app .frame :is([data-testid="scene-question"], [aria-label="Условие задания"], [data-choice-inspection]) { align-self: stretch; min-height: 0; max-height: none; overflow-y: auto; margin: 0; border-radius: 0; }
+  .app .frame [data-choice-inspection] { display: flex; flex-direction: column; }
+  .app .frame [data-choice-inspection] > :last-child { margin-top: auto; }
+}
+
+/* 320px: a button label never breaks in the middle of the pair; the buttons take separate rows instead. */
+@media (max-width: 360px) {
+  .frame [data-choice-inspection] > :last-child { display: flex; flex-wrap: wrap; }
+  .frame [data-choice-inspection] button { flex: 1 1 auto; white-space: nowrap; }
+}

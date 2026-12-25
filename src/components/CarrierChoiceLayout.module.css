@@ -146,3 +146,12 @@
     max-width: calc(100% - 448px) !important;
   }
 }
+
+/* Sideways phone with a browser tab bar (812×250): the whole card with its button fits, on the side that leaves the warehouse free. */
+@media (min-width: 701px) and (max-height: 340px) {
+  :global(#carrier-choice-scene)[data-inspecting="false"]:not(:has([data-reading="true"])) [data-testid="scene-question"] { inset: auto auto 6px 8px !important; width: 330px !important; max-height: calc(100% - 8px) !important; padding: 8px 12px !important; gap: 4px !important; line-height: 1.18; }
+  :global(#carrier-choice-scene)[data-inspecting="false"]:not(:has([data-reading="true"])) [data-testid="scene-question"] :is(p, span) { line-height: 1.18 !important; }
+  :global(#carrier-choice-scene)[data-inspecting="false"]:not(:has([data-reading="true"])) [data-choice-navigation] button { min-height: 34px !important; padding-block: 2px !important; }
+  :global(#carrier-choice-scene)[data-inspecting="false"]:not(:has([data-reading="true"])) [data-choice-navigation] { padding-top: 4px !important; }
+  :global(#carrier-choice-scene) [data-carrier-tap-hint] { left: auto !important; right: 8px !important; translate: none !important; transform: none !important; animation: none !important; max-width: calc(100% - 354px) !important; }
+}

@@ -429,3 +429,39 @@
   .certificate .totals { gap: 1px; margin-inline: -7px; }
   .certificate .totals em { letter-spacing: -.045em; }
 }
+
+/* Sideways phone: the card reads by scrolling, sharing stays on screen. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .profile { max-width: 1000px; padding-block: 2px; }
+  .certificate { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; padding: 8px 14px; }
+  .certificate .art { max-width: 110px; align-self: start; }
+  .copy { display: block; }
+  .copy h1 { font-size: 21px; margin: 0 0 4px; text-align: left; }
+  .copy p { line-height: 1.2; margin: 0 0 4px; }
+  .certificate .totals { grid-template-columns: repeat(3, 1fr); margin: 0; gap: 8px; padding-top: 6px; }
+  .totals > div { padding-block: 4px; }
+  .resultActions { position: sticky; bottom: 0; z-index: 3; margin-top: 4px; padding-block: 4px; background: var(--paper); }
+}
+/* Low desktop windows (1024×600): the whole certificate without scrolling. */
+@media (min-width: 701px) and (min-height: 501px) and (max-height: 700px) {
+  .profile { padding-block: 4px; }
+  .certificate { padding-block: 16px; }
+  .copy h1 { font-size: 28px; margin-bottom: 8px; }
+  .copy p { line-height: 1.25; margin-bottom: 8px; }
+  .totals { padding-top: 8px; }
+  .totals > div { padding-block: 6px; }
+  .resultActions { margin-top: 10px; }
+}
+
+/* 812×250, 667×300: without the portrait the whole card and the share button fit on one screen. */
+@media (orientation: landscape) and (max-height: 320px) {
+  .certificate { grid-template-columns: minmax(0, 1fr); padding: 6px 14px; gap: 2px; }
+  .certificate .art { display: none; }
+  .copy h1 { font-size: 19px; }
+  .copy p { line-height: 1.15; margin-bottom: 2px; }
+  .certificate .totals { padding-top: 4px; }
+  .certificate .totals > div { display: flex; justify-content: center; align-items: center; gap: 8px; padding-block: 1px; }
+  .totals strong { font-size: 19px; }
+  .resultActions { margin-top: 2px; padding-block: 2px; }
+  .shareTrigger, .certificate ~ * button, .secondaryActions :is(button, a) { min-height: 38px; height: 38px; }
+}

@@ -4228,3 +4228,15 @@
 @media (max-width: 640px) {
   .inspectionEyebrow, .headerCard .briefingHeading :is(h1, h2), .briefingHeading :is(h1, h2), .frame [data-choice-inspection] button, .frame [data-choice-navigation] button, .frame [data-score-delta] em, .backPrefix, .dialoguePrevious .backPrefix { font-size: 16px !important; }
 }
+
+/* Tester 25.12: sideways phones are lower than the 320px floor. The result panel scrolls on its own. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app { min-height: 0; }
+  .app[data-scene] .frame.frame.frame.frame[data-layout="result"] { min-height: 0; }
+  .app[data-scene] .frame.frame.frame.frame[data-layout="result"] [data-result] { min-height: 0; max-height: 100%; overflow-y: auto; }
+}
+
+/* Sideways phone: the result picture fills its column, without side bars. */
+@media (max-height: 340px) and (orientation: landscape) {
+  .app[data-scene] .frame.frame.frame.frame[data-layout="result"] [data-result-art] :is(picture, img) { width: 100%; height: 100%; object-fit: cover; }
+}
